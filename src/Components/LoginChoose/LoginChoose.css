@@ -1,0 +1,50 @@
+  .login-choose-header {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 2rem;
+    color: #923935;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 1rem 0 1rem;
+  }
+
+  .login-choose-button {
+    border: 0.1rem solid #000;
+    box-sizing: border-box;
+    border-radius: 0.8rem;
+    display: inline-flex;
+    width: 85%;
+    height: 4.6rem;
+    align-items: center;
+    margin: 1.2rem 0;
+    cursor: pointer;
+    background-color: #fff;
+    transition: all 0.2s linear;
+  }
+
+  .login-choose-button:hover {
+    transform: scale(1.1,1.1);
+  }
+
+  .login-button--img {
+    width: 3.4rem;
+    height: auto;
+    margin: 0 2.4rem;
+  }
+  .login-button--text {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 1.6rem;
+    line-height: 1.6rem;
+    text-align: center;
+    color: #000;
+    flex: 1 1;
+    order: 1;
+    margin: 0 1.4rem 0 0;
+    font-weight: bold;
+  }
+  #login-img-anchor {
+    width: 3rem;
+  }

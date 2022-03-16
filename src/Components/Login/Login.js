@@ -25,7 +25,8 @@ export default function Login(props) {
                 active={showLoginChoose}
                 setActive={setShowLoginChoose}
                 wax={props.wax}
-                anchorLink={props.anchorLink}/>
+                anchorLink={props.anchorLink}
+                setWaitingActive={props.setWaitingActive}/>
         </>
     )
 }

@@ -17,7 +17,7 @@ const Exchange = (props) => {
 
   const [exchangeType, setExchangeType] = useState('deposit');
 
-  let changeExchangeType = function(type) {
+  let changeExchangeType = function (type) {
     if (exchangeType === type) {
       return null;
     }
@@ -46,28 +46,28 @@ const Exchange = (props) => {
     setTokens({ ...tokens, [name]: value });
   };
 
-  let updateFeePercent = function() {
-    axios.post(feePercentUrl,
-      {
-        'json': true,
-        'code': 'gametestdig1',
-        'table': 'congig',
-        'scope': 'gametestdig1',
-        'index_position': '1',
-        'key_type': '',
-        'encode_type': '',
-        'lower_bound': 'gametestdig1',
-        'upper_bound': 'gametestdig1',
-        'limit': 1,
-        'reverse': false,
-        'show_payer': false,
-      },
-    ).then((response) => {
-      setFeePercent(response.data.rows[0].fee);
-    });
+  let updateFeePercent = function () {
+    axios
+      .post(feePercentUrl, {
+        json: true,
+        code: 'gametestdig1',
+        table: 'congig',
+        scope: 'gametestdig1',
+        index_position: '1',
+        key_type: '',
+        encode_type: '',
+        lower_bound: 'gametestdig1',
+        upper_bound: 'gametestdig1',
+        limit: 1,
+        reverse: false,
+        show_payer: false,
+      })
+      .then((response) => {
+        setFeePercent(response.data.rows[0].fee);
+      });
   };
 
-  let submitExchange = function() {
+  let submitExchange = function () {
     if (exchangeType === 'deposit') {
       deposit();
     } else {
@@ -78,7 +78,7 @@ const Exchange = (props) => {
     setTimeout(() => props.updateGameBalance(), 3000);
   };
 
-  let getTokenQuantities = function() {
+  let getTokenQuantities = function () {
     let quantities = [];
 
     if (tokens.sulf > 0) {
@@ -96,7 +96,7 @@ const Exchange = (props) => {
     return quantities;
   };
 
-  let deposit = function() {
+  let deposit = function () {
     let quantities = getTokenQuantities();
 
     if (quantities.length === 0) {
@@ -118,10 +118,9 @@ const Exchange = (props) => {
     props.userAccount.transact({ action }).then(({ transaction }) => {
       console.log(`Transaction broadcast! Id: ${transaction.id}`);
     });
-
   };
 
-  let withdraw = function() {
+  let withdraw = function () {
     let quantities = getTokenQuantities();
 
     if (quantities.length === 0) {
@@ -148,55 +147,105 @@ const Exchange = (props) => {
   }, []);
 
   return (
-    <div className={props.active ? 'modal-wrapper active' : 'modal-wrapper'} onClick={() => props.setActive(false)}>
-      <div className={props.active ? 'modal-container active' : 'modal-container'} onClick={e => e.stopPropagation()}>
-        <div className='exchange-header'>
-          <div className='exchange-navbar'>
-            <div onClick={() => changeExchangeType('deposit')} className={exchangeType === 'deposit'
-              ? 'exchange-navbar--item deposit selected'
-              : 'exchange-navbar--item deposit'}>Deposit
+    <div
+      className={props.active ? 'modal-wrapper active' : 'modal-wrapper'}
+      onClick={() => props.setActive(false)}
+    >
+      <div
+        className={props.active ? 'modal-container active' : 'modal-container'}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="exchange-header">
+          <div className="exchange-navbar">
+            <div
+              onClick={() => changeExchangeType('deposit')}
+              className={
+                exchangeType === 'deposit'
+                  ? 'exchange-navbar--item deposit selected'
+                  : 'exchange-navbar--item deposit'
+              }
+            >
+              Deposit
             </div>
-            <div onClick={() => changeExchangeType('withdraw')} className={exchangeType === 'withdraw'
-              ? 'exchange-navbar--item selected'
-              : 'exchange-navbar--item'}>Withdraw
+            <div
+              onClick={() => changeExchangeType('withdraw')}
+              className={
+                exchangeType === 'withdraw'
+                  ? 'exchange-navbar--item selected'
+                  : 'exchange-navbar--item'
+              }
+            >
+              Withdraw
             </div>
           </div>
         </div>
-        <div className='exchange-form-container'>
-          <div className='tokens-form'>
-            <InputGroup className='mb-3'>
-              <InputGroup.Text className='exchange-form-token-number'>Sulfur</InputGroup.Text>
-              <FormControl name='sulf' onChange={tokenHandleChange} value={tokens.sulf} type='number'
-                           aria-label='Sulfur amount' />
-              <InputGroup.Text
-                className='exchange-form-token-available'>Available: {exchangeType === 'deposit' ? props.userBalance.sulf : props.gameBalance.sulf.toString()}</InputGroup.Text>
+        <div className="exchange-form-container">
+          <div className="tokens-form">
+            <InputGroup className="mb-3">
+              <InputGroup.Text className="exchange-form-token-number">Sulfur</InputGroup.Text>
+              <FormControl
+                name="sulf"
+                onChange={tokenHandleChange}
+                value={tokens.sulf}
+                type="number"
+                aria-label="Sulfur amount"
+              />
+              <InputGroup.Text className="exchange-form-token-available">
+                Available:{' '}
+                {exchangeType === 'deposit'
+                  ? props.userBalance.sulf
+                  : props.gameBalance.sulf.toString()}
+              </InputGroup.Text>
             </InputGroup>
 
-            <InputGroup className='mb-3'>
-              <InputGroup.Text className='exchange-form-token-number'>Iron</InputGroup.Text>
-              <FormControl name='iron' onChange={tokenHandleChange} value={tokens.iron} type='number'
-                           aria-label='Iron amount' />
-              <InputGroup.Text
-                className='exchange-form-token-available'>Available: {exchangeType === 'deposit' ? props.userBalance.iron : props.gameBalance.iron.toString()}</InputGroup.Text>
+            <InputGroup className="mb-3">
+              <InputGroup.Text className="exchange-form-token-number">Iron</InputGroup.Text>
+              <FormControl
+                name="iron"
+                onChange={tokenHandleChange}
+                value={tokens.iron}
+                type="number"
+                aria-label="Iron amount"
+              />
+              <InputGroup.Text className="exchange-form-token-available">
+                Available:{' '}
+                {exchangeType === 'deposit'
+                  ? props.userBalance.iron
+                  : props.gameBalance.iron.toString()}
+              </InputGroup.Text>
             </InputGroup>
 
-            <InputGroup className='mb-3'>
-              <InputGroup.Text className='exchange-form-token-number'>Oil</InputGroup.Text>
-              <FormControl name='oil' onChange={tokenHandleChange} value={tokens.oil} type='number'
-                           aria-label='Oil amount' />
-              <InputGroup.Text
-                className='exchange-form-token-available'>Available: {exchangeType === 'deposit' ? props.userBalance.oil : props.gameBalance.oil.toString()}</InputGroup.Text>
+            <InputGroup className="mb-3">
+              <InputGroup.Text className="exchange-form-token-number">Oil</InputGroup.Text>
+              <FormControl
+                name="oil"
+                onChange={tokenHandleChange}
+                value={tokens.oil}
+                type="number"
+                aria-label="Oil amount"
+              />
+              <InputGroup.Text className="exchange-form-token-available">
+                Available:{' '}
+                {exchangeType === 'deposit'
+                  ? props.userBalance.oil
+                  : props.gameBalance.oil.toString()}
+              </InputGroup.Text>
             </InputGroup>
           </div>
           <p
-            className={exchangeType === 'withdraw' ? 'echange-fee-percent' : 'echange-fee-percent hide'}>Percent: {feePercent}</p>
-          <div className='exchange-buttons-container'>
-            <Button onClick={() => submitExchange()} className='exchange-button' variant='primary'>Submit</Button>
+            className={
+              exchangeType === 'withdraw' ? 'echange-fee-percent' : 'echange-fee-percent hide'
+            }
+          >
+            Percent: {feePercent}
+          </p>
+          <div className="exchange-buttons-container">
+            <Button onClick={() => submitExchange()} className="exchange-button" variant="primary">
+              Submit
+            </Button>
           </div>
         </div>
       </div>
     </div>
   );
 };
-
-export default Exchange;

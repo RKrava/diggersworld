@@ -6,11 +6,11 @@ import LoginChoose from '../LoginChoose/LoginChoose';
 import mainlogoimg from '../../img/diggersworld-logo.png'
 
 export default function Login(props) {
+    let [showLoginChoose, setShowLoginChoose] = React.useState(false);
+
     if(!props.show){
         return null;
     }
-    
-    let [showLoginChoose, setShowLoginChoose] = React.useState(false);
 
     return (
         <>

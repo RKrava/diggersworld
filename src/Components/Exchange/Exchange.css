@@ -19,6 +19,51 @@
     padding-top: 1%;
 }
 
-.exchange-form-token-text {
+.exchange-form-token-number {
+    width: 20%;
+}
+
+.exchange-form-token-available {
+    width: 35%;
+    display: flex;
+    justify-content: center;
+}
+
+.exchange-header {
+    width: 100%;
+    margin-bottom: 5%;
+}
+
+.exchange-navbar {
+    display: flex;
+    justify-content: center;
+}
+
+.exchange-navbar--item {
+    background-color: maroon;
+    color: white;
     width: 25%;
+    opacity: 70%;
+}
+
+.exchange-navbar--item:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+.exchange-navbar--item.selected {
+    transform: scale(1.2);
+    opacity: 100%;
+}
+
+.exchange-navbar--item.deposit {
+    margin-right: 10%;
+}
+
+.echange-fee-percent {
+    margin-bottom: 0;
+}
+
+.echange-fee-percent.hide {
+    display: none;
 }

@@ -5,7 +5,7 @@ import anchorImg from '../../img/anchor.png';
 
 const LoginChoose = (props) => {
   // TODO: change userAccount to useState.
-  let userAccount = undefined;
+  let userAccount;
 
   async function login(type) {
     if (type === 'wax') {

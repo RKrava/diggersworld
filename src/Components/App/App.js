@@ -4,18 +4,18 @@ import React from "react";
 import Main from '../Main/Main';
 import Waiting from '../Waiting/Waiting'
 import * as waxjs from "@waxio/waxjs/dist";
-import AnchorLink from 'anchor-link'
-import AnchorLinkBrowserTransport from 'anchor-link-browser-transport'
+import AnchorLink from 'anchor-link';
+import AnchorLinkBrowserTransport from 'anchor-link-browser-transport';
 
 function App() {
-  let [isLoggined, setIsLogined] = React.useState(false);
+  const [isLoggined, setIsLogined] = React.useState(false);
   let [waitingActive, setWaitingActive] = React.useState(false);
-  let [loginInfo, setLoginInfo] = React.useState({});
-  let [wax, setWax] = React.useState(new waxjs.WaxJS({
+  const [loginInfo, setLoginInfo] = React.useState({});
+  const wax = new waxjs.WaxJS({
     rpcEndpoint: 'https://wax.greymass.com'
-  }));
-  let [transport, setTransport] = React.useState(new AnchorLinkBrowserTransport());
-  let [anchorLink, setLink] = React.useState(new AnchorLink({
+  });
+  const transport = new AnchorLinkBrowserTransport();
+  const anchorLink = new AnchorLink({
     transport,
     chains: [{
         //chainId: '1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4',
@@ -23,12 +23,12 @@ function App() {
         chainId: 'f16b1833c747c43682f4386fca9cbb327929334a762755ebec17f6f23c9b8a12',
         nodeUrl: 'https://waxtestnet.greymass.com'
     }]
-  }));
+  });
 
   function onLogin(lType, uAccount, session) {
     setLoginInfo({loginType: lType, userAccount: uAccount, session: session})
     setIsLogined(true);
-  };
+  }
 
   return (
     <>

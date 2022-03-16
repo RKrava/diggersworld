@@ -6,12 +6,12 @@ import LoginChoose from '../LoginChoose/LoginChoose';
 import mainlogoimg from '../../img/diggersworld-logo.png'
 
 export default function Login(props) {
+    let [showLoginChoose, setShowLoginChoose] = React.useState(false);
+
     if(!props.show){
         return null;
     }
     
-    let [showLoginChoose, setShowLoginChoose] = React.useState(false);
-
     return (
         <>
             <div className='login-container'>
@@ -25,7 +25,8 @@ export default function Login(props) {
                 active={showLoginChoose}
                 setActive={setShowLoginChoose}
                 wax={props.wax}
-                anchorLink={props.anchorLink}/>
+                anchorLink={props.anchorLink}
+                setWaitingActive={props.setWaitingActive}/>
         </>
     )
 }

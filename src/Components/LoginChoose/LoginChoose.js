@@ -15,7 +15,7 @@ export default function LoginChoose(props) {
         else {
             const identity = await props.anchorLink.login('diggersworld');
             const {session} = identity;
-            userAccount = session.auth.toString();
+            userAccount = session;
         }
         props.onLogin(type, userAccount);
     }

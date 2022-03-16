@@ -1,0 +1,24 @@
+.inventory-container {
+  height: 500px;
+  background-color: brown;
+  width: 50%;
+  border-radius: 2%;
+  border: solid 5px;
+}
+
+.inventory-equipment-list {
+  margin-left: 0.5%;
+}
+
+.inventory-equipped-list {
+  margin-right: 0.5%;
+}
+
+.inventory-wrapper {
+  width: 100%;
+  display: flex;
+}
+
+.modal-inventory-container {
+  width: 50%;
+}

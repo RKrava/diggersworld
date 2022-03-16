@@ -7,25 +7,34 @@
     "@testing-library/react": "^12.1.4",
     "@testing-library/user-event": "^13.5.0",
     "@waxio/waxjs": "^1.0.4",
+    "anchor-link": "^3.3.8",
+    "anchor-link-browser-transport": "^3.2.5",
     "axios": "^0.26.1",
     "bootstrap": "^5.1.3",
+    "browserify-zlib": "^0.2.0",
+    "buffer": "^6.0.3",
     "crypto-browserify": "^3.12.0",
+    "crypto-js": "^4.1.1",
+    "path-browserify": "^1.0.1",
     "react": "^17.0.2",
+    "react-app-rewired": "^2.2.1",
     "react-bootstrap": "^2.2.1",
     "react-dom": "^17.0.2",
     "react-scripts": "5.0.0",
+    "stream-browserify": "^3.0.0",
+    "stream-http": "^3.2.0",
     "ual-anchor": "^1.1.5",
     "ual-reactjs-renderer": "^0.3.1",
+    "util": "^0.12.4",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
+    "start": "react-app-rewired start",
+    "build": "react-app-rewired build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
   "browser": {
-    "buffer": false,
     "crypto": false
   },
   "eslintConfig": {

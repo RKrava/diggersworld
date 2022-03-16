@@ -249,3 +249,5 @@ const Exchange = (props) => {
     </div>
   );
 };
+
+export default Exchange;

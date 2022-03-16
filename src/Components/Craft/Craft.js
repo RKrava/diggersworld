@@ -1,13 +1,15 @@
-import './Craft.css';
-import React from "react";
+import React from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import './Craft.css';
 
-export default function Craft(props) {
-    return (
-        <div className={props.active ? "modal-wrapper active" : "modal-wrapper"} onClick={() => props.setActive(false)}>
-            <div className={props.active ? "modal-container active" : "modal-container"} onClick={e => e.stopPropagation()}>
-                Craft
-            </div>
-        </div>
-    )
-}
+const Craft = ({ active, setActive }) => {
+  return (
+    <div className={active ? 'modal-wrapper active' : 'modal-wrapper'} onClick={() => setActive(false)}>
+      <div className={active ? 'modal-container active' : 'modal-container'} onClick={e => e.stopPropagation()}>
+        Craft
+      </div>
+    </div>
+  );
+};
+
+export default Craft;

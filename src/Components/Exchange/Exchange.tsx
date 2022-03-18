@@ -1,10 +1,29 @@
-import React, { useEffect, useState } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import { Button, FormControl, InputGroup } from 'react-bootstrap';
 import axios from 'axios';
 
 import './Exchange.css';
 
-const Exchange = (props) => {
+type ExchangePropsType = {
+  active: boolean
+  setActive: (isActive: boolean) => void
+  userBalance: any
+  gameBalance: any
+  wax: any
+  userAccount: any
+  updateGameBalance: () => void
+  updateUserBalance: () => void
+}
+
+const Exchange: FC<ExchangePropsType> = ({
+                                           active,
+                                           setActive,
+                                           gameBalance,
+                                           updateGameBalance,
+                                           updateUserBalance,
+                                           userBalance,
+                                           userAccount,
+                                         }) => {
   const feePercentUrl = `https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows`;
 
   const [feePercent, setFeePercent] = useState(0);
@@ -17,7 +36,7 @@ const Exchange = (props) => {
 
   const [exchangeType, setExchangeType] = useState('deposit');
 
-  let changeExchangeType = function (type) {
+  let changeExchangeType = function(type: string) {
     if (exchangeType === type) {
       return null;
     }
@@ -25,11 +44,11 @@ const Exchange = (props) => {
     setExchangeType(type);
   };
 
-  let tokenHandleChange = (e) => {
+  let tokenHandleChange = (e: any) => {
     let value = parseFloat(e.currentTarget.value);
     const name = e.currentTarget.name;
 
-    let balance = exchangeType === 'deposit' ? props.userBalance : props.gameBalance;
+    let balance = exchangeType === 'deposit' ? userBalance : gameBalance;
 
     switch (name) {
       case 'sulf':
@@ -46,7 +65,7 @@ const Exchange = (props) => {
     setTokens({ ...tokens, [name]: value });
   };
 
-  let updateFeePercent = function () {
+  let updateFeePercent = function() {
     axios
       .post(feePercentUrl, {
         json: true,
@@ -67,18 +86,18 @@ const Exchange = (props) => {
       });
   };
 
-  let submitExchange = function () {
+  let submitExchange = function() {
     if (exchangeType === 'deposit') {
       deposit();
     } else {
       withdraw();
     }
 
-    setTimeout(() => props.updateUserBalance(), 3000);
-    setTimeout(() => props.updateGameBalance(), 3000);
+    setTimeout(() => updateUserBalance(), 3000);
+    setTimeout(() => updateGameBalance(), 3000);
   };
 
-  let getTokenQuantities = function () {
+  let getTokenQuantities = function() {
     let quantities = [];
 
     if (tokens.sulf > 0) {
@@ -96,7 +115,7 @@ const Exchange = (props) => {
     return quantities;
   };
 
-  let deposit = function () {
+  let deposit = function() {
     let quantities = getTokenQuantities();
 
     if (quantities.length === 0) {
@@ -106,21 +125,21 @@ const Exchange = (props) => {
     const action = {
       account: 'kirillllllll',
       name: 'transfers',
-      authorization: [props.userAccount.auth],
+      authorization: [userAccount.auth],
       data: {
-        from: props.userAccount.auth.toString().split('@')[0],
+        from: userAccount.auth.toString().split('@')[0],
         to: 'gametestdig1',
         quantities: quantities,
         memo: 'deposit',
       },
     };
 
-    props.userAccount.transact({ action }).then(({ transaction }) => {
+    userAccount.transact({ action }).then(({ transaction }: { transaction: { id: string } }) => {
       console.log(`Transaction broadcast! Id: ${transaction.id}`);
     });
   };
 
-  let withdraw = function () {
+  let withdraw = function() {
     let quantities = getTokenQuantities();
 
     if (quantities.length === 0) {
@@ -130,14 +149,14 @@ const Exchange = (props) => {
     const action = {
       account: 'gametestdig1',
       name: 'withdraw',
-      authorization: [props.userAccount.auth],
+      authorization: [userAccount.auth],
       data: {
-        owner: props.userAccount.auth.toString().split('@')[0],
+        owner: userAccount.auth.toString().split('@')[0],
         quantities: quantities,
       },
     };
 
-    props.userAccount.transact({ action }).then(({ transaction }) => {
+    userAccount.transact({ action }).then(({ transaction }: { transaction: { id: string } }) => {
       console.log(`Transaction broadcast! Id: ${transaction.id}`);
     });
   };
@@ -148,15 +167,15 @@ const Exchange = (props) => {
 
   return (
     <div
-      className={props.active ? 'modal-wrapper active' : 'modal-wrapper'}
-      onClick={() => props.setActive(false)}
+      className={active ? 'modal-wrapper active' : 'modal-wrapper'}
+      onClick={() => setActive(false)}
     >
       <div
-        className={props.active ? 'modal-container active' : 'modal-container'}
+        className={active ? 'modal-container active' : 'modal-container'}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="exchange-header">
-          <div className="exchange-navbar">
+        <div className='exchange-header'>
+          <div className='exchange-navbar'>
             <div
               onClick={() => changeExchangeType('deposit')}
               className={
@@ -179,56 +198,56 @@ const Exchange = (props) => {
             </div>
           </div>
         </div>
-        <div className="exchange-form-container">
-          <div className="tokens-form">
-            <InputGroup className="mb-3">
-              <InputGroup.Text className="exchange-form-token-number">Sulfur</InputGroup.Text>
+        <div className='exchange-form-container'>
+          <div className='tokens-form'>
+            <InputGroup className='mb-3'>
+              <InputGroup.Text className='exchange-form-token-number'>Sulfur</InputGroup.Text>
               <FormControl
-                name="sulf"
+                name='sulf'
                 onChange={tokenHandleChange}
                 value={tokens.sulf}
-                type="number"
-                aria-label="Sulfur amount"
+                type='number'
+                aria-label='Sulfur amount'
               />
-              <InputGroup.Text className="exchange-form-token-available">
+              <InputGroup.Text className='exchange-form-token-available'>
                 Available:{' '}
                 {exchangeType === 'deposit'
-                  ? props.userBalance.sulf
-                  : props.gameBalance.sulf.toString()}
+                  ? userBalance.sulf
+                  : gameBalance.sulf.toString()}
               </InputGroup.Text>
             </InputGroup>
 
-            <InputGroup className="mb-3">
-              <InputGroup.Text className="exchange-form-token-number">Iron</InputGroup.Text>
+            <InputGroup className='mb-3'>
+              <InputGroup.Text className='exchange-form-token-number'>Iron</InputGroup.Text>
               <FormControl
-                name="iron"
+                name='iron'
                 onChange={tokenHandleChange}
                 value={tokens.iron}
-                type="number"
-                aria-label="Iron amount"
+                type='number'
+                aria-label='Iron amount'
               />
-              <InputGroup.Text className="exchange-form-token-available">
+              <InputGroup.Text className='exchange-form-token-available'>
                 Available:{' '}
                 {exchangeType === 'deposit'
-                  ? props.userBalance.iron
-                  : props.gameBalance.iron.toString()}
+                  ? userBalance.iron
+                  : gameBalance.iron.toString()}
               </InputGroup.Text>
             </InputGroup>
 
-            <InputGroup className="mb-3">
-              <InputGroup.Text className="exchange-form-token-number">Oil</InputGroup.Text>
+            <InputGroup className='mb-3'>
+              <InputGroup.Text className='exchange-form-token-number'>Oil</InputGroup.Text>
               <FormControl
-                name="oil"
+                name='oil'
                 onChange={tokenHandleChange}
                 value={tokens.oil}
-                type="number"
-                aria-label="Oil amount"
+                type='number'
+                aria-label='Oil amount'
               />
-              <InputGroup.Text className="exchange-form-token-available">
+              <InputGroup.Text className='exchange-form-token-available'>
                 Available:{' '}
                 {exchangeType === 'deposit'
-                  ? props.userBalance.oil
-                  : props.gameBalance.oil.toString()}
+                  ? userBalance.oil
+                  : gameBalance.oil.toString()}
               </InputGroup.Text>
             </InputGroup>
           </div>
@@ -239,8 +258,8 @@ const Exchange = (props) => {
           >
             Percent: {feePercent}
           </p>
-          <div className="exchange-buttons-container">
-            <Button onClick={() => submitExchange()} className="exchange-button" variant="primary">
+          <div className='exchange-buttons-container'>
+            <Button onClick={() => submitExchange()} className='exchange-button' variant='primary'>
               Submit
             </Button>
           </div>

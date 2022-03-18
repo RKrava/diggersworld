@@ -8,11 +8,11 @@ const api = new ExplorerApi(
   'https://test.wax.api.atomicassets.io',
   //"http://wax.api.atomicassets.io",
   'atomicassets',
-  { fetch },
+  { fetch } as any,
 );
 
 export const getStaked = async () => {
-  let stakedList = [];
+  let stakedList: any = [];
 
   const response = await axios.post(getStakedUrl, {
     json: true,
@@ -39,9 +39,9 @@ export const getStaked = async () => {
   //   });
   // });
   await Promise.all(
-    response.data.rows.map((row) => {
-      return new Promise(async (resolve) => {
-        return api.getAsset(row.asset_id).then((asset) => {
+    response.data.rows.map((row: any) => {
+      return new Promise(async (resolve: any) => {
+        return api.getAsset(row.asset_id).then((asset: any) => {
           stakedList.push({
             id: asset.asset_id,
             imgLink: baseImgLink + asset.data.img,
@@ -62,7 +62,7 @@ export const getUnstaked = async () => {
     owner: 'romatester11',
     collection_name: 'testgamedigg',
   });
-  let unstakedList = [];
+  let unstakedList: any = [];
 
   assets.map((asset) => {
     unstakedList.push({
@@ -75,8 +75,8 @@ export const getUnstaked = async () => {
   return unstakedList;
 };
 
-export const stake = (unstaked, userAccount, updateInventory) => {
-  const item = unstaked.filter((item) => item.selected)[0];
+export const stake = (unstaked: any, userAccount: any, updateInventory: any) => {
+  const item = unstaked.filter((item: any) => item.selected)[0];
 
   const action = {
     account: 'kirillllllll',
@@ -90,14 +90,14 @@ export const stake = (unstaked, userAccount, updateInventory) => {
     },
   };
 
-  userAccount.transact({ action }).then(({ transaction }) => {
+  userAccount.transact({ action }).then(({ transaction }: any) => {
     console.log(`Transaction broadcast! Id: ${transaction.id}`);
     setTimeout(() => updateInventory(), 20000);
   });
 };
 
-export const unstake = (staked, userAccount, updateInventory) => {
-  const item = staked.filter((item) => item.selected)[0];
+export const unstake = (staked: any, userAccount: any, updateInventory: any) => {
+  const item = staked.filter((item: any) => item.selected)[0];
 
   const action = {
     account: 'gametestdig1',
@@ -109,7 +109,7 @@ export const unstake = (staked, userAccount, updateInventory) => {
     },
   };
 
-  userAccount.transact({ action }).then(({ transaction }) => {
+  userAccount.transact({ action }).then(({ transaction }: any) => {
     console.log(`Transaction broadcast! Id: ${transaction.id}`);
     setTimeout(() => updateInventory(), 20000);
   });

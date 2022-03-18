@@ -1,13 +1,23 @@
 import './LoginChoose.css';
-import React, { useState } from 'react';
+import React, { FC, useState } from 'react';
 import Waiting from '../Waiting/Waiting';
+import AnchorLink from 'anchor-link';
+import * as waxjs from '@waxio/waxjs/dist';
 import waxImg from '../../img/wax-primary-logo.png';
 import anchorImg from '../../img/anchor.png';
 
-const LoginChoose = ({ onLogin, active, setActive, wax, anchorLink }) => {
+type LoginChoosePropsType = {
+  anchorLink: AnchorLink,
+  wax: waxjs.WaxJS,
+  onLogin: (lType: any, uAccount: any) => void,
+  active: boolean,
+  setActive: (isActive: boolean) => void
+}
+
+const LoginChoose: FC<LoginChoosePropsType> = ({ onLogin, active, setActive, wax, anchorLink }) => {
   const [isFetching, changeFetching] = useState(false);
 
-  const login = async (type) => {
+  const login = async (type: string) => {
     let userAccount;
     setTimeout(() => {
       changeFetching(false);

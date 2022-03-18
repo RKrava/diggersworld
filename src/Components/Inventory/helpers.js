@@ -1,14 +1,14 @@
-import axios from "axios";
-import { ExplorerApi } from "atomicassets";
+import axios from 'axios';
+import { ExplorerApi } from 'atomicassets';
 
-const baseImgLink = "https://ipfs.atomichub.io/ipfs/";
+const baseImgLink = 'https://ipfs.atomichub.io/ipfs/';
 const getStakedUrl =
-  "https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows";
+  'https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows';
 const api = new ExplorerApi(
-  "https://test.wax.api.atomicassets.io",
+  'https://test.wax.api.atomicassets.io',
   //"http://wax.api.atomicassets.io",
-  "atomicassets",
-  { fetch }
+  'atomicassets',
+  { fetch },
 );
 
 export const getStaked = async () => {
@@ -16,14 +16,14 @@ export const getStaked = async () => {
 
   const response = await axios.post(getStakedUrl, {
     json: true,
-    code: "gametestdig1",
-    table: "tools",
-    scope: "gametestdig1",
-    index_position: "2",
-    key_type: "name",
-    encode_type: "",
-    lower_bound: "romatester11",
-    upper_bound: "",
+    code: 'gametestdig1',
+    table: 'tools',
+    scope: 'gametestdig1',
+    index_position: '2',
+    key_type: 'name',
+    encode_type: '',
+    lower_bound: 'romatester11',
+    upper_bound: '',
     limit: 10,
     reverse: false,
     show_payer: false,
@@ -51,7 +51,7 @@ export const getStaked = async () => {
           resolve();
         });
       });
-    })
+    }),
   );
 
   return stakedList;
@@ -59,8 +59,8 @@ export const getStaked = async () => {
 
 export const getUnstaked = async () => {
   const assets = await api.getAssets({
-    owner: "romatester11",
-    collection_name: "testgamedigg",
+    owner: 'romatester11',
+    collection_name: 'testgamedigg',
   });
   let unstakedList = [];
 
@@ -79,16 +79,14 @@ export const stake = (unstaked, userAccount, updateInventory) => {
   const item = unstaked.filter((item) => item.selected)[0];
 
   const action = {
-    account: "kirillllllll",
-    name: "transfers",
+    account: 'kirillllllll',
+    name: 'transfers',
     authorization: [userAccount.auth],
-    account: "atomicassets",
-    name: "transfer",
     data: {
-      from: userAccount.auth.toString().split("@")[0],
-      to: "gametestdig1",
+      from: userAccount.auth.toString().split('@')[0],
+      to: 'gametestdig1',
       asset_ids: [item.id],
-      memo: "stake",
+      memo: 'stake',
     },
   };
 
@@ -102,11 +100,11 @@ export const unstake = (staked, userAccount, updateInventory) => {
   const item = staked.filter((item) => item.selected)[0];
 
   const action = {
-    account: "gametestdig1",
-    name: "unstake",
+    account: 'gametestdig1',
+    name: 'unstake',
     authorization: [userAccount.auth],
     data: {
-      asset_owner: "romatester11",
+      asset_owner: 'romatester11',
       asset_id: item.id,
     },
   };

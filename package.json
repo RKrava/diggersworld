@@ -9,6 +9,7 @@
     "@waxio/waxjs": "^1.0.4",
     "anchor-link": "^3.3.8",
     "anchor-link-browser-transport": "^3.2.5",
+    "atomicassets": "^1.4.2",
     "axios": "^0.26.1",
     "bootstrap": "^5.1.3",
     "browserify-zlib": "^0.2.0",

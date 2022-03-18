@@ -1,28 +1,36 @@
 import "./LoginChoose.css";
-import React from "react";
+import React, { useState } from "react";
+import Waiting from "../Waiting/Waiting";
 import waxImg from "../../img/wax-primary-logo.png";
 import anchorImg from "../../img/anchor.png";
 
-const LoginChoose = (props) => {
-  let userAccount;
-  async function login(type) {
+const LoginChoose = ({ onLogin, active, setActive, wax, anchorLink }) => {
+  const [isFetching, changeFatching] = useState(false);
+
+  const login = async (type) => {
+    let userAccount;
     if (type === "wax") {
-      userAccount = await props.wax.login();
+      changeFatching(true);
+      userAccount = await wax.login();
     } else {
-      const identity = await props.anchorLink.login("diggersworld");
+      changeFatching(true);
+      const identity = await anchorLink.login("diggersworld");
       const { session } = identity;
       userAccount = session;
     }
-    props.onLogin(type, userAccount);
-  }
+    onLogin(type, userAccount);
+    changeFatching(false);
+  };
 
-  return (
+  return isFetching ? (
+    <Waiting active={true} />
+  ) : (
     <div
-      className={props.active ? "modal-wrapper active" : "modal-wrapper"}
-      onClick={() => props.setActive(false)}
+      className={active ? "modal-wrapper active" : "modal-wrapper"}
+      onClick={() => setActive(false)}
     >
       <div
-        className={props.active ? "modal-container active" : "modal-container"}
+        className={active ? "modal-container active" : "modal-container"}
         onClick={(e) => e.stopPropagation()}
       >
         <p className="login-choose-header">Select wallet</p>

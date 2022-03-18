@@ -1,10 +1,16 @@
 import './Inventory.css';
-import React, { useEffect, useState } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import { Button } from 'react-bootstrap';
 import InventoryItemList from './InventoryItemList';
 import { getStaked, getUnstaked, stake, unstake } from './helpers';
 
-export default function Inventory({ userAccount, active, setActive }) {
+type InventoryPropsType = {
+  active: boolean,
+  setActive: (isActive: boolean) => void
+  userAccount: any
+}
+
+const Inventory: FC<InventoryPropsType> = ({ userAccount, active, setActive }) => {
   const [staked, setStaked] = useState([]);
   const [unstaked, setUnstaked] = useState([]);
 
@@ -13,21 +19,19 @@ export default function Inventory({ userAccount, active, setActive }) {
     setStaked(await getStaked());
   };
 
-  const helperSetSelected = (list, id) => {
-    const newList = list.map((item) => {
+  const helperSetSelected = (list: Array<{ selected: boolean, id: number }>, id: number): any => {
+    return list.map((item: { selected: boolean, id: number }) => {
       if (item.id === id) {
         return { ...item, selected: !item.selected };
       }
+      if (item.selected) {
+        return { ...item, selected: false };
+      }
       return item;
     });
-    
-    if (newList.filter((item) => item.selected).length >= 2) {
-      return list;
-    }
-    return newList;
   };
 
-  const setSelected = function(id, type) {
+  const setSelected = function(id: number, type: any) {
     if (type === 'staked') {
       setStaked(helperSetSelected(staked, id));
     } else {
@@ -85,4 +89,6 @@ export default function Inventory({ userAccount, active, setActive }) {
       </div>
     </div>
   );
-}
+};
+
+export default Inventory;

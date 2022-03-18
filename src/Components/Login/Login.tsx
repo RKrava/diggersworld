@@ -1,13 +1,22 @@
-import React, { useState } from 'react';
+import React, { FC, useState } from 'react';
 import { Button } from 'react-bootstrap';
 import LoginChoose from '../LoginChoose/LoginChoose';
-import mainLogoImg from '../../img/diggersworld-logo.png';
+import * as waxjs from '@waxio/waxjs/dist';
 import './Login.css';
+import AnchorLink from 'anchor-link';
+import mainLogoImg from '../../img/diggersworld-logo.png';
 
-export default function Login(props) {
+type LoginPropsType = {
+  show: boolean,
+  anchorLink: AnchorLink,
+  wax: waxjs.WaxJS,
+  onLogin: (lType: any, uAccount: any) => void
+}
+
+const Login: FC<LoginPropsType> = ({ show, onLogin, wax, anchorLink }) => {
   let [showLoginChoose, setShowLoginChoose] = useState(false);
 
-  if (!props.show) {
+  if (!show) {
     return null;
   }
 
@@ -21,12 +30,14 @@ export default function Login(props) {
         </div>
       </div>
       <LoginChoose
-        onLogin={props.onLogin}
+        onLogin={onLogin}
         active={showLoginChoose}
         setActive={setShowLoginChoose}
-        wax={props.wax}
-        anchorLink={props.anchorLink}
-        setWaitingActive={props.setWaitingActive} />
+        wax={wax}
+        anchorLink={anchorLink}
+      />
     </>
   );
-}
+};
+
+export default Login;

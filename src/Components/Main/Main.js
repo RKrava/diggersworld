@@ -1,16 +1,18 @@
-import React, { useEffect, useState } from 'react';
-import './Main.css';
-import { Button } from 'react-bootstrap';
-import Exchange from '../Exchange/Exchange';
-import Inventory from '../Inventory/Inventory';
-import Craft from '../Craft/Craft';
-import axios from 'axios';
+import React, { useEffect, useState } from "react";
+import "./Main.css";
+import { Button } from "react-bootstrap";
+import Exchange from "../Exchange/Exchange";
+import Inventory from "../Inventory/Inventory";
+import Craft from "../Craft/Craft";
+import axios from "axios";
 
 const Main = (props) => {
-  const userBalanceUrl = 'https://testnet.wax.eosdetroit.io/v1/chain/get_currency_balance';
-  const gameBalanceUrl = 'https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows';
+  const userBalanceUrl =
+    "https://testnet.wax.eosdetroit.io/v1/chain/get_currency_balance";
+  const gameBalanceUrl =
+    "https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows";
 
-  let [accountName, setAccountName] = useState('');
+  let [accountName, setAccountName] = useState("");
   let [exchangeActive, setExchangeActive] = useState(false);
   let [inventoryActive, setInventoryActive] = useState(false);
   let [craftActive, setCraftActive] = useState(false);
@@ -22,10 +24,26 @@ const Main = (props) => {
     setExchangeActive(true);
   };
 
+  let mine = () => {
+    const action = {
+      account: "gametestdig1",
+      name: "claim",
+      authorization: [props.loginInfo.userAccount.auth],
+      data: {
+        asset_owner: [props.loginInfo.userAccount.auth],
+        //asset_id: ,
+      },
+    };
+
+    props.loginInfo.userAccount.transact({ action }).then(({ transaction }) => {
+      console.log(`Transaction broadcast! Id: ${transaction.id}`);
+    });
+  };
+
   let getUserName = function () {
-    return props.loginInfo.loginType === 'wax'
+    return props.loginInfo.loginType === "wax"
       ? props.loginInfo.userAccount
-      : props.loginInfo.userAccount.auth.toString().split('@')[0];
+      : props.loginInfo.userAccount.auth.toString().split("@")[0];
   };
 
   let updateUserBalance = function () {
@@ -36,19 +54,19 @@ const Main = (props) => {
     axios
       .all([
         axios.post(userBalanceUrl, {
-          code: 'kirillllllll',
+          code: "kirillllllll",
           account: getUserName(),
-          symbol: 'IRON',
+          symbol: "IRON",
         }),
         axios.post(userBalanceUrl, {
-          code: 'kirillllllll',
+          code: "kirillllllll",
           account: getUserName(),
-          symbol: 'SULF',
+          symbol: "SULF",
         }),
         axios.post(userBalanceUrl, {
-          code: 'kirillllllll',
+          code: "kirillllllll",
           account: getUserName(),
-          symbol: 'OIL',
+          symbol: "OIL",
         }),
       ])
       .then((response) => {
@@ -67,13 +85,13 @@ const Main = (props) => {
 
     axios
       .post(gameBalanceUrl, {
-        code: 'gametestdig1',
-        table: 'balance1',
-        scope: 'gametestdig1',
+        code: "gametestdig1",
+        table: "userbalance",
+        scope: "gametestdig1",
         json: true,
-        index_position: '1',
-        key_type: '',
-        encode_type: '',
+        index_position: "1",
+        key_type: "",
+        encode_type: "",
         lower_bound: getUserName(),
         upper_bound: getUserName(),
         limit: 10,
@@ -92,7 +110,7 @@ const Main = (props) => {
 
   useEffect(() => {
     setAccountName(
-      props.loginInfo.loginType === 'anchor'
+      props.loginInfo.loginType === "anchor"
         ? props.loginInfo.userAccount.auth.toString()
         : props.loginInfo.userAccount
     );
@@ -128,7 +146,11 @@ const Main = (props) => {
           updateGameBalance={updateGameBalance}
           updateUserBalance={updateUserBalance}
         />
-        <Inventory active={inventoryActive} setActive={setInventoryActive} />
+        <Inventory
+          userAccount={props.loginInfo.userAccount}
+          active={inventoryActive}
+          setActive={setInventoryActive}
+        />
         <Craft active={craftActive} setActive={setCraftActive} />
         <Button
           className="control-button"
@@ -137,10 +159,18 @@ const Main = (props) => {
         >
           Inventory
         </Button>
-        <Button className="control-button" onClick={() => setCraftActive(true)} variant="primary">
+        <Button
+          className="control-button"
+          onClick={() => setCraftActive(true)}
+          variant="primary"
+        >
           Craft
         </Button>
-        <Button className="control-button" onClick={() => exchangeShow()} variant="primary">
+        <Button
+          className="control-button"
+          onClick={() => exchangeShow()}
+          variant="primary"
+        >
           Exchange
         </Button>
       </div>

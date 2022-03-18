@@ -16,10 +16,11 @@ export default function Inventory({ userAccount, active, setActive }) {
   const helperSetSelected = (list, id) => {
     const newList = list.map((item) => {
       if (item.id === id) {
-        item.selected = !item.selected;
+        return { ...item, selected: !item.selected };
       }
       return item;
     });
+    
     if (newList.filter((item) => item.selected).length >= 2) {
       return list;
     }

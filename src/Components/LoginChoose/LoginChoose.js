@@ -11,7 +11,7 @@ const LoginChoose = ({ onLogin, active, setActive, wax, anchorLink }) => {
     let userAccount;
     setTimeout(() => {
       changeFetching(false);
-    }, 25000);
+    }, 40000);
     if (type === 'wax') {
       changeFetching(true);
       userAccount = await wax.login();

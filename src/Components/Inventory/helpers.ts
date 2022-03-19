@@ -29,15 +29,6 @@ export const getStaked = async () => {
     show_payer: false,
   });
 
-  // response.data.rows.map(async (row) => {
-  //   const asset = await api.getAsset(row.asset_id);
-  //   stakedList.push({
-  //     id: asset.asset_id,
-  //     imgLink: baseImgLink + asset.data.img,
-  //     selected: false,
-  //     lastMinedT: asset.lastMinedT,
-  //   });
-  // });
   await Promise.all(
     response.data.rows.map((row: any) => {
       return new Promise(async (resolve: any) => {

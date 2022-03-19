@@ -18,12 +18,12 @@ const Main: FC<MainPropsType> = ({ wax, loginInfo }) => {
   const gameBalanceUrl =
     'https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows';
 
-  let [accountName, setAccountName] = useState('');
-  let [exchangeActive, setExchangeActive] = useState(false);
-  let [inventoryActive, setInventoryActive] = useState(false);
-  let [craftActive, setCraftActive] = useState(false);
-  let [userBalance, setUserBalance] = useState({ iron: 0, sulf: 0, oil: 0 });
-  let [gameBalance, setGameBalance] = useState({ iron: 0, sulf: 0, oil: 0 });
+  const [accountName, setAccountName] = useState('');
+  const [exchangeActive, setExchangeActive] = useState(false);
+  const [inventoryActive, setInventoryActive] = useState(false);
+  const [craftActive, setCraftActive] = useState(false);
+  const [userBalance, setUserBalance] = useState({ iron: 0, sulf: 0, oil: 0 });
+  const [gameBalance, setGameBalance] = useState({ iron: 0, sulf: 0, oil: 0 });
 
   const exchangeShow = function() {
     updateUserBalance();

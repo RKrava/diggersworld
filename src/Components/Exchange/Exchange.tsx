@@ -10,9 +10,11 @@ type ExchangePropsType = {
   userBalance: any
   gameBalance: any
   wax: any
-  userAccount: any
-  updateGameBalance: () => void
-  updateUserBalance: () => void
+  setUserBalance: any
+  setGameBalance: any
+  loginInfo: any
+  updateGameBalance: (loginInfo: any, setGameBalance: any) => void
+  updateUserBalance: (loginInfo: any, setUserBalance: any) => void
 }
 
 const Exchange: FC<ExchangePropsType> = ({
@@ -22,7 +24,9 @@ const Exchange: FC<ExchangePropsType> = ({
                                            updateGameBalance,
                                            updateUserBalance,
                                            userBalance,
-                                           userAccount,
+                                           loginInfo,
+                                           setUserBalance,
+                                           setGameBalance,
                                          }) => {
   const [feePercent, setFeePercent] = useState<number>(0);
   const [tokens, setTokens] = useState({
@@ -50,34 +54,34 @@ const Exchange: FC<ExchangePropsType> = ({
   const submitExchange = () => {
     exchangeType === 'deposit' ? deposit() : withdraw();
 
-    setTimeout(() => updateUserBalance(), 3000);
-    setTimeout(() => updateGameBalance(), 3000);
+    setTimeout(() => updateUserBalance(loginInfo, setUserBalance), 3000);
+    setTimeout(() => updateGameBalance(loginInfo, setGameBalance), 3000);
   };
 
   const deposit = () => {
     const action = {
       account: 'kirillllllll',
       name: 'transfers',
-      authorization: [userAccount.auth],
+      authorization: [loginInfo.userAccount.auth],
       data: {
-        from: userAccount.auth.toString().split('@')[0],
+        from: loginInfo.userAccount.auth.toString().split('@')[0],
         to: 'gametestdig1',
         memo: 'deposit',
       },
     };
-    moneyDepositWithdrawWrapper(action, tokens, userAccount);
+    moneyDepositWithdrawWrapper(action, tokens, loginInfo.userAccount);
   };
 
   const withdraw = () => {
     const action = {
       account: 'gametestdig1',
       name: 'withdraw',
-      authorization: [userAccount.auth],
+      authorization: [loginInfo.userAccount.auth],
       data: {
-        owner: userAccount.auth.toString().split('@')[0],
+        owner: loginInfo.userAccount.auth.toString().split('@')[0],
       },
     };
-    moneyDepositWithdrawWrapper(action, tokens, userAccount);
+    moneyDepositWithdrawWrapper(action, tokens, loginInfo.userAccount);
   };
 
   useEffect(() => {

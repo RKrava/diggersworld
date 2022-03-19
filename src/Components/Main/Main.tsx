@@ -4,7 +4,7 @@ import { Button } from 'react-bootstrap';
 import Exchange from '../Exchange/Exchange';
 import Inventory from '../Inventory/Inventory';
 import Craft from '../Craft/Craft';
-import axios from 'axios';
+import { updateGameBalance, updateUserBalance } from './helpers';
 
 type MainPropsType = {
   wax: any
@@ -13,10 +13,6 @@ type MainPropsType = {
 }
 
 const Main: FC<MainPropsType> = ({ wax, loginInfo }) => {
-  const userBalanceUrl =
-    'https://testnet.wax.eosdetroit.io/v1/chain/get_currency_balance';
-  const gameBalanceUrl =
-    'https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows';
 
   const [accountName, setAccountName] = useState('');
   const [exchangeActive, setExchangeActive] = useState(false);
@@ -25,12 +21,7 @@ const Main: FC<MainPropsType> = ({ wax, loginInfo }) => {
   const [userBalance, setUserBalance] = useState({ iron: 0, sulf: 0, oil: 0 });
   const [gameBalance, setGameBalance] = useState({ iron: 0, sulf: 0, oil: 0 });
 
-  const exchangeShow = function() {
-    updateUserBalance();
-    setExchangeActive(true);
-  };
-
-  let mine = () => {
+  const mine = () => {
     const action = {
       account: 'gametestdig1',
       name: 'claim',
@@ -46,72 +37,9 @@ const Main: FC<MainPropsType> = ({ wax, loginInfo }) => {
     });
   };
 
-  let getUserName = function() {
-    return loginInfo.loginType === 'wax'
-      ? loginInfo.userAccount
-      : loginInfo.userAccount.auth.toString().split('@')[0];
-  };
-
-  let updateUserBalance = function() {
-    if (!loginInfo.userAccount) {
-      return null;
-    }
-
-    axios
-      .all([
-        axios.post(userBalanceUrl, {
-          code: 'kirillllllll',
-          account: getUserName(),
-          symbol: 'IRON',
-        }),
-        axios.post(userBalanceUrl, {
-          code: 'kirillllllll',
-          account: getUserName(),
-          symbol: 'SULF',
-        }),
-        axios.post(userBalanceUrl, {
-          code: 'kirillllllll',
-          account: getUserName(),
-          symbol: 'OIL',
-        }),
-      ])
-      .then((response) => {
-        setUserBalance({
-          iron: parseFloat(response[0].data[0].slice(0, 6)),
-          sulf: parseFloat(response[1].data[0].slice(0, 6)),
-          oil: parseFloat(response[2].data[0].slice(0, 6)),
-        });
-      });
-  };
-
-  let updateGameBalance = () => {
-    if (!loginInfo.userAccount) {
-      return null;
-    }
-
-    axios
-      .post(gameBalanceUrl, {
-        code: 'gametestdig1',
-        table: 'userbalance',
-        scope: 'gametestdig1',
-        json: true,
-        index_position: '1',
-        key_type: '',
-        encode_type: '',
-        lower_bound: getUserName(),
-        upper_bound: getUserName(),
-        limit: 10,
-        reverse: false,
-        show_payer: false,
-      })
-      .then((response) => {
-        let balanceArray = response.data.rows[0].balance;
-        setGameBalance({
-          iron: parseFloat(balanceArray[1].slice(0, 6)),
-          sulf: parseFloat(balanceArray[2].slice(0, 6)),
-          oil: parseFloat(balanceArray[0].slice(0, 6)),
-        });
-      });
+  const exchangeShow = () => {
+    updateUserBalance(loginInfo, setUserBalance);
+    setExchangeActive(true);
   };
 
   useEffect(() => {
@@ -120,8 +48,8 @@ const Main: FC<MainPropsType> = ({ wax, loginInfo }) => {
         ? loginInfo.userAccount.auth.toString()
         : loginInfo.userAccount,
     );
-    updateUserBalance();
-    updateGameBalance();
+    updateUserBalance(loginInfo, setUserBalance);
+    updateGameBalance(loginInfo, setGameBalance);
   }, [loginInfo]);
 
   return (
@@ -147,7 +75,9 @@ const Main: FC<MainPropsType> = ({ wax, loginInfo }) => {
           userBalance={userBalance}
           gameBalance={gameBalance}
           wax={wax}
-          userAccount={loginInfo.userAccount}
+          setUserBalance={setUserBalance}
+          setGameBalance={setGameBalance}
+          loginInfo={loginInfo}
           updateGameBalance={updateGameBalance}
           updateUserBalance={updateUserBalance}
         />

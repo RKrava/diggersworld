@@ -3,16 +3,14 @@ import { Button, FormControl, InputGroup } from 'react-bootstrap';
 
 import './Exchange.css';
 import { moneyDepositWithdrawWrapper, updateFeePercent } from './helpers';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '../../redux/store';
+import { setGameBalance, setUserBalance } from '../../redux/user/userSlice';
+import { BalanceEnum, BalanceType } from '../../redux/types';
 
 type ExchangePropsType = {
   active: boolean
   setActive: (isActive: boolean) => void
-  userBalance: any
-  gameBalance: any
-  wax: any
-  setUserBalance: any
-  setGameBalance: any
-  loginInfo: any
   updateGameBalance: (loginInfo: any, setGameBalance: any) => void
   updateUserBalance: (loginInfo: any, setUserBalance: any) => void
 }
@@ -20,13 +18,8 @@ type ExchangePropsType = {
 const Exchange: FC<ExchangePropsType> = ({
                                            active,
                                            setActive,
-                                           gameBalance,
                                            updateGameBalance,
                                            updateUserBalance,
-                                           userBalance,
-                                           loginInfo,
-                                           setUserBalance,
-                                           setGameBalance,
                                          }) => {
   const [feePercent, setFeePercent] = useState<number>(0);
   const [tokens, setTokens] = useState({
@@ -35,6 +28,11 @@ const Exchange: FC<ExchangePropsType> = ({
     oil: 0,
   });
   const [exchangeType, setExchangeType] = useState('deposit');
+  const dispatch = useDispatch();
+
+  const userBalance = useSelector((state: RootState) => state.user.userBalance);
+  const gameBalance = useSelector((state: RootState) => state.user.gameBalance);
+  const loginInfo = useSelector((state: RootState) => state.user.loginInfo);
 
   const changeExchangeType = (type: string) => {
     exchangeType != type && setExchangeType(type);
@@ -42,9 +40,9 @@ const Exchange: FC<ExchangePropsType> = ({
 
   const tokenHandleChange = (e: any) => {
     const value = parseFloat(e.currentTarget.value);
-    const name = e.currentTarget.name;
+    const name: BalanceEnum = e.currentTarget.name;
 
-    const balance = exchangeType === 'deposit' ? userBalance : gameBalance;
+    const balance: BalanceType = exchangeType === 'deposit' ? userBalance : gameBalance;
 
     const updatedValue = value > balance[name] ? balance[name] : value;
 
@@ -54,8 +52,8 @@ const Exchange: FC<ExchangePropsType> = ({
   const submitExchange = () => {
     exchangeType === 'deposit' ? deposit() : withdraw();
 
-    setTimeout(() => updateUserBalance(loginInfo, setUserBalance), 3000);
-    setTimeout(() => updateGameBalance(loginInfo, setGameBalance), 3000);
+    setTimeout(() => updateUserBalance(loginInfo, dispatch(setUserBalance)), 3000);
+    setTimeout(() => updateGameBalance(loginInfo, dispatch(setGameBalance)), 3000);
   };
 
   const deposit = () => {

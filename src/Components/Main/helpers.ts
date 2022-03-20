@@ -1,7 +1,8 @@
 import axios from 'axios';
 import { getUserName } from '../helpers';
+import { setGameBalance, setUserBalance } from '../../redux/user/userSlice';
 
-export const updateUserBalance = (loginInfo: any, setUserBalance: any) => {
+export const updateUserBalance = (loginInfo: any, dispatch: any) => {
   const userBalanceUrl =
     'https://testnet.wax.eosdetroit.io/v1/chain/get_currency_balance';
 
@@ -28,15 +29,15 @@ export const updateUserBalance = (loginInfo: any, setUserBalance: any) => {
       }),
     ])
     .then((response) => {
-      setUserBalance({
+      dispatch(setUserBalance({
         iron: parseFloat(response[0].data[0].slice(0, 6)),
         sulf: parseFloat(response[1].data[0].slice(0, 6)),
         oil: parseFloat(response[2].data[0].slice(0, 6)),
-      });
+      }));
     });
 };
 
-export const updateGameBalance = (loginInfo: any, setGameBalance: any) => {
+export const updateGameBalance = (loginInfo: any, dispatch: any) => {
   const gameBalanceUrl =
     'https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows';
   if (!loginInfo.userAccount) {
@@ -60,10 +61,10 @@ export const updateGameBalance = (loginInfo: any, setGameBalance: any) => {
     })
     .then((response) => {
       const balanceArray = response.data.rows[0].balance;
-      setGameBalance({
+      dispatch(setGameBalance({
         iron: parseFloat(balanceArray[1].slice(0, 6)),
         sulf: parseFloat(balanceArray[2].slice(0, 6)),
         oil: parseFloat(balanceArray[0].slice(0, 6)),
-      });
+      }));
     });
 };

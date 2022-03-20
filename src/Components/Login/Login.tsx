@@ -6,7 +6,7 @@ import mainLogoImg from '../../img/diggersworld-logo.png';
 
 type LoginPropsType = {
   show: boolean,
-  onLogin: (lType: any, uAccount: any) => void
+  onLogin: () => void
 }
 
 const Login: FC<LoginPropsType> = ({ show, onLogin }) => {

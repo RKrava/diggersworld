@@ -1,11 +1,12 @@
 import './Inventory.css';
 import React, { FC } from 'react';
 import InventoryItem from './InventoryItem';
+import {InventoryItemType} from "../types";
 
 type InventoryItemListPropsType = {
   type: string
-  items: any
-  setSelected: (id: number, type: string) => void
+  items: Array<InventoryItemType>
+  setSelected: (id: string, type: string) => void
 }
 
 const InventoryItemList: FC<InventoryItemListPropsType> = ({ type, items, setSelected }) => {

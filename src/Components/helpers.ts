@@ -1,5 +1,5 @@
-export const getUserName = (loginInfo: any) => {
-  return loginInfo.loginType === 'wax'
-    ? loginInfo.userAccount
-    : loginInfo.userAccount.auth.toString().split('@')[0];
+import {UserDataType} from "./types";
+
+export const sendTransaction = (userData: UserDataType) => {
+
 };

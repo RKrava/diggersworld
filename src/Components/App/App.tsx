@@ -5,18 +5,13 @@ import Main from '../Main/Main';
 import Waiting from '../Waiting/Waiting';
 
 import './App.css';
-import { useDispatch } from 'react-redux';
-import { setLoginInfo } from '../../redux/user/userSlice';
 
 const App = () => {
-  const [isLoggined, setIsLogined] = useState(false);
+  const [isLogged, setIsLogged] = useState(false);
   const [isWaiting] = useState(false);
 
-  const dispatch = useDispatch();
-
-  const onLogin = (lType: any, uAccount: any) => {
-    dispatch(setLoginInfo({ loginType: lType, userAccount: uAccount }));
-    setIsLogined(true);
+  const onLogin = () => {
+    setIsLogged(true);
   };
 
   return (
@@ -24,7 +19,7 @@ const App = () => {
       <Waiting active={isWaiting} />
       <Login
         onLogin={onLogin}
-        show={!isLoggined}
+        show={!isLogged}
       />
       <Main />
     </>

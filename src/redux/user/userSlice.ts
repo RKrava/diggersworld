@@ -1,21 +1,25 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import * as waxjs from '@waxio/waxjs/dist';
 import { BalanceType } from '../types';
+import {InventoryItemType, UserDataType} from "../../Components/types";
 
 export interface UserState {
-  loginInfo: any;
-  stakedList: any;
-  unStakedList: any;
-  wax: any;
+  userData: UserDataType;
+  stakedList: Array<InventoryItemType>;
+  unStakedList: Array<InventoryItemType>;
   userBalance: BalanceType;
   gameBalance: BalanceType;
 }
 
 const initialState: UserState = {
-  loginInfo: 0,
-  wax: new waxjs.WaxJS({
-    rpcEndpoint: 'https://wax.greymass.com',
-  }),
+  userData: {
+    loginType: "",
+    accountName: "",
+    anchorSession: {},
+    waxSession: new waxjs.WaxJS({
+      rpcEndpoint: 'https://wax.greymass.com',
+    })
+  },
   userBalance: {
     iron: 0,
     sulf: 0,
@@ -34,8 +38,8 @@ export const userSlice = createSlice({
   name: 'user',
   initialState,
   reducers: {
-    setLoginInfo: (state: UserState, action: PayloadAction<any>) => {
-      state.loginInfo = action.payload;
+    setUserData: (state: UserState, action: PayloadAction<any>) => {
+      state.userData = action.payload;
     },
     setUserBalance: (state: UserState, action: PayloadAction<BalanceType>) => {
       state.userBalance = action.payload;
@@ -53,6 +57,6 @@ export const userSlice = createSlice({
 });
 
 // Action creators are generated for each case reducer function
-export const { setLoginInfo, setUserBalance, setGameBalance, setStakedList, setUnStakedList } = userSlice.actions;
+export const { setUserData, setUserBalance, setGameBalance, setStakedList, setUnStakedList } = userSlice.actions;
 
 export default userSlice.reducer;

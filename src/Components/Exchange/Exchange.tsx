@@ -7,12 +7,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../redux/store';
 import { setGameBalance, setUserBalance } from '../../redux/user/userSlice';
 import { BalanceEnum, BalanceType } from '../../redux/types';
+import {UserDataType} from "../types";
 
 type ExchangePropsType = {
   active: boolean
   setActive: (isActive: boolean) => void
-  updateGameBalance: (loginInfo: any, setGameBalance: any) => void
-  updateUserBalance: (loginInfo: any, setUserBalance: any) => void
+  updateGameBalance: (userData: UserDataType, setGameBalance: any) => void
+  updateUserBalance: (userData: UserDataType, setUserBalance: any) => void
 }
 
 const Exchange: FC<ExchangePropsType> = ({
@@ -32,10 +33,10 @@ const Exchange: FC<ExchangePropsType> = ({
 
   const userBalance = useSelector((state: RootState) => state.user.userBalance);
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance);
-  const loginInfo = useSelector((state: RootState) => state.user.loginInfo);
+  const userData = useSelector((state: RootState) => state.user.userData);
 
   const changeExchangeType = (type: string) => {
-    exchangeType != type && setExchangeType(type);
+    exchangeType !== type && setExchangeType(type);
   };
 
   const tokenHandleChange = (e: any) => {
@@ -52,34 +53,34 @@ const Exchange: FC<ExchangePropsType> = ({
   const submitExchange = () => {
     exchangeType === 'deposit' ? deposit() : withdraw();
 
-    setTimeout(() => updateUserBalance(loginInfo, dispatch(setUserBalance)), 3000);
-    setTimeout(() => updateGameBalance(loginInfo, dispatch(setGameBalance)), 3000);
+    setTimeout(() => updateUserBalance(userData, dispatch), 3000);
+    setTimeout(() => updateGameBalance(userData, dispatch), 3000);
   };
 
   const deposit = () => {
     const action = {
       account: 'kirillllllll',
       name: 'transfers',
-      authorization: [loginInfo.userAccount.auth],
+      authorization: [userData.anchorSession.auth],
       data: {
-        from: loginInfo.userAccount.auth.toString().split('@')[0],
+        from: userData.accountName,
         to: 'gametestdig1',
         memo: 'deposit',
       },
     };
-    moneyDepositWithdrawWrapper(action, tokens, loginInfo.userAccount);
+    moneyDepositWithdrawWrapper(action, tokens, userData);
   };
 
   const withdraw = () => {
     const action = {
       account: 'gametestdig1',
       name: 'withdraw',
-      authorization: [loginInfo.userAccount.auth],
+      authorization: [userData.anchorSession.auth],
       data: {
-        owner: loginInfo.userAccount.auth.toString().split('@')[0],
+        owner: userData.accountName,
       },
     };
-    moneyDepositWithdrawWrapper(action, tokens, loginInfo.userAccount);
+    moneyDepositWithdrawWrapper(action, tokens, userData);
   };
 
   useEffect(() => {

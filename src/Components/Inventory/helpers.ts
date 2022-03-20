@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { ExplorerApi } from 'atomicassets';
+import {InventoryItemType, UserDataType} from "../types";
 
 const baseImgLink = 'https://ipfs.atomichub.io/ipfs/';
 const getStakedUrl =
@@ -12,7 +13,7 @@ const api = new ExplorerApi(
 );
 
 export const getStaked = async () => {
-  let stakedList: any = [];
+  let stakedList: Array<InventoryItemType> = [];
 
   const response = await axios.post(getStakedUrl, {
     json: true,
@@ -30,14 +31,14 @@ export const getStaked = async () => {
   });
 
   await Promise.all(
-    response.data.rows.map((row: any) => {
+    response.data.rows.map((row: {asset_id : string}) => {
       return new Promise(async (resolve: any) => {
-        return api.getAsset(row.asset_id).then((asset: any) => {
+        return api.getAsset(row.asset_id).then((asset) => {
           stakedList.push({
             id: asset.asset_id,
             imgLink: baseImgLink + asset.data.img,
             selected: false,
-            lastMinedT: asset.lastMinedT,
+            //lastMinedT: row.lastMinedT,
           });
           resolve();
         });
@@ -53,54 +54,55 @@ export const getUnstaked = async () => {
     owner: 'romatester11',
     collection_name: 'testgamedigg',
   });
-  let unstakedList: any = [];
+  let unstakedList: Array<InventoryItemType> = [];
 
   assets.map((asset) => {
     unstakedList.push({
       id: asset.asset_id,
       imgLink: baseImgLink + asset.data.img,
-      selected: false,
+      selected: false
     });
   });
 
   return unstakedList;
 };
 
-export const stake = (unstaked: any, userAccount: any, updateInventory: any) => {
-  const item = unstaked.filter((item: any) => item.selected)[0];
+//TODO: Fix for wax wallet
+export const stake = (unstaked: Array<InventoryItemType>, userData: UserDataType, updateInventory: () => void) => {
+  const item = unstaked.filter((item: InventoryItemType) => item.selected)[0];
 
   const action = {
     account: 'atomicassets',
     name: 'transfer',
-    authorization: [userAccount.auth],
+    authorization: [userData.anchorSession.auth],
     data: {
-      from: userAccount.auth.toString().split('@')[0],
+      from: userData.accountName,
       to: 'gametestdig1',
       asset_ids: [item.id],
       memo: 'stake',
     },
   };
 
-  userAccount.transact({ action }).then(({ transaction }: any) => {
+  userData.anchorSession.transact({ action }).then(({transaction}: any) => {
     console.log(`Transaction broadcast! Id: ${transaction.id}`);
     setTimeout(() => updateInventory(), 20000);
   });
 };
 
-export const unstake = (staked: any, userAccount: any, updateInventory: any) => {
-  const item = staked.filter((item: any) => item.selected)[0];
+export const unstake = (staked: Array<InventoryItemType>, userData: UserDataType, updateInventory: () => void) => {
+  const item = staked.filter((item) => item.selected)[0];
 
   const action = {
     account: 'gametestdig1',
     name: 'unstake',
-    authorization: [userAccount.auth],
+    authorization: [userData.anchorSession.auth],
     data: {
       asset_owner: 'romatester11',
       asset_id: item.id,
     },
   };
 
-  userAccount.transact({ action }).then(({ transaction }: any) => {
+  userData.anchorSession.transact({ action }).then(({ transaction }: any) => {
     console.log(`Transaction broadcast! Id: ${transaction.id}`);
     setTimeout(() => updateInventory(), 20000);
   });

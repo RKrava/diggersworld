@@ -6,6 +6,7 @@ import { getStaked, getUnstaked, stake, unstake } from './helpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { setStakedList, setUnStakedList } from '../../redux/user/userSlice';
 import { RootState } from '../../redux/store';
+import {InventoryItemType} from "../types";
 
 type InventoryPropsType = {
   active: boolean,
@@ -16,15 +17,15 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
   const dispatch = useDispatch();
   const stakedList = useSelector((state: RootState) => state.user.stakedList);
   const unStakedList = useSelector((state: RootState) => state.user.unStakedList);
-  const userAccount = useSelector((state: RootState) => state.user.loginInfo).userAccount;
+  const userData = useSelector((state: RootState) => state.user.userData);
   
   const updateInventory = async () => {
     dispatch(setUnStakedList(await getUnstaked()));
     dispatch(setStakedList(await getStaked()));
   };
 
-  const helperSetSelected = (list: Array<{ selected: boolean, id: number }>, id: number): any => {
-    return list.map((item: { selected: boolean, id: number }) => {
+  const helperSetSelected = (list: Array<InventoryItemType>, id: string): Array<InventoryItemType> => {
+    return list.map((item: InventoryItemType) => {
       if (item.id === id) {
         return { ...item, selected: !item.selected };
       }
@@ -35,7 +36,7 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
     });
   };
 
-  const setSelected = function(id: number, type: any) {
+  const setSelected = function(id: string, type: string) {
     if (type === 'staked') {
       dispatch(setStakedList(helperSetSelected(stakedList, id)));
     } else {
@@ -75,14 +76,14 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
           </div>
           <div className='button-container'>
             <Button
-              onClick={() => unstake(stakedList, userAccount, updateInventory)}
+              onClick={() => unstake(stakedList, userData, updateInventory)}
               className='inventory-button unstake-button'
               variant='primary'
             >
               Unstake
             </Button>
             <Button
-              onClick={() => stake(unStakedList, userAccount, updateInventory)}
+              onClick={() => stake(unStakedList, userData, updateInventory)}
               className='inventory-button stake-button'
               variant='primary'
             >

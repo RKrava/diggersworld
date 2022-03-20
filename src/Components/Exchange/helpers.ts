@@ -1,4 +1,6 @@
 import axios from 'axios';
+import {BalanceType} from "../../redux/types";
+import {UserDataType} from "../types";
 
 export const updateFeePercent = (setFeePercent: (fee: number) => void) => {
   const feePercentUrl = `https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows`;
@@ -38,7 +40,7 @@ export const getTokenQuantities = (tokens: { sulf: number, iron: number, oil: nu
   return quantities;
 };
 
-export const moneyDepositWithdrawWrapper = (action: any, tokens: any, userAccount: any) => {
+export const moneyDepositWithdrawWrapper = (action: any, tokens: BalanceType, userData: UserDataType) => {
   const quantities = getTokenQuantities(tokens);
 
   if (quantities.length === 0) {
@@ -46,7 +48,8 @@ export const moneyDepositWithdrawWrapper = (action: any, tokens: any, userAccoun
   }
   action.data.quantities = quantities;
 
-  userAccount.transact({ action }).then(({ transaction }: { transaction: { id: string } }) => {
+  //TODO: Create method sendTransaction for wax and anchor logic
+    userData.anchorSession.transact({ action }).then(({ transaction }: { transaction: { id: string } }) => {
     console.log(`Transaction broadcast! Id: ${transaction.id}`);
   });
 };

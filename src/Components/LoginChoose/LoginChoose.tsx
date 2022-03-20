@@ -4,22 +4,24 @@ import Waiting from '../Waiting/Waiting';
 import AnchorLink from 'anchor-link';
 import waxImg from '../../img/wax-primary-logo.png';
 import anchorImg from '../../img/anchor.png';
-import { useSelector } from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import { RootState } from '../../redux/store';
 import AnchorLinkBrowserTransport from 'anchor-link-browser-transport';
+import {setUserData} from "../../redux/user/userSlice";
 
 type LoginChoosePropsType = {
-  onLogin: (lType: any, uAccount: any) => void,
+  onLogin: () => void,
   active: boolean,
   setActive: (isActive: boolean) => void
 }
 
 const LoginChoose: FC<LoginChoosePropsType> = ({ onLogin, active, setActive }) => {
   const [isFetching, changeFetching] = useState(false);
-  const wax = useSelector((state: RootState) => state.user.wax);
+  const userData = useSelector((state: RootState) => state.user.userData);
+
+  const dispatch = useDispatch();
 
   const transport = new AnchorLinkBrowserTransport();
-
   const anchorLink = new AnchorLink({
     transport,
     chains: [
@@ -34,20 +36,32 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ onLogin, active, setActive }) =
   });
 
   const login = async (type: string) => {
-    let userAccount;
     setTimeout(() => {
       changeFetching(false);
     }, 40000);
+
+    let newUserData = {
+      loginType: userData.loginType,
+      accountName: userData.accountName,
+      anchorSession: userData.anchorSession,
+      waxSession: userData.waxSession
+    };
+
+    newUserData.loginType = type;
+
     if (type === 'wax') {
       changeFetching(true);
-      userAccount = await wax.login();
+      newUserData.accountName = await newUserData.waxSession.login();
     } else {
       changeFetching(true);
       const identity = await anchorLink.login('diggersworld');
       const { session } = identity;
-      userAccount = session;
+      newUserData.anchorSession = session;
+      newUserData.accountName = session.auth.toString().split('@')[0];
     }
-    onLogin(type, userAccount);
+
+    dispatch(setUserData(newUserData));
+    onLogin();
     changeFetching(false);
   };
 

@@ -1,12 +1,13 @@
 import axios from 'axios';
-import { getUserName } from '../helpers';
 import { setGameBalance, setUserBalance } from '../../redux/user/userSlice';
+import {UserDataType} from "../types";
 
-export const updateUserBalance = (loginInfo: any, dispatch: any) => {
+export const updateUserBalance = (userData: UserDataType, dispatch: any) => {
   const userBalanceUrl =
     'https://testnet.wax.eosdetroit.io/v1/chain/get_currency_balance';
 
-  if (!loginInfo.userAccount) {
+  //TODO: Wax session check (Or add isLogged field to userData)
+  if (!userData.anchorSession) {
     return null;
   }
 
@@ -14,17 +15,17 @@ export const updateUserBalance = (loginInfo: any, dispatch: any) => {
     .all([
       axios.post(userBalanceUrl, {
         code: 'kirillllllll',
-        account: getUserName(loginInfo),
+        account: userData.accountName,
         symbol: 'IRON',
       }),
       axios.post(userBalanceUrl, {
         code: 'kirillllllll',
-        account: getUserName(loginInfo),
+        account: userData.accountName,
         symbol: 'SULF',
       }),
       axios.post(userBalanceUrl, {
         code: 'kirillllllll',
-        account: getUserName(loginInfo),
+        account: userData.accountName,
         symbol: 'OIL',
       }),
     ])
@@ -37,12 +38,14 @@ export const updateUserBalance = (loginInfo: any, dispatch: any) => {
     });
 };
 
-export const updateGameBalance = (loginInfo: any, dispatch: any) => {
+export const updateGameBalance = (userData: UserDataType, dispatch: any) => {
   const gameBalanceUrl =
     'https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows';
-  if (!loginInfo.userAccount) {
-    return null;
-  }
+
+    //TODO: Wax session check (Or add isLogged field to userData)
+    if (!userData.anchorSession) {
+        return null;
+    }
 
   axios
     .post(gameBalanceUrl, {
@@ -53,8 +56,8 @@ export const updateGameBalance = (loginInfo: any, dispatch: any) => {
       index_position: '1',
       key_type: '',
       encode_type: '',
-      lower_bound: getUserName(loginInfo),
-      upper_bound: getUserName(loginInfo),
+      lower_bound: userData.accountName,
+      upper_bound: userData.accountName,
       limit: 10,
       reverse: false,
       show_payer: false,

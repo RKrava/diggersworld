@@ -19,38 +19,34 @@ const Main: FC<MainPropsType> = () => {
   const dispatch = useDispatch();
 
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance);
-  const loginInfo = useSelector((state: RootState) => state.user.loginInfo);
+  const userData = useSelector((state: RootState) => state.user.userData);
 
   const mine = () => {
     const action = {
       account: 'gametestdig1',
       name: 'claim',
-      authorization: [loginInfo.userAccount.auth],
+      authorization: [userData.anchorSession.auth],
       data: {
-        asset_owner: [loginInfo.userAccount.auth],
+        asset_owner: [userData.accountName],
         //asset_id: ,
       },
     };
 
-    loginInfo.userAccount.transact({ action }).then(({ transaction }: any) => {
+    userData.anchorSession.transact({ action }).then(({ transaction }: any) => {
       console.log(`Transaction broadcast! Id: ${transaction.id}`);
     });
   };
 
   const exchangeShow = () => {
-    updateUserBalance(loginInfo, dispatch);
+    updateUserBalance(userData, dispatch);
     setExchangeActive(true);
   };
 
   useEffect(() => {
-    setAccountName(
-      loginInfo.loginType === 'anchor'
-        ? loginInfo.userAccount.auth.toString()
-        : loginInfo.userAccount,
-    );
-    updateUserBalance(loginInfo, dispatch);
-    updateGameBalance(loginInfo, dispatch);
-  }, [loginInfo]);
+    setAccountName(userData.accountName);
+    updateUserBalance(userData, dispatch);
+    updateGameBalance(userData, dispatch);
+  }, [userData]);
 
   return (
     <div className='main-container'>

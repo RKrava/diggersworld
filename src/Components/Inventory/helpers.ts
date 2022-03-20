@@ -70,8 +70,8 @@ export const stake = (unstaked: any, userAccount: any, updateInventory: any) => 
   const item = unstaked.filter((item: any) => item.selected)[0];
 
   const action = {
-    account: 'kirillllllll',
-    name: 'transfers',
+    account: 'atomicassets',
+    name: 'transfer',
     authorization: [userAccount.auth],
     data: {
       from: userAccount.auth.toString().split('@')[0],

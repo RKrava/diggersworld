@@ -2,20 +2,36 @@ import './LoginChoose.css';
 import React, { FC, useState } from 'react';
 import Waiting from '../Waiting/Waiting';
 import AnchorLink from 'anchor-link';
-import * as waxjs from '@waxio/waxjs/dist';
 import waxImg from '../../img/wax-primary-logo.png';
 import anchorImg from '../../img/anchor.png';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../redux/store';
+import AnchorLinkBrowserTransport from 'anchor-link-browser-transport';
 
 type LoginChoosePropsType = {
-  anchorLink: AnchorLink,
-  wax: waxjs.WaxJS,
   onLogin: (lType: any, uAccount: any) => void,
   active: boolean,
   setActive: (isActive: boolean) => void
 }
 
-const LoginChoose: FC<LoginChoosePropsType> = ({ onLogin, active, setActive, wax, anchorLink }) => {
+const LoginChoose: FC<LoginChoosePropsType> = ({ onLogin, active, setActive }) => {
   const [isFetching, changeFetching] = useState(false);
+  const wax = useSelector((state: RootState) => state.user.wax);
+
+  const transport = new AnchorLinkBrowserTransport();
+
+  const anchorLink = new AnchorLink({
+    transport,
+    chains: [
+      {
+        //chainId: '1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4',
+        //nodeUrl: 'https://wax.greymass.com',
+        chainId:
+          'f16b1833c747c43682f4386fca9cbb327929334a762755ebec17f6f23c9b8a12',
+        nodeUrl: 'https://waxtestnet.greymass.com',
+      },
+    ],
+  });
 
   const login = async (type: string) => {
     let userAccount;

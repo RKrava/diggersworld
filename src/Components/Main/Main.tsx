@@ -5,21 +5,21 @@ import Exchange from '../Exchange/Exchange';
 import Inventory from '../Inventory/Inventory';
 import Craft from '../Craft/Craft';
 import { updateGameBalance, updateUserBalance } from './helpers';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '../../redux/store';
 
-type MainPropsType = {
-  wax: any
-  loginInfo: any
-  setWaitingActive: (isWaiting: boolean) => void
-}
+type MainPropsType = {}
 
-const Main: FC<MainPropsType> = ({ wax, loginInfo }) => {
+const Main: FC<MainPropsType> = () => {
 
   const [accountName, setAccountName] = useState('');
   const [exchangeActive, setExchangeActive] = useState(false);
   const [inventoryActive, setInventoryActive] = useState(false);
   const [craftActive, setCraftActive] = useState(false);
-  const [userBalance, setUserBalance] = useState({ iron: 0, sulf: 0, oil: 0 });
-  const [gameBalance, setGameBalance] = useState({ iron: 0, sulf: 0, oil: 0 });
+  const dispatch = useDispatch();
+
+  const gameBalance = useSelector((state: RootState) => state.user.gameBalance);
+  const loginInfo = useSelector((state: RootState) => state.user.loginInfo);
 
   const mine = () => {
     const action = {
@@ -38,7 +38,7 @@ const Main: FC<MainPropsType> = ({ wax, loginInfo }) => {
   };
 
   const exchangeShow = () => {
-    updateUserBalance(loginInfo, setUserBalance);
+    updateUserBalance(loginInfo, dispatch);
     setExchangeActive(true);
   };
 
@@ -48,8 +48,8 @@ const Main: FC<MainPropsType> = ({ wax, loginInfo }) => {
         ? loginInfo.userAccount.auth.toString()
         : loginInfo.userAccount,
     );
-    updateUserBalance(loginInfo, setUserBalance);
-    updateGameBalance(loginInfo, setGameBalance);
+    updateUserBalance(loginInfo, dispatch);
+    updateGameBalance(loginInfo, dispatch);
   }, [loginInfo]);
 
   return (
@@ -72,17 +72,10 @@ const Main: FC<MainPropsType> = ({ wax, loginInfo }) => {
         <Exchange
           active={exchangeActive}
           setActive={setExchangeActive}
-          userBalance={userBalance}
-          gameBalance={gameBalance}
-          wax={wax}
-          setUserBalance={setUserBalance}
-          setGameBalance={setGameBalance}
-          loginInfo={loginInfo}
           updateGameBalance={updateGameBalance}
           updateUserBalance={updateUserBalance}
         />
         <Inventory
-          userAccount={loginInfo.userAccount}
           active={inventoryActive}
           setActive={setInventoryActive}
         />

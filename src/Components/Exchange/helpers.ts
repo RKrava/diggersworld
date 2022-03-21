@@ -1,6 +1,7 @@
 import axios from 'axios';
 import {BalanceType} from "../../redux/types";
 import {UserDataType} from "../types";
+import { sendTransaction } from "../api/transact.api";
 
 export const updateFeePercent = (setFeePercent: (fee: number) => void) => {
   const feePercentUrl = `https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows`;
@@ -48,8 +49,7 @@ export const moneyDepositWithdrawWrapper = (action: any, tokens: BalanceType, us
   }
   action.data.quantities = quantities;
 
-  //TODO: Create method sendTransaction for wax and anchor logic
-    userData.anchorSession.transact({ action }).then(({ transaction }: { transaction: { id: string } }) => {
+  sendTransaction(userData, action).then(({ transaction }: { transaction: { id: string } }) => {
     console.log(`Transaction broadcast! Id: ${transaction.id}`);
   });
 };

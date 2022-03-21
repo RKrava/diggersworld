@@ -1,5 +1,10 @@
+export enum WalletEnum {
+    wax = "wax",
+    anchor = "anchor"
+}
+
 export type UserDataType = {
-    loginType: string,
+    loginType: WalletEnum,
     accountName: string,
     anchorSession: any,
     waxSession: any

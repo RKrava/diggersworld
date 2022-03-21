@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { ExplorerApi } from 'atomicassets';
 import {InventoryItemType, UserDataType} from "../types";
+import { sendTransaction } from "../api/transact.api";
 
 const baseImgLink = 'https://ipfs.atomichub.io/ipfs/';
 const getStakedUrl =
@@ -67,7 +68,6 @@ export const getUnstaked = async () => {
   return unstakedList;
 };
 
-//TODO: Fix for wax wallet
 export const stake = (unstaked: Array<InventoryItemType>, userData: UserDataType, updateInventory: () => void) => {
   const item = unstaked.filter((item: InventoryItemType) => item.selected)[0];
 
@@ -83,7 +83,7 @@ export const stake = (unstaked: Array<InventoryItemType>, userData: UserDataType
     },
   };
 
-  userData.anchorSession.transact({ action }).then(({transaction}: any) => {
+  sendTransaction(userData, action).then(({transaction}: any) => {
     console.log(`Transaction broadcast! Id: ${transaction.id}`);
     setTimeout(() => updateInventory(), 20000);
   });
@@ -102,7 +102,7 @@ export const unstake = (staked: Array<InventoryItemType>, userData: UserDataType
     },
   };
 
-  userData.anchorSession.transact({ action }).then(({ transaction }: any) => {
+  sendTransaction(userData, action).then(({ transaction }: any) => {
     console.log(`Transaction broadcast! Id: ${transaction.id}`);
     setTimeout(() => updateInventory(), 20000);
   });

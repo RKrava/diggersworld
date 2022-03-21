@@ -5,11 +5,10 @@ import './Login.css';
 import mainLogoImg from '../../img/diggersworld-logo.png';
 
 type LoginPropsType = {
-  show: boolean,
-  onLogin: () => void
+  show: boolean
 }
 
-const Login: FC<LoginPropsType> = ({ show, onLogin }) => {
+const Login: FC<LoginPropsType> = ({ show }) => {
   const [showLoginChoose, setShowLoginChoose] = useState(false);
 
   if (!show) {
@@ -26,7 +25,6 @@ const Login: FC<LoginPropsType> = ({ show, onLogin }) => {
         </div>
       </div>
       <LoginChoose
-        onLogin={onLogin}
         active={showLoginChoose}
         setActive={setShowLoginChoose}
       />

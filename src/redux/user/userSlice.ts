@@ -1,9 +1,10 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import * as waxjs from '@waxio/waxjs/dist';
 import { BalanceType } from '../types';
-import {InventoryItemType, UserDataType} from "../../Components/types";
+import { InventoryItemType, UserDataType, WalletEnum } from "../../Components/types";
 
 export interface UserState {
+  isLoggedIn: boolean
   userData: UserDataType;
   stakedList: Array<InventoryItemType>;
   unStakedList: Array<InventoryItemType>;
@@ -12,8 +13,9 @@ export interface UserState {
 }
 
 const initialState: UserState = {
+  isLoggedIn: false,
   userData: {
-    loginType: "",
+    loginType: WalletEnum.wax,
     accountName: "",
     anchorSession: {},
     waxSession: new waxjs.WaxJS({
@@ -40,6 +42,7 @@ export const userSlice = createSlice({
   reducers: {
     setUserData: (state: UserState, action: PayloadAction<any>) => {
       state.userData = action.payload;
+      state.isLoggedIn = true;
     },
     setUserBalance: (state: UserState, action: PayloadAction<BalanceType>) => {
       state.userBalance = action.payload;

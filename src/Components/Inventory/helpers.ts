@@ -13,43 +13,6 @@ const api = new ExplorerApi(
   { fetch } as any,
 );
 
-export const getStaked = async () => {
-  let stakedList: Array<InventoryItemType> = [];
-
-  const response = await axios.post(getStakedUrl, {
-    json: true,
-    code: 'gametestdig1',
-    table: 'tools',
-    scope: 'gametestdig1',
-    index_position: '2',
-    key_type: 'name',
-    encode_type: '',
-    lower_bound: 'romatester11',
-    upper_bound: '',
-    limit: 10,
-    reverse: false,
-    show_payer: false,
-  });
-
-  await Promise.all(
-    response.data.rows.map((row: {asset_id : string}) => {
-      return new Promise(async (resolve: any) => {
-        return api.getAsset(row.asset_id).then((asset) => {
-          stakedList.push({
-            id: asset.asset_id,
-            imgLink: baseImgLink + asset.data.img,
-            selected: false,
-            //lastMinedT: row.lastMinedT,
-          });
-          resolve();
-        });
-      });
-    }),
-  );
-
-  return stakedList;
-};
-
 export const getUnstaked = async () => {
   const assets = await api.getAssets({
     owner: 'romatester11',

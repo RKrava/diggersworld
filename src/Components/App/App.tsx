@@ -5,21 +5,18 @@ import Main from '../Main/Main';
 import Waiting from '../Waiting/Waiting';
 
 import './App.css';
+import { useSelector } from "react-redux";
+import { RootState } from "../../redux/store";
 
 const App = () => {
-  const [isLogged, setIsLogged] = useState(false);
   const [isWaiting] = useState(false);
-
-  const onLogin = () => {
-    setIsLogged(true);
-  };
+  const isLoggedIn = useSelector((state: RootState) => state.user.isLoggedIn);
 
   return (
     <>
       <Waiting active={isWaiting} />
       <Login
-        onLogin={onLogin}
-        show={!isLogged}
+        show={!isLoggedIn}
       />
       <Main />
     </>

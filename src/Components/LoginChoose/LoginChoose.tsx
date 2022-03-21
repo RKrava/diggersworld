@@ -4,18 +4,18 @@ import Waiting from '../Waiting/Waiting';
 import AnchorLink from 'anchor-link';
 import waxImg from '../../img/wax-primary-logo.png';
 import anchorImg from '../../img/anchor.png';
-import {useDispatch, useSelector} from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../redux/store';
 import AnchorLinkBrowserTransport from 'anchor-link-browser-transport';
-import {setUserData} from "../../redux/user/userSlice";
+import { setUserData } from "../../redux/user/userSlice";
+import { WalletEnum } from "../types";
 
 type LoginChoosePropsType = {
-  onLogin: () => void,
   active: boolean,
   setActive: (isActive: boolean) => void
 }
 
-const LoginChoose: FC<LoginChoosePropsType> = ({ onLogin, active, setActive }) => {
+const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
   const [isFetching, changeFetching] = useState(false);
   const userData = useSelector((state: RootState) => state.user.userData);
 
@@ -35,7 +35,7 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ onLogin, active, setActive }) =
     ],
   });
 
-  const login = async (type: string) => {
+  const login = async (type: WalletEnum) => {
     setTimeout(() => {
       changeFetching(false);
     }, 40000);
@@ -61,7 +61,6 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ onLogin, active, setActive }) =
     }
 
     dispatch(setUserData(newUserData));
-    onLogin();
     changeFetching(false);
   };
 
@@ -77,7 +76,7 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ onLogin, active, setActive }) =
         onClick={(e) => e.stopPropagation()}
       >
         <p className='login-choose-header'>Select wallet</p>
-        <button className='login-choose-button' onClick={() => login('wax')}>
+        <button className='login-choose-button' onClick={() => login(WalletEnum.wax)}>
           <img
             className='login-button--img'
             src={waxImg}
@@ -85,7 +84,7 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ onLogin, active, setActive }) =
           />
           <p className='login-button--text'>Wax Wallet</p>
         </button>
-        <button className='login-choose-button' onClick={() => login('anchor')}>
+        <button className='login-choose-button' onClick={() => login(WalletEnum.anchor)}>
           <img
             className='login-button--img'
             id='login-img-anchor'

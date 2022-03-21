@@ -2,11 +2,12 @@ import './Inventory.css';
 import React, { FC, useEffect } from 'react';
 import { Button } from 'react-bootstrap';
 import InventoryItemList from './InventoryItemList';
-import { getStaked, getUnstaked, stake, unstake } from './helpers';
+import { getUnstaked, stake, unstake } from './helpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { setStakedList, setUnStakedList } from '../../redux/user/userSlice';
 import { RootState } from '../../redux/store';
 import {InventoryItemType} from "../types";
+import { getStakedListThunk } from "../../redux/user/userThunk";
 
 type InventoryPropsType = {
   active: boolean,
@@ -21,7 +22,7 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
   
   const updateInventory = async () => {
     dispatch(setUnStakedList(await getUnstaked()));
-    dispatch(setStakedList(await getStaked()));
+    dispatch(getStakedListThunk());
   };
 
   const helperSetSelected = (list: Array<InventoryItemType>, id: string): Array<InventoryItemType> => {

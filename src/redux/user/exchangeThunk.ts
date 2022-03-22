@@ -1,53 +1,65 @@
 import { AppThunk } from "../store";
 import { ExchangeApi } from "../../api/exchange.api";
-import { setFeePercent } from "./userSlice";
+import { setError, setFeePercent } from "./userSlice";
 import { sendTransaction } from "../../api/transact.api";
 import { getTokenQuantities } from "../../Components/Exchange/helpers";
 import { BalanceType, depositWithdrawEnum } from "../types";
 import { updateGameBalanceThunk, updateUserBalanceThunk } from "./balanceThunk";
 
-export const setFeePercentThunk = (): AppThunk => async (dispatch, getState) => {
-	const response = await ExchangeApi.updateFeePercent();
+export const setFeePercentThunk = (): AppThunk => async (dispatch) => {
+	try {
+		const response = await ExchangeApi.updateFeePercent();
 
-	dispatch(setFeePercent(response.data.rows[0].fee));
+		dispatch(setFeePercent(response.data.rows[0].fee));
+	} catch (error) {
+		console.log(error);
+		const errorMessage = 'Error when setFeePercentThunk!';
+		dispatch(setError({ isError: true, errorMessage }));
+	}
 }
 
 export const moneyDepositWithdrawThunk = (tokens: BalanceType, type: depositWithdrawEnum): AppThunk => async (dispatch, getState) => {
-	const quantities = getTokenQuantities(tokens);
-	const userData = getState().user.userData;
-	const withdrawAction = {
-		account: 'gametestdig1',
-		name: 'withdraw',
-		authorization: [userData.anchorSession.auth],
-		data: {
-			owner: userData.accountName,
-			quantities: ['']
-		},
-	};
-	const depositAction = {
-		account: 'kirillllllll',
-		name: 'transfers',
-		authorization: [userData.anchorSession.auth],
-		data: {
-			from: userData.accountName,
-			to: 'gametestdig1',
-			memo: 'deposit',
-			quantities: ['']
-		},
-	};
-	const action = type === depositWithdrawEnum.withdraw ?
-	 withdrawAction : depositAction;
+	try {
+		const quantities = getTokenQuantities(tokens);
+		const userData = getState().user.userData;
+		const withdrawAction = {
+			account: 'gametestdig1',
+			name: 'withdraw',
+			authorization: [userData.anchorSession.auth],
+			data: {
+				owner: userData.accountName,
+				quantities: ['']
+			},
+		};
+		const depositAction = {
+			account: 'kirillllllll',
+			name: 'transfers',
+			authorization: [userData.anchorSession.auth],
+			data: {
+				from: userData.accountName,
+				to: 'gametestdig1',
+				memo: 'deposit',
+				quantities: ['']
+			},
+		};
+		const action = type === depositWithdrawEnum.withdraw ?
+		 withdrawAction : depositAction;
 
-	if (quantities.length === 0) {
-		return null;
+		if (quantities.length === 0) {
+			return null;
+		}
+		action.data.quantities = quantities;
+
+		sendTransaction(userData, action).then(({ transaction }: { transaction: { id: string } }) => {
+			console.log(`Transaction broadcast! Id: ${transaction.id}`);
+			setTimeout(() => {
+				dispatch(updateUserBalanceThunk());
+				dispatch(updateGameBalanceThunk());
+			}, 5000)
+		});
+	} catch (error) {
+		console.log(error);
+		const errorMessage = 'Error when moneyDepositWithdrawThunk!';
+		dispatch(setError({ isError: true, errorMessage }));
 	}
-	action.data.quantities = quantities;
-
-	sendTransaction(userData, action).then(({ transaction }: { transaction: { id: string } }) => {
-		console.log(`Transaction broadcast! Id: ${transaction.id}`);
-		setTimeout(() => {
-			dispatch(updateUserBalanceThunk());
-			dispatch(updateGameBalanceThunk());
-		}, 5000)
-	});
 }

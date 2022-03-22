@@ -5,6 +5,8 @@ import { InventoryItemType, UserDataType, WalletEnum } from "../../Components/ty
 
 export interface UserState {
   isLoggedIn: boolean
+  isError: boolean
+  errorMessage: string
   feePercent: number
   userData: UserDataType;
   stakedList: Array<InventoryItemType>;
@@ -14,6 +16,8 @@ export interface UserState {
 }
 
 const initialState: UserState = {
+  isError: false,
+  errorMessage: '',
   isLoggedIn: false,
   feePercent: 0,
   userData: {
@@ -61,6 +65,10 @@ export const userSlice = createSlice({
     setFeePercent: (state: UserState, action: PayloadAction<number>) => {
       state.feePercent = action.payload;
     },
+    setError: (state: UserState, action: PayloadAction<{ errorMessage: string, isError: boolean }>) => {
+      state.errorMessage = action.payload.errorMessage;
+      state.isError = action.payload.isError;
+    },
   },
 });
 
@@ -71,6 +79,7 @@ export const {
   setGameBalance,
   setStakedList,
   setUnStakedList,
-  setFeePercent } = userSlice.actions;
+  setFeePercent,
+  setError } = userSlice.actions;
 
 export default userSlice.reducer;

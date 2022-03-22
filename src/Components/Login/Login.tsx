@@ -1,13 +1,17 @@
-import React, { useState } from 'react';
+import React, { FC, useState } from 'react';
 import { Button } from 'react-bootstrap';
 import LoginChoose from '../LoginChoose/LoginChoose';
-import mainLogoImg from '../../img/diggersworld-logo.png';
 import './Login.css';
+import mainLogoImg from '../../img/diggersworld-logo.png';
 
-export default function Login(props) {
-  let [showLoginChoose, setShowLoginChoose] = useState(false);
+type LoginPropsType = {
+  show: boolean
+}
 
-  if (!props.show) {
+const Login: FC<LoginPropsType> = ({ show }) => {
+  const [showLoginChoose, setShowLoginChoose] = useState(false);
+
+  if (!show) {
     return null;
   }
 
@@ -21,12 +25,11 @@ export default function Login(props) {
         </div>
       </div>
       <LoginChoose
-        onLogin={props.onLogin}
         active={showLoginChoose}
         setActive={setShowLoginChoose}
-        wax={props.wax}
-        anchorLink={props.anchorLink}
-        setWaitingActive={props.setWaitingActive} />
+      />
     </>
   );
-}
+};
+
+export default Login;

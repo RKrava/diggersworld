@@ -1,7 +1,7 @@
 import axios from 'axios';
 import {BalanceType} from "../../redux/types";
 import {UserDataType} from "../types";
-import { sendTransaction } from "../api/transact.api";
+import { sendTransaction } from "../../api/transact.api";
 
 export const updateFeePercent = (setFeePercent: (fee: number) => void) => {
   const feePercentUrl = `https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows`;

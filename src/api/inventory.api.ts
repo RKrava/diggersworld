@@ -1,6 +1,6 @@
 import axios from "axios";
 import { ExplorerApi } from "atomicassets";
-import { InventoryItemType } from "../types";
+import { InventoryItemType } from "../Components/types";
 
 const stakedUrl =
  'https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows';

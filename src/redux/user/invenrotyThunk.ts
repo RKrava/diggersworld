@@ -1,8 +1,8 @@
-import { InventoryApi } from "../../Components/api/inventory.api";
+import { InventoryApi } from "../../api/inventory.api";
 import { AppThunk } from "../store";
 import { setStakedList, setUnStakedList } from "./userSlice";
 import { InventoryItemType } from "../../Components/types";
-import { sendTransaction } from "../../Components/api/transact.api";
+import { sendTransaction } from "../../api/transact.api";
 
 export const getStakedListThunk = (): AppThunk => async (dispatch, getState) => {
 	const lowerBound = getState().user.userData.accountName;

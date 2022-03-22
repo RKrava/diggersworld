@@ -4,7 +4,7 @@ import { InventoryItemType } from "../types";
 
 const stakedUrl =
  'https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows';
-
+const baseImgLink = 'https://ipfs.atomichub.io/ipfs/';
 const api = new ExplorerApi(
  'https://test.wax.api.atomicassets.io',
  //"http://wax.api.atomicassets.io",
@@ -51,5 +51,19 @@ export const InventoryApi = {
 			 });
 		 }));
 		return stakedList;
+	},
+	getUnStakedList: async (owner: string) => {
+		const assets = await api.getAssets({
+			owner: 'romatester11',
+			collection_name: 'testgamedigg',
+		});
+
+		return assets.map((asset) => {
+			return ({
+				id: asset.asset_id,
+				imgLink: baseImgLink + asset.data.img,
+				selected: false
+			});
+		});
 	}
 }

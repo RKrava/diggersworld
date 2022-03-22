@@ -37,7 +37,7 @@ export const stakeThunk = (): AppThunk => async (dispatch, getState) => {
 			memo: 'stake',
 		},
 	};
-	debugger
+
 	sendTransaction(userData, action).then(({transaction}: any) => {
 		console.log(`Transaction broadcast! Id: ${transaction.id}`);
 		setTimeout(() => {

@@ -9,3 +9,8 @@ export enum BalanceEnum {
   sulf = 'sulf',
   oil = 'oil'
 }
+
+export enum depositWithdrawEnum {
+  deposit = "deposit",
+  withdraw = "withdraw"
+}

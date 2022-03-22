@@ -1,14 +1,16 @@
 import React, { FC, useEffect, useState } from 'react';
 import { Button, FormControl, InputGroup } from 'react-bootstrap';
-
-import './Exchange.css';
-import { moneyDepositWithdrawWrapper, updateFeePercent } from './helpers';
 import { useDispatch, useSelector } from 'react-redux';
+
 import { RootState } from '../../redux/store';
-import { setGameBalance, setUserBalance } from '../../redux/user/userSlice';
-import { BalanceEnum, BalanceType } from '../../redux/types';
-import {UserDataType} from "../types";
-import { updateGameBalanceThunk, updateUserBalanceThunk } from "../../redux/user/balanceThunk";
+import {
+  BalanceEnum,
+  BalanceType,
+  depositWithdrawEnum } from '../../redux/types';
+import {
+  moneyDepositWithdrawThunk,
+  setFeePercentThunk } from "../../redux/user/exchangeThunk";
+import './Exchange.css';
 
 type ExchangePropsType = {
   active: boolean
@@ -19,7 +21,6 @@ const Exchange: FC<ExchangePropsType> = ({
                                            active,
                                            setActive,
                                          }) => {
-  const [feePercent, setFeePercent] = useState<number>(0);
   const [tokens, setTokens] = useState({
     sulf: 0,
     iron: 0,
@@ -30,7 +31,7 @@ const Exchange: FC<ExchangePropsType> = ({
 
   const userBalance = useSelector((state: RootState) => state.user.userBalance);
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance);
-  const userData = useSelector((state: RootState) => state.user.userData);
+  const feePercent = useSelector((state: RootState) => state.user.feePercent);
 
   const changeExchangeType = (type: string) => {
     exchangeType !== type && setExchangeType(type);
@@ -49,39 +50,18 @@ const Exchange: FC<ExchangePropsType> = ({
 
   const submitExchange = () => {
     exchangeType === 'deposit' ? deposit() : withdraw();
-
-    dispatch(updateUserBalanceThunk());
-    dispatch(updateGameBalanceThunk());
   };
 
   const deposit = () => {
-    const action = {
-      account: 'kirillllllll',
-      name: 'transfers',
-      authorization: [userData.anchorSession.auth],
-      data: {
-        from: userData.accountName,
-        to: 'gametestdig1',
-        memo: 'deposit',
-      },
-    };
-    moneyDepositWithdrawWrapper(action, tokens, userData);
+    dispatch(moneyDepositWithdrawThunk(tokens, depositWithdrawEnum.deposit));
   };
 
   const withdraw = () => {
-    const action = {
-      account: 'gametestdig1',
-      name: 'withdraw',
-      authorization: [userData.anchorSession.auth],
-      data: {
-        owner: userData.accountName,
-      },
-    };
-    moneyDepositWithdrawWrapper(action, tokens, userData);
+    dispatch(moneyDepositWithdrawThunk(tokens, depositWithdrawEnum.withdraw));
   };
 
   useEffect(() => {
-    updateFeePercent(setFeePercent);
+    dispatch(setFeePercentThunk())
   }, []);
 
   return (

@@ -5,6 +5,7 @@ import { InventoryItemType, UserDataType, WalletEnum } from "../../Components/ty
 
 export interface UserState {
   isLoggedIn: boolean
+  feePercent: number
   userData: UserDataType;
   stakedList: Array<InventoryItemType>;
   unStakedList: Array<InventoryItemType>;
@@ -14,6 +15,7 @@ export interface UserState {
 
 const initialState: UserState = {
   isLoggedIn: false,
+  feePercent: 0,
   userData: {
     loginType: WalletEnum.wax,
     accountName: "",
@@ -56,10 +58,19 @@ export const userSlice = createSlice({
     setUnStakedList: (state: UserState, action: PayloadAction<any>) => {
       state.unStakedList = action.payload;
     },
+    setFeePercent: (state: UserState, action: PayloadAction<number>) => {
+      state.feePercent = action.payload;
+    },
   },
 });
 
 // Action creators are generated for each case reducer function
-export const { setUserData, setUserBalance, setGameBalance, setStakedList, setUnStakedList } = userSlice.actions;
+export const {
+  setUserData,
+  setUserBalance,
+  setGameBalance,
+  setStakedList,
+  setUnStakedList,
+  setFeePercent } = userSlice.actions;
 
 export default userSlice.reducer;

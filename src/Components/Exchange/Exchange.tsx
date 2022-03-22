@@ -8,19 +8,16 @@ import { RootState } from '../../redux/store';
 import { setGameBalance, setUserBalance } from '../../redux/user/userSlice';
 import { BalanceEnum, BalanceType } from '../../redux/types';
 import {UserDataType} from "../types";
+import { updateGameBalanceThunk, updateUserBalanceThunk } from "../../redux/user/balanceThunk";
 
 type ExchangePropsType = {
   active: boolean
   setActive: (isActive: boolean) => void
-  updateGameBalance: (userData: UserDataType, setGameBalance: any) => void
-  updateUserBalance: (userData: UserDataType, setUserBalance: any) => void
 }
 
 const Exchange: FC<ExchangePropsType> = ({
                                            active,
                                            setActive,
-                                           updateGameBalance,
-                                           updateUserBalance,
                                          }) => {
   const [feePercent, setFeePercent] = useState<number>(0);
   const [tokens, setTokens] = useState({
@@ -53,8 +50,8 @@ const Exchange: FC<ExchangePropsType> = ({
   const submitExchange = () => {
     exchangeType === 'deposit' ? deposit() : withdraw();
 
-    setTimeout(() => updateUserBalance(userData, dispatch), 3000);
-    setTimeout(() => updateGameBalance(userData, dispatch), 3000);
+    dispatch(updateUserBalanceThunk());
+    dispatch(updateGameBalanceThunk());
   };
 
   const deposit = () => {

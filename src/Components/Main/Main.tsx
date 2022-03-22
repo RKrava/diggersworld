@@ -4,15 +4,13 @@ import { Button } from 'react-bootstrap';
 import Exchange from '../Exchange/Exchange';
 import Inventory from '../Inventory/Inventory';
 import Craft from '../Craft/Craft';
-import { updateGameBalance, updateUserBalance } from './helpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../redux/store';
+import { updateGameBalanceThunk, updateUserBalanceThunk } from "../../redux/user/balanceThunk";
 
 type MainPropsType = {}
 
 const Main: FC<MainPropsType> = () => {
-
-  const [accountName, setAccountName] = useState('');
   const [exchangeActive, setExchangeActive] = useState(false);
   const [inventoryActive, setInventoryActive] = useState(false);
   const [craftActive, setCraftActive] = useState(false);
@@ -38,20 +36,19 @@ const Main: FC<MainPropsType> = () => {
   };
 
   const exchangeShow = () => {
-    updateUserBalance(userData, dispatch);
+    dispatch(updateUserBalanceThunk());
     setExchangeActive(true);
   };
 
   useEffect(() => {
-    setAccountName(userData.accountName);
-    updateUserBalance(userData, dispatch);
-    updateGameBalance(userData, dispatch);
+    dispatch(updateUserBalanceThunk());
+    dispatch(updateGameBalanceThunk());
   }, [userData]);
 
   return (
     <div className='main-container'>
       <div className='avatar-container'>
-        <h4>{accountName}</h4>
+        <h4>{userData.accountName}</h4>
       </div>
       <div className='tokens-container'>
         <div className='token-content' id='token-sulf'>
@@ -68,8 +65,6 @@ const Main: FC<MainPropsType> = () => {
         <Exchange
           active={exchangeActive}
           setActive={setExchangeActive}
-          updateGameBalance={updateGameBalance}
-          updateUserBalance={updateUserBalance}
         />
         <Inventory
           active={inventoryActive}

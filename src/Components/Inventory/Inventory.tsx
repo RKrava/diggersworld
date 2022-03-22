@@ -1,37 +1,45 @@
 import './Inventory.css';
-import React, { useEffect, useState } from 'react';
+import React, { FC, useEffect } from 'react';
 import { Button } from 'react-bootstrap';
 import InventoryItemList from './InventoryItemList';
-import { getStaked, getUnstaked, stake, unstake } from './helpers';
+import { useDispatch, useSelector } from 'react-redux';
+import { setStakedList, setUnStakedList } from '../../redux/user/userSlice';
+import { RootState } from '../../redux/store';
+import {InventoryItemType} from "../types";
+import { getStakedListThunk, getUnStakedListThunk, stakeThunk, unStakeThunk } from "../../redux/user/invenrotyThunk";
 
-export default function Inventory({ userAccount, active, setActive }) {
-  const [staked, setStaked] = useState([]);
-  const [unstaked, setUnstaked] = useState([]);
+type InventoryPropsType = {
+  active: boolean,
+  setActive: (isActive: boolean) => void
+}
 
-  const updateInventory = async () => {
-    setUnstaked(await getUnstaked());
-    setStaked(await getStaked());
+const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
+  const dispatch = useDispatch();
+  const stakedList = useSelector((state: RootState) => state.user.stakedList);
+  const unStakedList = useSelector((state: RootState) => state.user.unStakedList);
+  
+  const updateInventory = () => {
+    dispatch(getUnStakedListThunk());
+    dispatch(getStakedListThunk());
   };
 
-  const helperSetSelected = (list, id) => {
-    const newList = list.map((item) => {
+  const helperSetSelected = (list: Array<InventoryItemType>, id: string): Array<InventoryItemType> => {
+    return list.map((item: InventoryItemType) => {
       if (item.id === id) {
         return { ...item, selected: !item.selected };
       }
+      if (item.selected) {
+        return { ...item, selected: false };
+      }
       return item;
     });
-    
-    if (newList.filter((item) => item.selected).length >= 2) {
-      return list;
-    }
-    return newList;
   };
 
-  const setSelected = function(id, type) {
+  const setSelected = (id: string, type: string) => {
     if (type === 'staked') {
-      setStaked(helperSetSelected(staked, id));
+      dispatch(setStakedList(helperSetSelected(stakedList, id)));
     } else {
-      setUnstaked(helperSetSelected(unstaked, id));
+      dispatch(setUnStakedList(helperSetSelected(unStakedList, id)));
     }
   };
 
@@ -57,24 +65,24 @@ export default function Inventory({ userAccount, active, setActive }) {
             <InventoryItemList
               setSelected={setSelected}
               type='staked'
-              items={staked}
+              items={stakedList}
             />
             <InventoryItemList
               setSelected={setSelected}
               type='unstaked'
-              items={unstaked}
+              items={unStakedList}
             />
           </div>
           <div className='button-container'>
             <Button
-              onClick={() => unstake(staked, userAccount, updateInventory)}
+              onClick={() => dispatch(unStakeThunk())}
               className='inventory-button unstake-button'
               variant='primary'
             >
               Unstake
             </Button>
             <Button
-              onClick={() => stake(unstaked, userAccount, updateInventory)}
+              onClick={() => dispatch(stakeThunk())}
               className='inventory-button stake-button'
               variant='primary'
             >
@@ -85,4 +93,6 @@ export default function Inventory({ userAccount, active, setActive }) {
       </div>
     </div>
   );
-}
+};
+
+export default Inventory;

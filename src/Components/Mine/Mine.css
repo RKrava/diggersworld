@@ -1,0 +1,40 @@
+.modal-mine-container {
+    width: 50% !important;
+    height: 80%;
+}
+
+.vertical-carousel-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: scroll;
+    overflow-x: hidden;
+    direction: rtl;
+    scrollbar-width: thin;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    transition: all .2s ease-in-out;
+    left: 4%;
+    z-index: 1;
+    margin: 2% 0 2% 0;
+}
+
+.vertical-carousel-container .carousel__img--item {
+    opacity: .6;
+    cursor: pointer;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    width: 4rem;
+    height: 5rem;
+    margin: 0.95rem 0 0.95rem 0.5rem;
+}
+
+.carousel__img--item.active {
+    opacity: 1;
+    border: orange solid 3px;
+}
+
+.mine-control-button {
+    width: 100%;
+}

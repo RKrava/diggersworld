@@ -4,12 +4,9 @@ import { sendTransaction } from '../../api/transact.api'
 import { setError } from './userSlice'
 import { getStakedListThunk } from './inventoryThunk'
 
-export const safeMineThunk = (): AppThunk => async (dispatch, getState) => {
+export const safeMineThunk = (item: InventoryItemType): AppThunk => async (dispatch, getState) => {
     try {
-        const stakedList = getState().user.stakedList
         const userData = getState().user.userData
-
-        const item = stakedList.filter((item: InventoryItemType) => item.selected)[0]
 
         const action = {
             account: 'gametestdig1',

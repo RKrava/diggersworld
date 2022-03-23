@@ -1,6 +1,6 @@
 export enum WalletEnum {
-    wax = "wax",
-    anchor = "anchor"
+    wax = 'wax',
+    anchor = 'anchor'
 }
 
 export type UserDataType = {
@@ -14,4 +14,6 @@ export type InventoryItemType = {
     selected: boolean,
     id: string,
     imgLink: string,
+    durability: Number,
+    nextMine: Date
 };

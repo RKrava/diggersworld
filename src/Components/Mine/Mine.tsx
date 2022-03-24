@@ -33,21 +33,22 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     onExpire: () => console.warn('onExpire called')
   })
 
-  useEffect(() => {
+  const selectStakedItemAndRestartItsTimer = (selectedId?: string): void => {
     const selected =
-      stakedList.find((item) => item.id === selectedItem?.id) || stakedList[0]
+      stakedList.find((item) => item.id === selectedId) || stakedList[0]
     changeSelectedItem(selected)
     restart(selected?.nextMine)
+  }
+
+  useEffect(() => {
+    selectStakedItemAndRestartItsTimer(selectedItem?.id)
   }, [stakedList])
 
   const dispatch = useDispatch()
 
   const setSelected = (id: string) => {
     if (stakedList.length) {
-      const selected =
-        stakedList.find((item) => item.id === id) || stakedList[0]
-      changeSelectedItem(selected)
-      restart(selected.nextMine)
+      selectStakedItemAndRestartItsTimer(id)
     }
   }
 

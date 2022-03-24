@@ -1,83 +1,83 @@
 .inventory-container-list {
-  height: 500px;
-  background-color: brown;
-  width: 50%;
-  border-radius: 2%;
-  border: solid 5px;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  overflow-y: scroll;
+    height: 500px;
+    background-color: brown;
+    width: 50%;
+    border-radius: 2%;
+    border: solid 5px;
+    display: grid;
+    overflow-y: scroll;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-auto-rows: 0.25fr;
 }
 
 .inventory-unstaked-list {
-  margin-left: 0.5%;
+    margin-left: 0.5%;
 }
 
 .inventory-staked-list {
-  margin-right: 0.5%;
+    margin-right: 0.5%;
 }
 
 .inventory-wrapper {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 .modal-container.modal-inventory-container {
-  width: 50%;
+    width: 50%;
 }
 
 .inventory-container {
-  width: 100%;
-  display: flex;
+    width: 100%;
+    display: flex;
 }
 
 .button-container {
-  width: 100%;
-  margin-top: 1%;
+    width: 100%;
+    margin-top: 1%;
 }
 
 .inventory-button {
-  width: 40%;
+    width: 40%;
 }
 
 .stake-button {
-  margin-left: 5.5%;
+    margin-left: 5.5%;
 }
 
 .unstake-button {
-  margin-right: 5.5%;
+    margin-right: 5.5%;
 }
 
 .inventory-item-img {
-  width: 100%;
-  height: 100%;
+    width: 100%;
+    height: 100%;
 }
 
 .inventory-item {
-  width: 33%;
-  height: 27%;
-  margin: 3%;
+    margin: 3%;
 }
 
 .inventory-item.selected {
-  border-radius: 10px;
-  border: 2mm ridge rgba(211, 220, 50, 0.6);
+    border-radius: 10px;
+    border: 2mm ridge rgba(211, 220, 50, 0.6);
 }
 
 .inventory-item:hover {
-  filter: brightness(1.2);
+    filter: brightness(1.2);
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  background-color: #f5f5f5;
+    width: 6px;
+    background-color: #f5f5f5;
 }
+
 ::-webkit-scrollbar-thumb {
-  background-color: #000000;
+    background-color: #000000;
 }
+
 ::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
-  background-color: #f5f5f5;
+    -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+    background-color: #f5f5f5;
 }

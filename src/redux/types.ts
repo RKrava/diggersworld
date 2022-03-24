@@ -1,7 +1,5 @@
 export type BalanceType = {
-  iron: number
-  sulf: number
-  oil: number
+  [key in BalanceEnum]: number
 }
 
 export enum BalanceEnum {
@@ -10,7 +8,7 @@ export enum BalanceEnum {
   oil = 'oil'
 }
 
-export enum depositWithdrawEnum {
-  deposit = "deposit",
-  withdraw = "withdraw"
+export enum ExchangeTypeEnum {
+  deposit = 'deposit',
+  withdraw = 'withdraw'
 }

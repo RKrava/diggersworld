@@ -8,7 +8,7 @@ import {
 	getStakedListThunk,
 	getUnStakedListThunk,
 	stakeThunk,
-	unStakeThunk,
+	unStakeThunk
 } from '../../redux/user/inventoryThunk'
 import { InventoryItemType } from '../types'
 
@@ -39,7 +39,7 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
 	useEffect(() => {
 		updateInventory()
 	}, [])
-
+	
 	return (
 	 <div
 		className={active ? 'modal-wrapper active' : 'modal-wrapper'}

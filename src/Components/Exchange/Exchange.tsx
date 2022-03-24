@@ -1,16 +1,18 @@
-import React, { FC, useEffect, useState } from 'react';
-import { Button, FormControl, InputGroup } from 'react-bootstrap';
-import { useDispatch, useSelector } from 'react-redux';
+import React, { FC, useEffect, useState } from 'react'
+import { Button, FormControl, InputGroup } from 'react-bootstrap'
+import { useDispatch, useSelector } from 'react-redux'
 
-import { RootState } from '../../redux/store';
+import { RootState } from '../../redux/store'
 import {
   BalanceEnum,
   BalanceType,
-  depositWithdrawEnum } from '../../redux/types';
+  depositWithdrawEnum,
+} from '../../redux/types'
 import {
   moneyDepositWithdrawThunk,
-  setFeePercentThunk } from "../../redux/user/exchangeThunk";
-import './Exchange.css';
+  setFeePercentThunk,
+} from '../../redux/user/exchangeThunk'
+import './Exchange.css'
 
 type ExchangePropsType = {
   active: boolean
@@ -25,44 +27,51 @@ const Exchange: FC<ExchangePropsType> = ({
     sulf: 0,
     iron: 0,
     oil: 0,
-  });
-  const [exchangeType, setExchangeType] = useState('deposit');
-  const dispatch = useDispatch();
+  })
+  const [exchangeType, setExchangeType] = useState('deposit')
+  const dispatch = useDispatch()
 
-  const userBalance = useSelector((state: RootState) => state.user.userBalance);
-  const gameBalance = useSelector((state: RootState) => state.user.gameBalance);
-  const feePercent = useSelector((state: RootState) => state.user.feePercent);
+  const userBalance = useSelector((state: RootState) => state.user.userBalance)
+  const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
+  const feePercent = useSelector((state: RootState) => state.user.feePercent)
 
   const changeExchangeType = (type: string) => {
-    exchangeType !== type && setExchangeType(type);
-  };
+    if (exchangeType !== type) {
+      setExchangeType(type)
+      setTokens({
+        sulf: 0,
+        iron: 0,
+        oil: 0,
+      })
+    }
+  }
 
   const tokenHandleChange = (e: any) => {
-    const value = parseFloat(e.currentTarget.value);
-    const name: BalanceEnum = e.currentTarget.name;
+    const value = parseFloat(e.currentTarget.value)
+    const name: BalanceEnum = e.currentTarget.name
 
-    const balance: BalanceType = exchangeType === 'deposit' ? userBalance : gameBalance;
+    const balance: BalanceType = exchangeType === 'deposit' ? userBalance : gameBalance
 
-    const updatedValue = value > balance[name] ? balance[name] : value;
+    const updatedValue = value > balance[name] ? balance[name] : value
 
-    setTokens({ ...tokens, [name]: updatedValue });
-  };
+    setTokens({ ...tokens, [name]: updatedValue < 0 ? 0 : updatedValue })
+  }
 
   const submitExchange = () => {
-    exchangeType === 'deposit' ? deposit() : withdraw();
-  };
+    exchangeType === 'deposit' ? deposit() : withdraw()
+  }
 
   const deposit = () => {
-    dispatch(moneyDepositWithdrawThunk(tokens, depositWithdrawEnum.deposit));
-  };
+    dispatch(moneyDepositWithdrawThunk(tokens, depositWithdrawEnum.deposit))
+  }
 
   const withdraw = () => {
-    dispatch(moneyDepositWithdrawThunk(tokens, depositWithdrawEnum.withdraw));
-  };
+    dispatch(moneyDepositWithdrawThunk(tokens, depositWithdrawEnum.withdraw))
+  }
 
   useEffect(() => {
     dispatch(setFeePercentThunk())
-  }, []);
+  }, [])
 
   return (
     <div
@@ -165,7 +174,7 @@ const Exchange: FC<ExchangePropsType> = ({
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Exchange;
+export default Exchange

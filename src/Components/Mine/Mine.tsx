@@ -9,13 +9,15 @@ import { Button } from 'react-bootstrap'
 import { repairThunk, safeMineThunk } from '../../redux/user/mineThunk'
 
 type MinePropsType = {
-  active: boolean,
+  active: boolean
   setActive: (isActive: boolean) => void
 }
 
 const Mine: FC<MinePropsType> = ({ active, setActive }) => {
   const stakedList = useSelector((state: RootState) => state.user.stakedList)
-  const [selectedItem, changeSelectedItem] = useState<InventoryItemType | null>(null)
+  const [selectedItem, changeSelectedItem] = useState<InventoryItemType | null>(
+    null
+  )
   const {
     seconds,
     minutes,
@@ -25,54 +27,79 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     start,
     pause,
     resume,
-    restart,
+    restart
   } = useTimer({
     expiryTimestamp: selectedItem?.nextMine || new Date(),
-    onExpire: () => console.warn('onExpire called'),
+    onExpire: () => console.warn('onExpire called')
   })
 
   useEffect(() => {
-    changeSelectedItem(stakedList[0])
+    const selected =
+      stakedList.find((item) => item.id === selectedItem?.id) || stakedList[0]
+    changeSelectedItem(selected)
+    restart(selected?.nextMine)
   }, [stakedList])
 
   const dispatch = useDispatch()
 
   const setSelected = (id: string) => {
-    changeSelectedItem(stakedList.find((item) => item.id === id) || null)
+    if (stakedList.length) {
+      const selected =
+        stakedList.find((item) => item.id === id) || stakedList[0]
+      changeSelectedItem(selected)
+      restart(selected.nextMine)
+    }
   }
 
   return (
-    <div className={active ? 'modal-wrapper active' : 'modal-wrapper'} onClick={() => setActive(false)}>
+    <div
+      className={active ? 'modal-wrapper active' : 'modal-wrapper'}
+      onClick={() => setActive(false)}
+    >
       <div
-        className={active ? 'modal-mine-container modal-container active' : 'modal-mine-container modal-container'}
-        onClick={e => e.stopPropagation()}>
-        <section className='vertical-carousel-container'>
-          {
-            stakedList.map((item: InventoryItemType) => {
-              return <img key={item.id} src={item.imgLink} onClick={() => setSelected(item.id)}
-                          className={item.id === selectedItem?.id
-                            ? 'carousel__img--item active'
-                            : 'carousel__img--item'} />
-            })
-          }
+        className={
+          active
+            ? 'modal-mine-container modal-container active'
+            : 'modal-mine-container modal-container'
+        }
+        onClick={(e) => e.stopPropagation()}
+      >
+        <section className="vertical-carousel-container">
+          {stakedList.map((item: InventoryItemType) => {
+            return (
+              <img
+                key={item.id}
+                src={item.imgLink}
+                onClick={() => setSelected(item.id)}
+                className={
+                  item.id === selectedItem?.id
+                    ? 'carousel__img--item active'
+                    : 'carousel__img--item'
+                }
+              />
+            )
+          })}
         </section>
-        <div className='selected-item-info'>
-          <p>Time to mine: </p>
-          <div style={{ fontSize: '100px' }}>
-            <span>{days}</span>:<span>{hours}</span>:<span>{minutes}</span>:<span>{seconds}</span>
-          </div>
+        <div className="selected-item-info">
+          <p>
+            Time to mine: <span>{hours}</span>:<span>{minutes}</span>:
+            <span>{seconds}</span>
+          </p>
           <p>Durability: {selectedItem?.durability}</p>
           <Button
-            className='mine-control-button'
-            onClick={() => dispatch(safeMineThunk(selectedItem as InventoryItemType))}
-            variant='primary'
+            disabled={!(hours === 0 && minutes === 0 && seconds === 0)}
+            className="mine-control-button"
+            onClick={() =>
+              dispatch(safeMineThunk(selectedItem as InventoryItemType))
+            }
+            variant="primary"
           >
             Mine
           </Button>
           <Button
-            className='mine-control-button'
+            className="mine-control-button"
             onClick={() => dispatch(repairThunk())}
-            variant='primary'
+            variant="primary"
           >
             Repair
           </Button>

@@ -22,11 +22,6 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
 		seconds,
 		minutes,
 		hours,
-		days,
-		isRunning,
-		start,
-		pause,
-		resume,
 		restart
 	} = useTimer({
 		expiryTimestamp: selectedItem?.nextMine || new Date(),
@@ -99,7 +94,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
 				 </Button>
 				 <Button
 					className='mine-control-button'
-					onClick={() => dispatch(repairThunk())}
+					onClick={() => dispatch(repairThunk(selectedItem as InventoryItemType))}
 					variant='primary'
 				 >
 					 Repair

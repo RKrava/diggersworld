@@ -4,33 +4,35 @@ import { setError, setStakedList, setUnStakedList } from './userSlice'
 import { InventoryItemType } from '../../Components/types'
 import { sendTransaction } from '../../api/transact.api'
 
-export const getStakedListThunk = (): AppThunk => async (dispatch, getState) => {
-	try {
-		const lowerBound = getState().user.userData.accountName
+export const getStakedListThunk =
+  (): AppThunk => async (dispatch, getState) => {
+    try {
+      const lowerBound = getState().user.userData.accountName
 
-		const stakedList = await InventoryApi.getStakedList(lowerBound)
+      const stakedList = await InventoryApi.getStakedList(lowerBound)
 
-		dispatch(setStakedList(stakedList))
-	} catch (error) {
-		console.log(error)
-		const errorMessage = 'Error when getStakedListThunk!'
-		dispatch(setError({ isError: true, errorMessage }))
-	}
-}
+      dispatch(setStakedList(stakedList))
+    } catch (error) {
+      console.log(error)
+      const errorMessage = 'Error when getStakedListThunk!'
+      dispatch(setError({ isError: true, errorMessage }))
+    }
+  }
 
-export const getUnStakedListThunk = (): AppThunk => async (dispatch, getState) => {
-	try {
-		const owner = getState().user.userData.accountName
+export const getUnStakedListThunk =
+  (): AppThunk => async (dispatch, getState) => {
+    try {
+      const owner = getState().user.userData.accountName
 
-		const unStakedList = await InventoryApi.getUnStakedList(owner)
+      const unStakedList = await InventoryApi.getUnStakedList(owner)
 
-		dispatch(setUnStakedList(unStakedList))
-	} catch (error) {
-		console.log(error)
-		const errorMessage = 'Error when getUnStakedListThunk!'
-		dispatch(setError({ isError: true, errorMessage }))
-	}
-}
+      dispatch(setUnStakedList(unStakedList))
+    } catch (error) {
+      console.log(error)
+      const errorMessage = 'Error when getUnStakedListThunk!'
+      dispatch(setError({ isError: true, errorMessage }))
+    }
+  }
 
 export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => async (dispatch, getState) => {
 	try {

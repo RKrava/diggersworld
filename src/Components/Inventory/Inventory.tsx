@@ -1,23 +1,29 @@
 import './Inventory.css'
 import React, { FC, useEffect } from 'react'
 import { Button } from 'react-bootstrap'
-import InventoryItemList from './InventoryItemList'
 import { useDispatch, useSelector } from 'react-redux'
+import InventoryItemList from './InventoryItemList'
 import { setStakedList, setUnStakedList } from '../../redux/user/userSlice'
 import { RootState } from '../../redux/store'
-import { InventoryItemType } from '../types'
-import { getStakedListThunk, getUnStakedListThunk, stakeThunk, unStakeThunk } from '../../redux/user/inventoryThunk'
+import {
+  getStakedListThunk,
+  getUnStakedListThunk,
+  stakeThunk,
+  unStakeThunk
+} from '../../redux/user/inventoryThunk'
 import { helperSetSelected } from '../helpers'
 
 type InventoryPropsType = {
-  active: boolean,
+  active: boolean
   setActive: (isActive: boolean) => void
 }
 
 const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
   const dispatch = useDispatch()
   const stakedList = useSelector((state: RootState) => state.user.stakedList)
-  const unStakedList = useSelector((state: RootState) => state.user.unStakedList)
+  const unStakedList = useSelector(
+    (state: RootState) => state.user.unStakedList
+  )
 
   const updateInventory = () => {
     dispatch(getUnStakedListThunk())
@@ -49,31 +55,31 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
         }
         onClick={(e) => e.stopPropagation()}
       >
-        <div className='inventory-wrapper'>
-          <div className='inventory-container'>
+        <div className="inventory-wrapper">
+          <div className="inventory-container">
             <InventoryItemList
               setSelected={setSelected}
-              type='staked'
+              type="staked"
               items={stakedList}
             />
             <InventoryItemList
               setSelected={setSelected}
-              type='unstaked'
+              type="unstaked"
               items={unStakedList}
             />
           </div>
-          <div className='button-container'>
+          <div className="button-container">
             <Button
               onClick={() => dispatch(unStakeThunk())}
-              className='inventory-button unstake-button'
-              variant='primary'
+              className="inventory-button unstake-button"
+              variant="primary"
             >
               Unstake
             </Button>
             <Button
               onClick={() => dispatch(stakeThunk())}
-              className='inventory-button stake-button'
-              variant='primary'
+              className="inventory-button stake-button"
+              variant="primary"
             >
               Stake
             </Button>

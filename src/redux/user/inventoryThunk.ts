@@ -34,67 +34,74 @@ export const getUnStakedListThunk =
     }
   }
 
-export const stakeThunk = (): AppThunk => async (dispatch, getState) => {
-  try {
-    const unStakedList = getState().user.unStakedList
-    const userData = getState().user.userData
+export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => async (dispatch, getState) => {
+	try {
+		if (!inventory) throw 'No item selected'
 
-    const item = unStakedList.filter(
-      (itemType: InventoryItemType) => itemType.selected
-    )[0]
+		const unStakedList = getState().user.unStakedList
+		const stakedList = getState().user.stakedList
+		const userData = getState().user.userData
 
-    const action = {
-      account: 'atomicassets',
-      name: 'transfer',
-      authorization: [userData.anchorSession.auth],
-      data: {
-        from: userData.accountName,
-        to: 'gametestdig1',
-        asset_ids: [item.id],
-        memo: 'stake'
-      }
-    }
-    sendTransaction(userData, action).then(({ transaction }: any) => {
-      console.log(`Transaction broadcast! Id: ${transaction.id}`)
-      setTimeout(() => {
-        dispatch(getUnStakedListThunk())
-        dispatch(getStakedListThunk())
-      }, 20000)
-    })
-  } catch (error) {
-    console.log(error)
-    const errorMessage = 'Error when stakeThunk!'
-    dispatch(setError({ isError: true, errorMessage }))
-  }
+		const updatedUnStakedList = unStakedList.filter((item: InventoryItemType) => item.id !== inventory.id)
+		const updatedStakedList = [...stakedList, inventory]
+
+		const action = {
+			account: 'atomicassets',
+			name: 'transfer',
+			authorization: [userData.anchorSession.auth],
+			data: {
+				from: userData.accountName,
+				to: 'gametestdig1',
+				asset_ids: [inventory.id],
+				memo: 'stake',
+			},
+		}
+
+		sendTransaction(userData, action).then((response: any) => {
+			if (response.processed.receipt.status === 'executed') {
+				setTimeout(() => {
+					dispatch(setStakedList(updatedStakedList))
+					dispatch(setUnStakedList(updatedUnStakedList))
+				}, 1500)
+			}
+		})
+	} catch (error) {
+		console.log(error)
+		const errorMessage = 'Error when stakeThunk!'
+		dispatch(setError({ isError: true, errorMessage }))
+	}
 }
 
-export const unStakeThunk = (): AppThunk => async (dispatch, getState) => {
-  try {
-    const stakedList = getState().user.stakedList
-    const userData = getState().user.userData
+export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => async (dispatch, getState) => {
+	try {
+		if (!inventory) throw 'No item selected'
 
-    const item = stakedList.filter((itemType) => itemType.selected)[0]
+		const unStakedList = getState().user.unStakedList
+		const stakedList = getState().user.stakedList
+		const userData = getState().user.userData
 
-    const action = {
-      account: 'gametestdig1',
-      name: 'unstake',
-      authorization: [userData.anchorSession.auth],
-      data: {
-        asset_owner: 'romatester11',
-        asset_id: item.id
-      }
-    }
+		const updatedStakedList = stakedList.filter((item: InventoryItemType) => item.id !== inventory.id)
+		const updatedUnStakedList = [...unStakedList, inventory]
 
-    sendTransaction(userData, action).then(({ transaction }: any) => {
-      console.log(`Transaction broadcast! Id: ${transaction.id}`)
-      setTimeout(() => {
-        dispatch(getUnStakedListThunk())
-        dispatch(getStakedListThunk())
-      }, 20000)
-    })
-  } catch (error) {
-    console.log(error)
-    const errorMessage = 'Error when unStakeThunk!'
-    dispatch(setError({ isError: true, errorMessage }))
-  }
+		const action = {
+			account: 'gametestdig1',
+			name: 'unstake',
+			authorization: [userData.anchorSession.auth],
+			data: {
+				asset_owner: 'romatester11',
+				asset_id: inventory.id,
+			},
+		}
+
+		sendTransaction(userData, action).then((response: any) => {
+			setTimeout(() => {
+				dispatch(setStakedList(updatedStakedList))
+				dispatch(setUnStakedList(updatedUnStakedList))
+			}, 1500)
+		})
+	} catch (error) {
+		console.log(error)
+		const errorMessage = 'Error when unStakeThunk!'
+		dispatch(setError({ isError: true, errorMessage }))
+	}
 }

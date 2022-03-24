@@ -4,59 +4,63 @@ import { sendTransaction } from '../../api/transact.api'
 import { setError } from './userSlice'
 import { getStakedListThunk } from './inventoryThunk'
 
-export const safeMineThunk = (item: InventoryItemType): AppThunk => async (dispatch, getState) => {
+export const safeMineThunk =
+  (item: InventoryItemType): AppThunk =>
+  async (dispatch, getState) => {
     try {
-        const userData = getState().user.userData
+      const userData = getState().user.userData
 
-        const action = {
-            account: 'gametestdig1',
-            name: 'safemine',
-            authorization: [userData.anchorSession.auth],
-            data: {
-                asset_owner: userData.accountName,
-                asset_id: item.id,
-            },
+      const action = {
+        account: 'gametestdig1',
+        name: 'safemine',
+        authorization: [userData.anchorSession.auth],
+        data: {
+          asset_owner: userData.accountName,
+          asset_id: item.id
         }
+      }
 
-        sendTransaction(userData, action).then(({ transaction }: any) => {
-            console.log(`Transaction broadcast! Id: ${transaction.id}`)
-            setTimeout(() => {
-                dispatch(getStakedListThunk())
-            }, 10000)
-        })
+      sendTransaction(userData, action).then(({ transaction }: any) => {
+        console.log(`Transaction broadcast! Id: ${transaction.id}`)
+        setTimeout(() => {
+          dispatch(getStakedListThunk())
+        }, 10000)
+      })
     } catch (error) {
-        console.log(error)
-        const errorMessage = 'Error when safeMineThunk!'
-        dispatch(setError({ isError: true, errorMessage }))
+      console.log(error)
+      const errorMessage = 'Error when safeMineThunk!'
+      dispatch(setError({ isError: true, errorMessage }))
     }
-}
+  }
 
 export const repairThunk = (): AppThunk => async (dispatch, getState) => {
-    try {
-        const stakedList = getState().user.stakedList
-        const userData = getState().user.userData
+  try {
+    const stakedList = getState().user.stakedList
+    const userData = getState().user.userData
 
-        const item = stakedList.filter((item: InventoryItemType) => item.selected)[0]
+    const item = stakedList.filter(
+      (itemType: InventoryItemType) => itemType.selected
+    )[0]
 
-        const action = {
-            account: 'gametestdig1',
-            name: 'trepair',
-            authorization: [userData.anchorSession.auth],
-            data: {
-                asset_owner: userData.accountName,
-                asset_id: item.id,
-            },
-        }
-
-        sendTransaction(userData, action).then(({ transaction }: any) => {
-            console.log(`Transaction broadcast! Id: ${transaction.id}`)
-            setTimeout(() => {
-                dispatch(getStakedListThunk())
-            }, 10000)
-        })
-    } catch (error) {
-        console.log(error)
-        const errorMessage = 'Error when safeMineThunk!'
-        dispatch(setError({ isError: true, errorMessage }))
+    const action = {
+      account: 'gametestdig1',
+      name: 'trepair',
+      authorization: [userData.anchorSession.auth],
+      data: {
+        asset_owner: userData.accountName,
+        asset_id: item.id
+      }
     }
+
+    sendTransaction(userData, action).then(({ transaction }: any) => {
+      console.log(`Transaction broadcast! Id: ${transaction.id}`)
+      setTimeout(() => {
+        dispatch(getStakedListThunk())
+      }, 10000)
+    })
+  } catch (error) {
+    console.log(error)
+    const errorMessage = 'Error when safeMineThunk!'
+    dispatch(setError({ isError: true, errorMessage }))
+  }
 }

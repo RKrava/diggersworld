@@ -1,16 +1,19 @@
 import './Inventory.css'
 import React, { FC, useEffect, useState } from 'react'
 import { Button } from 'react-bootstrap'
-import InventoryItemList from './InventoryItemList'
 import { useDispatch, useSelector } from 'react-redux'
-import { setStakedList, setUnStakedList } from '../../redux/user/userSlice'
+import InventoryItemList from './InventoryItemList'
 import { RootState } from '../../redux/store'
+import {
+	getStakedListThunk,
+	getUnStakedListThunk,
+	stakeThunk,
+	unStakeThunk,
+} from '../../redux/user/inventoryThunk'
 import { InventoryItemType } from '../types'
-import { getStakedListThunk, getUnStakedListThunk, stakeThunk, unStakeThunk } from '../../redux/user/inventoryThunk'
-import { helperSetSelected } from '../helpers'
 
 type InventoryPropsType = {
-	active: boolean,
+	active: boolean
 	setActive: (isActive: boolean) => void
 }
 

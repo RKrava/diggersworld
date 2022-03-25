@@ -1,26 +1,31 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react'
 
-import Login from '../Login/Login';
-import Main from '../Main/Main';
-import Waiting from '../Waiting/Waiting';
+import Login from '../Login/Login'
+import Main from '../Main/Main'
+import Waiting from '../Waiting/Waiting'
 
-import './App.css';
-import { useSelector } from "react-redux";
-import { RootState } from "../../redux/store";
+import './App.css'
+import { useDispatch, useSelector } from 'react-redux'
+import { RootState } from '../../redux/store'
+import { getTemplatesThunk } from '../../redux/user/templateThunk'
 
 const App = () => {
-  const [isWaiting] = useState(false);
-  const isLoggedIn = useSelector((state: RootState) => state.user.isLoggedIn);
+    const dispatch = useDispatch()
+    const [isWaiting] = useState(false)
+    const isLoggedIn = useSelector((state: RootState) => state.user.isLoggedIn)
+    useEffect(() => {
+        dispatch(getTemplatesThunk())
+    }, [])
 
-  return (
-    <>
-      <Waiting active={isWaiting} />
-      <Login
-        show={!isLoggedIn}
-      />
-      <Main />
-    </>
-  );
-};
+    return (
+        <>
+            <Waiting active={isWaiting} />
+            <Login
+                show={!isLoggedIn}
+            />
+            <Main />
+        </>
+    )
+}
 
-export default App;
+export default App

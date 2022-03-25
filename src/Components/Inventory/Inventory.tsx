@@ -38,7 +38,7 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
 
     useEffect(() => {
         updateInventory()
-    }, [])
+    }, [active])
 
     return (
         <div

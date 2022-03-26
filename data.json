@@ -1,0 +1,8 @@
+{
+  "userBalanceUrl": "https://testnet.wax.eosdetroit.io/v1/chain/get_currency_balance",
+  "balanceUserCode": "kirillllllll",
+  "gameBalanceUrl": "https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows",
+  "balanceGameCode": "gametestdig1",
+  "balanceGameTable": "userbalance",
+  "balanceGameScope": "gametestdig1"
+}

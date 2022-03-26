@@ -10,22 +10,22 @@ import { RootState } from '../../redux/store'
 import { getTemplatesThunk } from '../../redux/user/templateThunk'
 
 const App = () => {
-    const dispatch = useDispatch()
-    const [isWaiting] = useState(false)
-    const isLoggedIn = useSelector((state: RootState) => state.user.isLoggedIn)
-    useEffect(() => {
-        dispatch(getTemplatesThunk())
-    }, [])
+  const dispatch = useDispatch()
+  const [isWaiting] = useState(false)
+  const isLoggedIn = useSelector((state: RootState) => state.user.isLoggedIn)
+  useEffect(() => {
+    dispatch(getTemplatesThunk())
+  }, [])
 
-    return (
-        <>
-            <Waiting active={isWaiting} />
-            <Login
-                show={!isLoggedIn}
-            />
-            <Main />
-        </>
-    )
+  return (
+    <>
+      <Waiting active={isWaiting} />
+      <Login
+        show={!isLoggedIn}
+      />
+      {isLoggedIn && <Main />}
+    </>
+  )
 }
 
 export default App

@@ -1,5 +1,5 @@
 import axios from 'axios'
-import data from '../../data.json'
+import data from '../data.json'
 
 export const BalanceApi = {
   updateUserBalance: async (accountName: string) => {

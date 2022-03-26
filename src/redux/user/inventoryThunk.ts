@@ -5,121 +5,119 @@ import { InventoryItemType } from '../../Components/types'
 import { sendTransaction } from '../../api/transact.api'
 
 export const getStakedListThunk =
-	(): AppThunk => async (dispatch, getState) => {
-		try {
-			const lowerBound = getState().user.userData.accountName
+  (): AppThunk => async (dispatch, getState) => {
+    try {
+      const lowerBound = getState().user.userData.accountName
 
-			const stakedList = await InventoryApi.getStakedList(lowerBound)
+      const stakedList = await InventoryApi.getStakedList(lowerBound)
 
-			dispatch(setStakedList(stakedList))
-		} catch (error) {
-			console.log(error)
-			const errorMessage = 'Error when getStakedListThunk!'
-			dispatch(setError({ isError: true, errorMessage }))
-		}
-	}
+      dispatch(setStakedList(stakedList))
+    } catch (error) {
+      const errorMessage = 'Error when getStakedListThunk!'
+      dispatch(setError({ isError: true, errorMessage }))
+    }
+  }
 
 export const getUnStakedListThunk =
-	(): AppThunk => async (dispatch, getState) => {
-		try {
-			const owner = getState().user.userData.accountName
+  (): AppThunk => async (dispatch, getState) => {
+    try {
+      const owner = getState().user.userData.accountName
 
-			const unStakedList = await InventoryApi.getUnStakedList(owner)
+      const unStakedList = await InventoryApi.getUnStakedList(owner)
 
-			dispatch(setUnStakedList(unStakedList))
-		} catch (error) {
-			console.log(error)
-			const errorMessage = 'Error when getUnStakedListThunk!'
-			dispatch(setError({ isError: true, errorMessage }))
-		}
-	}
+      dispatch(setUnStakedList(unStakedList))
+    } catch (error) {
+      const errorMessage = 'Error when getUnStakedListThunk!'
+      dispatch(setError({ isError: true, errorMessage }))
+    }
+  }
 
 export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => async (dispatch, getState) => {
-	try {
-		if (!inventory) throw 'No item selected'
+  try {
+    if (!inventory) throw 'No item selected'
 
-		const unStakedList = getState().user.unStakedList
-		const stakedList = getState().user.stakedList
-		const userData = getState().user.userData
+    const unStakedList = getState().user.unStakedList
+    const stakedList = getState().user.stakedList
+    const userData = getState().user.userData
 
-		const updatedUnStakedList = unStakedList.filter((item: InventoryItemType) => item.id !== inventory.id)
-		const updatedStakedList = [...stakedList, inventory]
+    const updatedUnStakedList = unStakedList.filter((item: InventoryItemType) => item.id !== inventory.id)
+    const updatedStakedList = [...stakedList, inventory]
 
-		updatedStakedList.sort((a, b) => {
-			return a.template_id === b.template_id ? 0 :
-				a.template_id > b.template_id ? 1 : -1
-		});
-		updatedUnStakedList.sort((a, b) => {
-			return a.template_id === b.template_id ? 0 :
-				a.template_id > b.template_id ? 1 : -1
-		});
+    updatedStakedList.sort((a, b) => {
+      return a.template_id === b.template_id ? 0 :
+        a.template_id > b.template_id ? 1 : -1
+    })
+    updatedUnStakedList.sort((a, b) => {
+      return a.template_id === b.template_id ? 0 :
+        a.template_id > b.template_id ? 1 : -1
+    })
 
-		const action = {
-			account: 'atomicassets',
-			name: 'transfer',
-			authorization: [userData.anchorSession.auth],
-			data: {
-				from: userData.accountName,
-				to: 'gametestdig1',
-				asset_ids: [inventory.id],
-				memo: 'stake'
-			}
-		}
+    const action = {
+      account: 'atomicassets',
+      name: 'transfer',
+      authorization: [userData.anchorSession.auth],
+      data: {
+        from: userData.accountName,
+        to: 'gametestdig1',
+        asset_ids: [inventory.id],
+        memo: 'stake'
+      }
+    }
 
-		sendTransaction(userData, action).then((response: any) => {
-			if (response.processed.receipt.status === 'executed') {
-				setTimeout(() => {
-					dispatch(setStakedList(updatedStakedList))
-					dispatch(setUnStakedList(updatedUnStakedList))
-				}, 1500)
-			}
-		})
-	} catch (error) {
-		console.log(error)
-		const errorMessage = 'Error when stakeThunk!'
-		dispatch(setError({ isError: true, errorMessage }))
-	}
+    sendTransaction(userData, action).then((response: any) => {
+      if (response.processed.receipt.status === 'executed') {
+        setTimeout(() => {
+          dispatch(setStakedList(updatedStakedList))
+          dispatch(setUnStakedList(updatedUnStakedList))
+        }, 1500)
+      }
+    })
+  } catch (error) {
+    const errorMessage = 'Error when stakeThunk!'
+    dispatch(setError({ isError: true, errorMessage }))
+  }
 }
 
 export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => async (dispatch, getState) => {
-	try {
-		if (!inventory) throw 'No item selected'
+  try {
+    if (!inventory) throw 'No item selected'
 
-		const unStakedList = getState().user.unStakedList
-		const stakedList = getState().user.stakedList
-		const userData = getState().user.userData
+    const unStakedList = getState().user.unStakedList
+    const stakedList = getState().user.stakedList
+    const userData = getState().user.userData
 
-		const updatedStakedList = stakedList.filter((item: InventoryItemType) => item.id !== inventory.id)
-		const updatedUnStakedList = [...unStakedList, inventory]
-		
-		updatedStakedList.sort((a, b) => {
-			return a.template_id === b.template_id ? 0 :
-				a.template_id > b.template_id ? 1 : -1
-		});
-		updatedUnStakedList.sort((a, b) => {
-			return a.template_id === b.template_id ? 0 :
-				a.template_id > b.template_id ? 1 : -1
-		});
+    const updatedStakedList = stakedList.filter((item: InventoryItemType) => item.id !== inventory.id)
+    const updatedUnStakedList = [...unStakedList, inventory]
 
-		const action = {
-			account: 'gametestdig1',
-			name: 'unstake',
-			authorization: [userData.anchorSession.auth],
-			data: {
-				asset_owner: 'romatester11',
-				asset_id: inventory.id
-			}
-		}
+    updatedStakedList.sort((a, b) => {
+      return a.template_id === b.template_id ? 0 :
+        a.template_id > b.template_id ? 1 : -1
+    })
+    updatedUnStakedList.sort((a, b) => {
+      return a.template_id === b.template_id ? 0 :
+        a.template_id > b.template_id ? 1 : -1
+    })
 
-		sendTransaction(userData, action).then((response: any) => {
-			setTimeout(() => {
-				dispatch(setStakedList(updatedStakedList))
-				dispatch(setUnStakedList(updatedUnStakedList))
-			}, 1500)
-		})
-	} catch (error) {
-		console.log(error)
-		const errorMessage = 'Error when unStakeThunk!'
-		dispatch(setError({ isError: true, errorMessage }))
-	}
+    const action = {
+      account: 'gametestdig1',
+      name: 'unstake',
+      authorization: [userData.anchorSession.auth],
+      data: {
+        asset_owner: 'romatester11',
+        asset_id: inventory.id
+      }
+    }
+
+    sendTransaction(userData, action).then((response: any) => {
+      if (response.processed.receipt.status === 'executed') {
+        setTimeout(() => {
+          dispatch(setStakedList(updatedStakedList))
+          dispatch(setUnStakedList(updatedUnStakedList))
+        }, 1500)
+      }
+    })
+  } catch (error) {
+    const errorMessage = 'Error when unStakeThunk!'
+    dispatch(setError({ isError: true, errorMessage }))
+  }
 }

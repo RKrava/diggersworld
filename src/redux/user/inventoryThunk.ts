@@ -1,8 +1,9 @@
 import { InventoryApi } from '../../api/inventory.api'
 import { AppThunk } from '../store'
-import { setError, setStakedList, setUnStakedList } from './userSlice'
+import { setMessage, setStakedList, setUnStakedList } from './userSlice'
 import { InventoryItemType } from '../../Components/types'
 import { sendTransaction } from '../../api/transact.api'
+import { MessageEnum } from '../types'
 
 export const getStakedListThunk =
   (): AppThunk => async (dispatch, getState) => {
@@ -14,7 +15,7 @@ export const getStakedListThunk =
       dispatch(setStakedList(stakedList))
     } catch (error) {
       const errorMessage = 'Error when getStakedListThunk!'
-      dispatch(setError({ isError: true, errorMessage }))
+      dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
     }
   }
 
@@ -28,7 +29,7 @@ export const getUnStakedListThunk =
       dispatch(setUnStakedList(unStakedList))
     } catch (error) {
       const errorMessage = 'Error when getUnStakedListThunk!'
-      dispatch(setError({ isError: true, errorMessage }))
+      dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
     }
   }
 
@@ -69,12 +70,13 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
         setTimeout(() => {
           dispatch(setStakedList(updatedStakedList))
           dispatch(setUnStakedList(updatedUnStakedList))
+          dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
         }, 1500)
       }
     })
   } catch (error) {
     const errorMessage = 'Error when stakeThunk!'
-    dispatch(setError({ isError: true, errorMessage }))
+    dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }
 
@@ -113,11 +115,12 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
         setTimeout(() => {
           dispatch(setStakedList(updatedStakedList))
           dispatch(setUnStakedList(updatedUnStakedList))
+          dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
         }, 1500)
       }
     })
   } catch (error) {
     const errorMessage = 'Error when unStakeThunk!'
-    dispatch(setError({ isError: true, errorMessage }))
+    dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }

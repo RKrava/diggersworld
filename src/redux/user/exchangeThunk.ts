@@ -1,9 +1,9 @@
 import { AppThunk } from '../store'
 import { ExchangeApi } from '../../api/exchange.api'
-import { setError, setFeePercent } from './userSlice'
+import { setFeePercent, setMessage } from './userSlice'
 import { sendTransaction } from '../../api/transact.api'
 import { getTokenQuantities } from '../../Components/Exchange/helpers'
-import { BalanceType, ExchangeTypeEnum } from '../types'
+import { BalanceType, ExchangeTypeEnum, MessageEnum } from '../types'
 import { updateGameBalanceThunk, updateUserBalanceThunk } from './balanceThunk'
 
 export const setFeePercentThunk = (): AppThunk => async (dispatch) => {
@@ -14,56 +14,57 @@ export const setFeePercentThunk = (): AppThunk => async (dispatch) => {
   } catch (error) {
     console.log(error)
     const errorMessage = 'Error when setFeePercentThunk!'
-    dispatch(setError({ isError: true, errorMessage }))
+    dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }
 
 export const moneyDepositWithdrawThunk =
   (tokens: BalanceType, type: ExchangeTypeEnum): AppThunk =>
-  async (dispatch, getState) => {
-    try {
-      const quantities = getTokenQuantities(tokens)
-      const userData = getState().user.userData
-      const withdrawAction = {
-        account: 'gametestdig1',
-        name: 'withdraw',
-        authorization: [userData.anchorSession.auth],
-        data: {
-          owner: userData.accountName,
-          quantities: ['']
+    async (dispatch, getState) => {
+      try {
+        const quantities = getTokenQuantities(tokens)
+        const userData = getState().user.userData
+        const withdrawAction = {
+          account: 'gametestdig1',
+          name: 'withdraw',
+          authorization: [userData.anchorSession.auth],
+          data: {
+            owner: userData.accountName,
+            quantities: ['']
+          }
         }
-      }
-      const depositAction = {
-        account: 'kirillllllll',
-        name: 'transfers',
-        authorization: [userData.anchorSession.auth],
-        data: {
-          from: userData.accountName,
-          to: 'gametestdig1',
-          memo: 'deposit',
-          quantities: ['']
+        const depositAction = {
+          account: 'kirillllllll',
+          name: 'transfers',
+          authorization: [userData.anchorSession.auth],
+          data: {
+            from: userData.accountName,
+            to: 'gametestdig1',
+            memo: 'deposit',
+            quantities: ['']
+          }
         }
-      }
-      const action =
-        type === ExchangeTypeEnum.withdraw ? withdrawAction : depositAction
+        const action =
+          type === ExchangeTypeEnum.withdraw ? withdrawAction : depositAction
 
-      if (quantities.length === 0) {
-        return null
-      }
-      action.data.quantities = quantities
-
-      sendTransaction(userData, action).then(
-        ({ transaction }: { transaction: { id: string } }) => {
-          console.log(`Transaction broadcast! Id: ${transaction.id}`)
-          setTimeout(() => {
-            dispatch(updateUserBalanceThunk())
-            dispatch(updateGameBalanceThunk())
-          }, 5000)
+        if (quantities.length === 0) {
+          return null
         }
-      )
-    } catch (error) {
-      console.log(error)
-      const errorMessage = 'Error when moneyDepositWithdrawThunk!'
-      dispatch(setError({ isError: true, errorMessage }))
+        action.data.quantities = quantities
+
+        sendTransaction(userData, action).then(
+          ({ transaction }: { transaction: { id: string } }) => {
+            console.log(`Transaction broadcast! Id: ${transaction.id}`)
+            setTimeout(() => {
+              dispatch(updateUserBalanceThunk())
+              dispatch(updateGameBalanceThunk())
+              dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
+            }, 5000)
+          }
+        )
+      } catch (error) {
+        console.log(error)
+        const errorMessage = 'Error when moneyDepositWithdrawThunk!'
+        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+      }
     }
-  }

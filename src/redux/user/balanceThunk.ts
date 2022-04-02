@@ -3,7 +3,21 @@ import { setGameBalance, setMessage, setUserBalance } from './userSlice'
 import { BalanceApi } from '../../api/balance.api'
 import { MessageEnum } from '../types'
 
-const parseUserBalance = (response: any) => parseFloat(response.data[0].slice(0, 6))
+const parseUserBalance = (response: any) => {
+  if (response.data.length === 0) {
+    return parseFloat('0');
+  }
+
+  return parseFloat(response.data[0].slice(0, 6))
+}
+
+const parseGameBalance = (response: any) => {
+  if (response.data.length === 0) {
+    return parseFloat('0');
+  }
+
+  return parseFloat(response.data[0].slice(0, 6))
+}
 
 export const updateUserBalanceThunk = (): AppThunk => async (dispatch, getState) => {
   try {
@@ -37,7 +51,10 @@ export const updateGameBalanceThunk = (): AppThunk => async (dispatch, getState)
     }
 
     const response = await BalanceApi.updateGameBalance(accountName)
-    const balanceArray = response.data.rows[0].balance
+
+    const balanceArray = response.data.rows.length === 0
+      ? ['0', '0', '0']
+      : response.data.rows[0].balance
 
     dispatch(setGameBalance({
       iron: parseFloat(balanceArray[1].slice(0, 6)),

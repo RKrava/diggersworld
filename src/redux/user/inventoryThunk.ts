@@ -4,13 +4,14 @@ import { setMessage, setStakedList, setUnStakedList } from './userSlice'
 import { InventoryItemType } from '../../Components/types'
 import { sendTransaction } from '../../api/transact.api'
 import { MessageEnum } from '../types'
+import data from '../../data.json'
 
 export const getStakedListThunk =
   (): AppThunk => async (dispatch, getState) => {
     try {
-      const lowerBound = getState().user.userData.accountName
+      const accountName = getState().user.userData.accountName
 
-      const stakedList = await InventoryApi.getStakedList(lowerBound)
+      const stakedList = await InventoryApi.getStakedList(accountName)
 
       dispatch(setStakedList(stakedList))
     } catch (error) {
@@ -54,12 +55,12 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
     })
 
     const action = {
-      account: 'atomicassets',
-      name: 'transfer',
+      account: data.atomicAssetsAccountName,
+      name: data.transferActionName,
       authorization: [userData.anchorSession.auth],
       data: {
         from: userData.accountName,
-        to: 'gametestdig1',
+        to: data.game_account,
         asset_ids: [inventory.id],
         memo: 'stake'
       }
@@ -101,11 +102,11 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
     })
 
     const action = {
-      account: 'gametestdig1',
-      name: 'unstake',
+      account: data.game_account,
+      name: data.unStakeActionName,
       authorization: [userData.anchorSession.auth],
       data: {
-        asset_owner: 'romatester11',
+        asset_owner: userData.accountName,
         asset_id: inventory.id
       }
     }

@@ -3,8 +3,9 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import './Craft.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../redux/store'
-import { InventoryItemType, TemplateType } from '../types'
+import { TemplateType } from '../types'
 import { craftThunk } from '../../redux/user/craftThunk'
+import { Button } from 'react-bootstrap'
 
 type CraftPropsType = {
   active: boolean,
@@ -58,13 +59,13 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
             })}
         </section>
         <div className='selected-item-info'>
-          <button
+          <Button
             className='mine-control-button'
             onClick={() => dispatch(craftThunk(selectedTemplate as TemplateType))}
-            // variant='primary'
+            variant='primary'
           >
             Craft
-          </button>
+          </Button>
         </div>
       </div>
     </div>

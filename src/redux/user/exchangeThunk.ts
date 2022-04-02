@@ -5,6 +5,7 @@ import { sendTransaction } from '../../api/transact.api'
 import { getTokenQuantities } from '../../Components/Exchange/helpers'
 import { BalanceType, ExchangeTypeEnum, MessageEnum } from '../types'
 import { updateGameBalanceThunk, updateUserBalanceThunk } from './balanceThunk'
+import data from '../../data.json'
 
 export const setFeePercentThunk = (): AppThunk => async (dispatch) => {
   try {
@@ -25,8 +26,8 @@ export const moneyDepositWithdrawThunk =
         const quantities = getTokenQuantities(tokens)
         const userData = getState().user.userData
         const withdrawAction = {
-          account: 'gametestdig1',
-          name: 'withdraw',
+          account: data.game_account,
+          name: data.withdrawActionName,
           authorization: [userData.anchorSession.auth],
           data: {
             owner: userData.accountName,
@@ -34,12 +35,12 @@ export const moneyDepositWithdrawThunk =
           }
         }
         const depositAction = {
-          account: 'kirillllllll',
-          name: 'transfers',
+          account: data.token_address,
+          name: data.transferActionName,
           authorization: [userData.anchorSession.auth],
           data: {
             from: userData.accountName,
-            to: 'gametestdig1',
+            to: data.game_account,
             memo: 'deposit',
             quantities: ['']
           }

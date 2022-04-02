@@ -2,6 +2,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 import * as waxjs from '@waxio/waxjs/dist'
 import { BalanceType, MessageEnum } from '../types'
 import { InventoryItemType, TemplateType, UserDataType, WalletEnum } from '../../Components/types'
+import data from '../../data.json'
 
 export interface UserState {
   isLoggedIn: boolean
@@ -30,7 +31,7 @@ const initialState: UserState = {
     accountName: '',
     anchorSession: {},
     waxSession: new waxjs.WaxJS({
-      rpcEndpoint: 'https://wax.greymass.com'
+      rpcEndpoint: data.rpcEndpoint
     })
   },
   userBalance: {

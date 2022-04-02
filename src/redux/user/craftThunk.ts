@@ -4,6 +4,7 @@ import { sendTransaction } from '../../api/transact.api'
 import { getUnStakedListThunk } from './inventoryThunk'
 import { setMessage } from './userSlice'
 import { MessageEnum } from '../types'
+import data from '../../data.json'
 
 export const craftThunk =
   (template: TemplateType): AppThunk =>
@@ -12,8 +13,8 @@ export const craftThunk =
         const userData = getState().user.userData
 
         const action = {
-          account: 'gametestdig1',
-          name: 'craft',
+          account: data.game_account,
+          name: data.craftActionName,
           authorization: [userData.anchorSession.auth],
           data: {
             user: userData.accountName,

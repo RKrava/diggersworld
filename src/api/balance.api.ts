@@ -4,7 +4,7 @@ import data from '../data.json'
 export const BalanceApi = {
   updateUserBalance: async (accountName: string) => {
     const userBalanceUrl = data.userBalanceUrl
-    const code = data.balanceUserCode
+    const code = data.token_address
 
     return axios.all([
       axios.post(userBalanceUrl, {
@@ -25,12 +25,12 @@ export const BalanceApi = {
     ])
   },
   updateGameBalance: async (accountName: string) => {
-    const gameBalanceUrl = data.gameBalanceUrl
+    const gameBalanceUrl = data.apiGetTableRowsUrl
 
     return axios.post(gameBalanceUrl, {
-      code: data.balanceGameCode,
+      code: data.game_account,
       table: data.balanceGameTable,
-      scope: data.balanceGameScope,
+      scope: data.game_account,
       json: true,
       index_position: '1',
       key_type: '',

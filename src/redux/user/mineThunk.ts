@@ -4,6 +4,7 @@ import { sendTransaction } from '../../api/transact.api'
 import { setMessage } from './userSlice'
 import { getStakedListThunk } from './inventoryThunk'
 import { MessageEnum } from '../types'
+import data from '../../data.json'
 
 export const safeMineThunk =
   (item: InventoryItemType): AppThunk =>
@@ -12,8 +13,8 @@ export const safeMineThunk =
         const userData = getState().user.userData
 
         const action = {
-          account: 'gametestdig1',
-          name: 'safemine',
+          account: data.game_account,
+          name: data.safeMineActionName,
           authorization: [userData.anchorSession.auth],
           data: {
             asset_owner: userData.accountName,
@@ -38,8 +39,8 @@ export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatc
     const userData = getState().user.userData
 
     const action = {
-      account: 'gametestdig1',
-      name: 'trepair',
+      account: data.game_account,
+      name: data.repairActionName,
       authorization: [userData.anchorSession.auth],
       data: {
         asset_owner: userData.accountName,

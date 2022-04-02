@@ -1,8 +1,21 @@
 {
   "userBalanceUrl": "https://testnet.wax.eosdetroit.io/v1/chain/get_currency_balance",
-  "balanceUserCode": "kirillllllll",
-  "gameBalanceUrl": "https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows",
-  "balanceGameCode": "gametestdig1",
+  "apiGetTableRowsUrl": "https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows",
+  "baseImgLink": "https://gateway.ipfs.io/ipfs/",
+  "apiEndPointUrl": "https://test.wax.api.atomicassets.io",
+  "rpcEndpoint": "https://wax.greymass.com",
+  "game_account": "gametestdig1",
+  "token_address": "kirillllllll",
+  "atomicAssetsAccountName": "atomicassets",
+  "collection_name": "diggersworld",
   "balanceGameTable": "userbalance",
-  "balanceGameScope": "gametestdig1"
+  "exchangeFeeTable": "config",
+  "inventoryToolsTable": "tools",
+  "templateToolsTable": "toolsconfig",
+  "craftActionName": "craft",
+  "withdrawActionName": "withdraw",
+  "transferActionName": "withdraw",
+  "unStakeActionName": "unstake",
+  "safeMineActionName": "safemine",
+  "repairActionName": "trepair"
 }

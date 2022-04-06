@@ -2,3 +2,13 @@
     width: 50% !important;
     height: 80%;
 }
+
+.craft-control-button {
+    cursor: pointer;
+    transition: 0.4s all;
+    width: 35vh;
+}
+
+.craft-control-button:hover {
+    transform: scale(1.1);
+}

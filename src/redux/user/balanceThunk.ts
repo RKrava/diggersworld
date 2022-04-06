@@ -11,14 +11,6 @@ const parseUserBalance = (response: any) => {
   return parseFloat(response.data[0].slice(0, 6))
 }
 
-const parseGameBalance = (response: any) => {
-  if (response.data.length === 0) {
-    return parseFloat('0');
-  }
-
-  return parseFloat(response.data[0].slice(0, 6))
-}
-
 export const updateUserBalanceThunk = (): AppThunk => async (dispatch, getState) => {
   try {
     const accountName = getState().user.userData.accountName
@@ -33,7 +25,7 @@ export const updateUserBalanceThunk = (): AppThunk => async (dispatch, getState)
     dispatch(setUserBalance({
       iron: parseUserBalance(response[0]),
       sulf: parseUserBalance(response[1]),
-      oil: parseUserBalance(response[2])
+      diamond: parseUserBalance(response[2])
     }))
   } catch (error) {
     const errorMessage = 'Error when update user balance!'
@@ -59,7 +51,7 @@ export const updateGameBalanceThunk = (): AppThunk => async (dispatch, getState)
     dispatch(setGameBalance({
       iron: parseFloat(balanceArray[1].slice(0, 6)),
       sulf: parseFloat(balanceArray[2].slice(0, 6)),
-      oil: parseFloat(balanceArray[0].slice(0, 6))
+      diamond: parseFloat(balanceArray[0].slice(0, 6))
     }))
   } catch (error) {
     const errorMessage = 'Error when update game balance!'

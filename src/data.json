@@ -4,8 +4,8 @@
   "baseImgLink": "https://gateway.ipfs.io/ipfs/",
   "apiEndPointUrl": "https://test.wax.api.atomicassets.io",
   "rpcEndpoint": "https://wax.greymass.com",
-  "game_account": "gametestdig1",
-  "token_address": "kirillllllll",
+  "game_account": "diggerswgame",
+  "token_address": "diggerstoken",
   "atomicAssetsAccountName": "atomicassets",
   "collection_name": "diggersworld",
   "balanceGameTable": "userbalance",
@@ -14,8 +14,10 @@
   "templateToolsTable": "toolsconfig",
   "craftActionName": "craft",
   "withdrawActionName": "withdraw",
-  "transferActionName": "withdraw",
+  "transferActionName": "transfer",
+  "transfersActionName": "transfers",
   "unStakeActionName": "unstake",
   "safeMineActionName": "safemine",
-  "repairActionName": "trepair"
+  "repairActionName": "trepair",
+  "unsafeMineActionName": "unsafemine"
 }

@@ -10,17 +10,17 @@ export const BalanceApi = {
       axios.post(userBalanceUrl, {
         code: code,
         account: accountName,
-        symbol: 'IRON'
+        symbol: 'DWI'
       }),
       axios.post(userBalanceUrl, {
         code: code,
         account: accountName,
-        symbol: 'SULF'
+        symbol: 'DWS'
       }),
       axios.post(userBalanceUrl, {
         code: code,
         account: accountName,
-        symbol: 'OIL'
+        symbol: 'DWD'
       })
     ])
   },

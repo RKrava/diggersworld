@@ -36,7 +36,7 @@ export const moneyDepositWithdrawThunk =
         }
         const depositAction = {
           account: data.token_address,
-          name: data.transferActionName,
+          name: data.transfersActionName,
           authorization: [userData.anchorSession.auth],
           data: {
             from: userData.accountName,

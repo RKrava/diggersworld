@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../redux/store'
 import { TemplateType } from '../types'
 import { craftThunk } from '../../redux/user/craftThunk'
-import { Button } from 'react-bootstrap'
+import craftImg from '../../img/craft.png'
 
 type CraftPropsType = {
   active: boolean,
@@ -59,13 +59,11 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
             })}
         </section>
         <div className='selected-item-info'>
-          <Button
-            className='mine-control-button'
+          <img
+            src={craftImg}
+            className='craft-control-button'
             onClick={() => dispatch(craftThunk(selectedTemplate as TemplateType))}
-            variant='primary'
-          >
-            Craft
-          </Button>
+          />
         </div>
       </div>
     </div>

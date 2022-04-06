@@ -5,7 +5,7 @@ export type BalanceType = {
 export enum BalanceEnum {
   iron = 'iron',
   sulf = 'sulf',
-  oil = 'oil'
+  diamond = 'diamond'
 }
 
 export enum ExchangeTypeEnum {

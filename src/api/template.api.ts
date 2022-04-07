@@ -1,12 +1,10 @@
 import axios from 'axios'
 import { ExplorerApi } from 'atomicassets'
 import { TemplateType } from '../Components/types'
+import data from '../data.json'
 
-const apiUrl = 'https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows'
-const baseImgLink = 'https://ipfs.atomichub.io/ipfs/'
 const api = new ExplorerApi(
-    'https://test.wax.api.atomicassets.io',
-    //"http://wax.api.atomicassets.io",
+  data.apiEndPointUrl,
     'atomicassets',
     { fetch } as any
 )
@@ -14,10 +12,10 @@ const api = new ExplorerApi(
 export const TemplateApi = {
     getItems: async () => {
         const templateList: Array<TemplateType> = []
-        const response = await axios.post(apiUrl, {
-            'code': 'gametestdig1',
-            'table': 'toolsconfig',
-            'scope': 'gametestdig1',
+        const response = await axios.post(data.apiGetTableRowsUrl, {
+            'code': data.game_account,
+            'table': data.templateToolsTable,
+            'scope': data.game_account,
             'json': true,
             'index_position': '1',
             'key_type': '',
@@ -40,9 +38,9 @@ export const TemplateApi = {
                     rewards: Array<number>
                 }) => {
                     return new Promise(async (resolve: any) => {
-                        return api.getTemplate('testgamedigg', row.template_id).then((template) => {
+                        return api.getTemplate(data.collection_name, row.template_id).then((template) => {
                             templateList.push({
-                                imgLink: baseImgLink + template.immutable_data.img,
+                                imgLink: data.baseImgLink + template.immutable_data.img,
                                 template_id: row.template_id,
                                 template_name: row.template_name,
                                 type: row.type,

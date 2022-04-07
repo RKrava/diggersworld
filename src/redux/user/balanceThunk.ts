@@ -1,53 +1,61 @@
-import { AppThunk } from "../store";
-import { setError, setGameBalance, setUserBalance } from "./userSlice";
-import { BalanceApi } from "../../api/balance.api";
+import { AppThunk } from '../store'
+import { setGameBalance, setMessage, setUserBalance } from './userSlice'
+import { BalanceApi } from '../../api/balance.api'
+import { MessageEnum } from '../types'
 
-const parseUserBalance = (response: any) => parseFloat(response.data[0].slice(0, 6))
+const parseUserBalance = (response: any) => {
+  if (response.data.length === 0) {
+    return parseFloat('0');
+  }
+
+  return parseFloat(response.data[0].slice(0, 6))
+}
 
 export const updateUserBalanceThunk = (): AppThunk => async (dispatch, getState) => {
-	try {
-		const accountName = getState().user.userData.accountName;
-		const isLoggedIn = getState().user.isLoggedIn;
+  try {
+    const accountName = getState().user.userData.accountName
+    const isLoggedIn = getState().user.isLoggedIn
 
-		if (!isLoggedIn) {
-			return null;
-		}
+    if (!isLoggedIn) {
+      return null
+    }
 
-		const response = await BalanceApi.updateUserBalance(accountName);
+    const response = await BalanceApi.updateUserBalance(accountName)
 
-		dispatch(setUserBalance({
-			iron: parseUserBalance(response[0]),
-			sulf: parseUserBalance(response[1]),
-			oil: parseUserBalance(response[2]),
-		}));
-	} catch (error) {
-		console.log(error);
-		const errorMessage = 'Error when update user balance!';
-		dispatch(setError({ isError: true, errorMessage }));
-	}
+    dispatch(setUserBalance({
+      iron: parseUserBalance(response[0]),
+      sulf: parseUserBalance(response[1]),
+      diamond: parseUserBalance(response[2])
+    }))
+  } catch (error) {
+    const errorMessage = 'Error when update user balance!'
+    dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+  }
 }
 
 export const updateGameBalanceThunk = (): AppThunk => async (dispatch, getState) => {
-	try {
-		const accountName = getState().user.userData.accountName;
-		const isLoggedIn = getState().user.isLoggedIn;
+  try {
+    const accountName = getState().user.userData.accountName
+    const isLoggedIn = getState().user.isLoggedIn
 
-		if (!isLoggedIn) {
-			return null;
-		}
+    if (!isLoggedIn) {
+      return null
+    }
 
-		const response = await BalanceApi.updateGameBalance(accountName);
-		const balanceArray = response.data.rows[0].balance;
+    const response = await BalanceApi.updateGameBalance(accountName)
 
-		dispatch(setGameBalance({
-			iron: parseFloat(balanceArray[1].slice(0, 6)),
-			sulf: parseFloat(balanceArray[2].slice(0, 6)),
-			oil: parseFloat(balanceArray[0].slice(0, 6)),
-		}));
-	} catch (error) {
-		console.log(error);
-		const errorMessage = 'Error when update game balance!';
-		dispatch(setError({ isError: true, errorMessage }));
-	}
+    const balanceArray = response.data.rows.length === 0
+      ? ['0', '0', '0']
+      : response.data.rows[0].balance
+
+    dispatch(setGameBalance({
+      iron: parseFloat(balanceArray[1].slice(0, 6)),
+      sulf: parseFloat(balanceArray[2].slice(0, 6)),
+      diamond: parseFloat(balanceArray[0].slice(0, 6))
+    }))
+  } catch (error) {
+    const errorMessage = 'Error when update game balance!'
+    dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+  }
 }
 

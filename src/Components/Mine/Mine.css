@@ -1,6 +1,7 @@
 .modal-mine-container {
     width: 50% !important;
     height: 80%;
+    display: flex;
 }
 
 .vertical-carousel-container {
@@ -36,5 +37,18 @@
 }
 
 .mine-control-button {
-    width: 100%;
+    width: 15vh;
+    cursor: pointer;
+    transition: 0.4s all;
+    align-self: center;
+    margin: 3% 0 3% 0;
+}
+
+.mine-control-button:hover {
+    transform: scale(1.1);
+}
+
+.selected-item-info {
+    display: flex;
+    flex-direction: column;
 }

@@ -1,36 +1,36 @@
 import axios from 'axios'
+import data from '../data.json'
 
 export const BalanceApi = {
   updateUserBalance: async (accountName: string) => {
-    const userBalanceUrl =
-      'https://testnet.wax.eosdetroit.io/v1/chain/get_currency_balance'
+    const userBalanceUrl = data.userBalanceUrl
+    const code = data.token_address
 
     return axios.all([
       axios.post(userBalanceUrl, {
-        code: 'kirillllllll',
+        code: code,
         account: accountName,
-        symbol: 'IRON'
+        symbol: 'DWI'
       }),
       axios.post(userBalanceUrl, {
-        code: 'kirillllllll',
+        code: code,
         account: accountName,
-        symbol: 'SULF'
+        symbol: 'DWS'
       }),
       axios.post(userBalanceUrl, {
-        code: 'kirillllllll',
+        code: code,
         account: accountName,
-        symbol: 'OIL'
+        symbol: 'DWD'
       })
     ])
   },
   updateGameBalance: async (accountName: string) => {
-    const gameBalanceUrl =
-      'https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows'
+    const gameBalanceUrl = data.apiGetTableRowsUrl
 
     return axios.post(gameBalanceUrl, {
-      code: 'gametestdig1',
-      table: 'userbalance',
-      scope: 'gametestdig1',
+      code: data.game_account,
+      table: data.balanceGameTable,
+      scope: data.game_account,
       json: true,
       index_position: '1',
       key_type: '',

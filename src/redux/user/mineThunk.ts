@@ -1,61 +1,119 @@
 import { AppThunk } from '../store'
 import { InventoryItemType } from '../../Components/types'
 import { sendTransaction } from '../../api/transact.api'
-import { setError } from './userSlice'
+import { setMessage } from './userSlice'
 import { getStakedListThunk } from './inventoryThunk'
+import { MessageEnum } from '../types'
+import data from '../../data.json'
 
 export const safeMineThunk =
-    (item: InventoryItemType): AppThunk =>
-        async (dispatch, getState) => {
-            try {
-                const userData = getState().user.userData
-
-                const action = {
-                    account: 'gametestdig1',
-                    name: 'safemine',
-                    authorization: [userData.anchorSession.auth],
-                    data: {
-                        asset_owner: userData.accountName,
-                        asset_id: item.id
-                    }
-                }
-
-                sendTransaction(userData, action).then(({ transaction }: any) => {
-                    console.log(`Transaction broadcast! Id: ${transaction.id}`)
-                    setTimeout(() => {
-                        dispatch(getStakedListThunk())
-                    }, 3000)
-                })
-            } catch (error) {
-                console.log(error)
-                const errorMessage = 'Error when safeMineThunk!'
-                dispatch(setError({ isError: true, errorMessage }))
-            }
-        }
-
-export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatch, getState) => {
-    try {
+  (item: InventoryItemType): AppThunk =>
+    async (dispatch, getState) => {
+      try {
         const userData = getState().user.userData
 
         const action = {
-            account: 'gametestdig1',
-            name: 'trepair',
-            authorization: [userData.anchorSession.auth],
-            data: {
-                asset_owner: userData.accountName,
-                asset_id: item.id
-            }
+          account: data.game_account,
+          name: data.safeMineActionName,
+          authorization: [userData.anchorSession.auth],
+          data: {
+            asset_owner: userData.accountName,
+            asset_id: item.id
+          }
         }
 
-        sendTransaction(userData, action).then(({ transaction }: any) => {
-            console.log(`Transaction broadcast! Id: ${transaction.id}`)
-            setTimeout(() => {
-                dispatch(getStakedListThunk())
-            }, 3000)
+        sendTransaction(userData, action).then(() => {
+          setTimeout(() => {
+            dispatch(getStakedListThunk())
+            dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
+          }, 3000)
         })
-    } catch (error) {
-        console.log(error)
+      } catch (error) {
         const errorMessage = 'Error when safeMineThunk!'
-        dispatch(setError({ isError: true, errorMessage }))
+        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+      }
     }
+
+export const riskyMineThunk =
+  (item: InventoryItemType): AppThunk =>
+    async (dispatch, getState) => {
+      try {
+        const userData = getState().user.userData
+
+        const firstAction = {
+          account: data.game_account,
+          name: data.unsafeMineActionName,
+          authorization: [userData.anchorSession.auth],
+          data: {
+            asset_owner: data.game_account,
+            asset_id: item.id,
+            risky: true,
+            signing_value: 0
+          }
+        }
+
+        sendTransaction(userData, firstAction).then(() => {
+          setTimeout(() => {
+            dispatch(getStakedListThunk())
+            dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
+          }, 3000)
+        })
+      } catch (error) {
+        const errorMessage = 'Error when riskyMineThunk!'
+        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+      }
+    }
+
+export const dangerousMineThunk =
+  (item: InventoryItemType): AppThunk =>
+    async (dispatch, getState) => {
+      try {
+        const userData = getState().user.userData
+
+        const action = {
+          account: data.game_account,
+          name: data.safeMineActionName,
+          authorization: [userData.anchorSession.auth],
+          data: {
+            asset_owner: userData.accountName,
+            asset_id: item.id
+          }
+        }
+
+        sendTransaction(userData, action).then(() => {
+          setTimeout(() => {
+            dispatch(getStakedListThunk())
+            dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
+          }, 3000)
+        })
+      } catch (error) {
+        const errorMessage = 'Error when dangerousMineThunk!'
+        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+      }
+    }
+
+export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatch, getState) => {
+  try {
+    const userData = getState().user.userData
+
+    const action = {
+      account: data.game_account,
+      name: data.repairActionName,
+      authorization: [userData.anchorSession.auth],
+      data: {
+        asset_owner: userData.accountName,
+        asset_id: item.id
+      }
+    }
+
+    sendTransaction(userData, action).then(() => {
+      setTimeout(() => {
+        dispatch(getStakedListThunk())
+        dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
+      }, 3000)
+    })
+  } catch (error) {
+    const errorMessage = 'Error when safeMineThunk!'
+    dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+  }
 }

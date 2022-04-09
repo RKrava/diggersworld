@@ -12,6 +12,7 @@ import { toast, ToastContainer } from 'react-toastify'
 import { MessageEnum } from '../../redux/types'
 import 'react-toastify/dist/ReactToastify.css'
 import { setMessage } from '../../redux/user/userSlice'
+import RiskyDangerousResult from '../RiskyDangerousResult/RiskyDangerousResult'
 
 const App = () => {
   const dispatch = useDispatch()
@@ -51,6 +52,7 @@ const App = () => {
       />
       {isLoggedIn && <Main />}
       <ToastContainer />
+      <RiskyDangerousResult />
     </>
   )
 }

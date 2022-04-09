@@ -4,10 +4,11 @@ import Login from '../Login/Login'
 import Main from '../Main/Main'
 import Waiting from '../Waiting/Waiting'
 
-import './App.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../redux/store'
 import { getTemplatesThunk } from '../../redux/user/templateThunk'
+
+import './App.css'
 
 const App = () => {
     const dispatch = useDispatch()

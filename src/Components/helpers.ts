@@ -27,5 +27,6 @@ export const getUserMineResult = (
   const myIndex = diapasonArray.findIndex(indexValue => indexValue === diapasonArray.filter((testss, index) =>
     (testss <= userValue && userValue <= diapasonArray[index + 1])
   )[0])
+
   return riskyAndDangerousMineEnum[enumArray[myIndex]]
 }

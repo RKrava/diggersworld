@@ -5,6 +5,7 @@ import { setMessage } from './userSlice'
 import { getStakedListThunk } from './inventoryThunk'
 import { MessageEnum } from '../types'
 import data from '../../data.json'
+import { updateGameBalanceThunk } from './balanceThunk'
 
 export const safeMineThunk =
   (item: InventoryItemType): AppThunk =>
@@ -25,6 +26,7 @@ export const safeMineThunk =
         sendTransaction(userData, action).then(() => {
           setTimeout(() => {
             dispatch(getStakedListThunk())
+            dispatch(updateGameBalanceThunk())
             dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
           }, 3000)
         })
@@ -109,8 +111,9 @@ export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatc
     sendTransaction(userData, action).then(() => {
       setTimeout(() => {
         dispatch(getStakedListThunk())
+        dispatch(updateGameBalanceThunk())
         dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
-      }, 3000)
+      }, 3500)
     })
   } catch (error) {
     const errorMessage = 'Error when safeMineThunk!'

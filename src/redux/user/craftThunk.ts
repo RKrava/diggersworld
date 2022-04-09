@@ -2,7 +2,7 @@ import { TemplateType } from '../../Components/types'
 import { AppThunk } from '../store'
 import { sendTransaction } from '../../api/transact.api'
 import { getUnStakedListThunk } from './inventoryThunk'
-import { setMessage } from './userSlice'
+import { setLoading, setMessage } from './userSlice'
 import { MessageEnum } from '../types'
 import data from '../../data.json'
 import { updateGameBalanceThunk } from './balanceThunk'
@@ -24,16 +24,19 @@ export const craftThunk =
           }
         }
 
+        dispatch(setLoading(true))
         sendTransaction(userData, action).then(({ transaction }: any) => {
           console.log(`Transaction broadcast! Id: ${transaction.id}`)
+
           setTimeout(() => {
             dispatch(getUnStakedListThunk())
             dispatch(updateGameBalanceThunk())
             dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
-
+            dispatch(setLoading(false))
           }, 5000)
         })
       } catch (error) {
+        dispatch(setLoading(false))
         const errorMessage = 'Error when safeMineThunk!'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }

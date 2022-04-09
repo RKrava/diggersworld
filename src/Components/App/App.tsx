@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 
 import Login from '../Login/Login'
 import Main from '../Main/Main'
-import Waiting from '../Waiting/Waiting'
+import Loader from '../Loader/Loader'
 
 import './App.css'
 import { useDispatch, useSelector } from 'react-redux'
@@ -15,8 +15,8 @@ import { setMessage } from '../../redux/user/userSlice'
 
 const App = () => {
   const dispatch = useDispatch()
-  const [isWaiting] = useState(false)
   const isLoggedIn = useSelector((state: RootState) => state.user.isLoggedIn)
+  const isLoading = useSelector((state: RootState) => state.user.isLoading)
   const message = useSelector((state: RootState) => state.user.message)
 
   useEffect(() => {
@@ -45,7 +45,7 @@ const App = () => {
 
   return (
     <>
-      <Waiting active={isWaiting} />
+      <Loader isLoading={isLoading} />
       <Login
         show={!isLoggedIn}
       />

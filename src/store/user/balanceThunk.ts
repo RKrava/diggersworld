@@ -1,7 +1,7 @@
 import { AppThunk } from '../store'
 import { setGameBalance, setMessage, setUserBalance } from './userSlice'
-import { BalanceApi } from '../../api/balance.api'
-import { MessageEnum } from '../types'
+import { BalanceApi } from 'api'
+import { MessageEnum } from 'enums'
 
 const parseUserBalance = (response: any) => {
   if (response.data.length === 0) {

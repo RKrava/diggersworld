@@ -1,11 +1,15 @@
 import { AppThunk } from '../store'
-import { InventoryItemType } from '../../Components/types'
-import { sendTransaction } from '../../api/transact.api'
 import { setMessage } from './userSlice'
+
 import { getStakedListThunk } from './inventoryThunk'
-import { MessageEnum } from '../types'
-import data from '../../data.json'
 import { updateGameBalanceThunk } from './balanceThunk'
+
+import { sendTransaction } from 'api'
+
+import { InventoryItemType } from 'types'
+import { MessageEnum } from 'enums'
+
+import data from '../../data.json'
 
 export const safeMineThunk =
   (item: InventoryItemType): AppThunk =>

@@ -1,14 +1,18 @@
+import './Exchange.css'
+
 import React, { FC, useEffect, useState } from 'react'
 import { FormControl, InputGroup } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
-import submitImg from '../../img/submit.png'
-import depositImg from '../../img/deposit.png'
-import withdrawImg from '../../img/withdraw.png'
 
-import { RootState } from '../../redux/store'
-import { BalanceEnum, BalanceType, ExchangeTypeEnum } from '../../redux/types'
-import { moneyDepositWithdrawThunk, setFeePercentThunk } from '../../redux/user/exchangeThunk'
-import './Exchange.css'
+import submitImg from 'img/submit.png'
+import depositImg from 'img/deposit.png'
+import withdrawImg from 'img/withdraw.png'
+
+import { RootState } from 'store/store'
+import { moneyDepositWithdrawThunk, setFeePercentThunk } from 'store/user/exchangeThunk'
+
+import { BalanceEnum, ExchangeTypeEnum } from 'enums'
+import { BalanceType } from 'types'
 
 type ExchangePropsType = {
   active: boolean

@@ -1,13 +1,17 @@
 import React, { FC, useEffect, useState } from 'react'
+import { useTimer } from 'react-timer-hook'
+import { useDispatch, useSelector } from 'react-redux'
+
+
+import { RootState } from 'store/store'
+import { InventoryItemType } from 'types'
+import { repairThunk, safeMineThunk } from 'store/user/mineThunk'
+
+import safeMineImg from 'img/mine.png'
+import repairImg from 'img/repair.png'
+
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './Mine.css'
-import { useDispatch, useSelector } from 'react-redux'
-import { useTimer } from 'react-timer-hook'
-import { RootState } from '../../redux/store'
-import { InventoryItemType } from '../types'
-import { repairThunk, safeMineThunk } from '../../redux/user/mineThunk'
-import safeMineImg from '../../img/mine.png'
-import repairImg from '../../img/repair.png'
 
 type MinePropsType = {
   active: boolean

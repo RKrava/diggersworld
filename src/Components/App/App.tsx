@@ -1,17 +1,20 @@
-import React, { useEffect, useState } from 'react'
-
-import Login from '../Login/Login'
-import Main from '../Main/Main'
-import Waiting from '../Waiting/Waiting'
-
-import './App.css'
-import { useDispatch, useSelector } from 'react-redux'
-import { RootState } from '../../redux/store'
-import { getTemplatesThunk } from '../../redux/user/templateThunk'
-import { toast, ToastContainer } from 'react-toastify'
-import { MessageEnum } from '../../redux/types'
 import 'react-toastify/dist/ReactToastify.css'
-import { setMessage } from '../../redux/user/userSlice'
+import './App.css'
+
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { toast, ToastContainer } from 'react-toastify'
+
+import Login from 'Components/Login/Login'
+import Main from 'Components/Main/Main'
+import Waiting from 'Components/Waiting/Waiting'
+
+import { setMessage } from 'store/user/userSlice'
+import { RootState } from 'store/store'
+import { getTemplatesThunk } from 'store/user/templateThunk'
+
+import { MessageEnum } from 'enums'
+
 
 const App = () => {
   const dispatch = useDispatch()

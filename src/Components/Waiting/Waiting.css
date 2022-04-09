@@ -2,7 +2,8 @@
     bottom: 50%;
     color: #fff;
     font-family: Tobi;
-    font-size: calc(min(calc(min(254px,50vh)), calc(min(396px,50vw)) / 1.55905) * .11);
+	/*here was smth unbeliveable*/
+    font-size: 16px;
     height: auto;
     left: 19%;
     line-height: 130%;

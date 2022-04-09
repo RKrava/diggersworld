@@ -1,13 +1,16 @@
 import './Inventory.css'
 import React, { FC, useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import InventoryItemList from './InventoryItemList'
-import { RootState } from '../../redux/store'
-import { getStakedListThunk, getUnStakedListThunk, stakeThunk, unStakeThunk } from '../../redux/user/inventoryThunk'
-import { InventoryItemType } from '../types'
-import stakeImg from '../../img/stake.png'
-import unstakeImg from '../../img/Unstake.png'
 
+import InventoryItemList from 'Components/Inventory/InventoryItemList'
+
+import { RootState } from 'store/store'
+import { getStakedListThunk, getUnStakedListThunk, stakeThunk, unStakeThunk } from 'store/user/inventoryThunk'
+
+import { InventoryItemType } from 'types'
+
+import stakeImg from 'img/stake.png'
+import unstakeImg from 'img/Unstake.png'
 
 type InventoryPropsType = {
   active: boolean

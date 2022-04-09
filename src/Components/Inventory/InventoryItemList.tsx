@@ -1,7 +1,10 @@
 import './Inventory.css'
+
 import React, { FC } from 'react'
-import InventoryItem from './InventoryItem'
-import { InventoryItemType } from '../types'
+
+import InventoryItem from 'Components/Inventory/InventoryItem'
+
+import { InventoryItemType } from 'types'
 
 type InventoryItemListPropsType = {
 	type: string

@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "baseUrl": "./src",
+    "paths": {
+      "api/*": [
+        "./api/*"
+      ],
+      "Components/*": [
+        "./Components/*"
+      ],
+      "img/*": [
+        "./img/*"
+      ],
+      "store/*": [
+        "./store/*"
+      ],
+      "helpers": [
+        "./helpers"
+      ],
+      "types": [
+        "./types"
+      ],
+      "enums": [
+        "./enums"
+      ],
+      "test/*": [
+        "./test/*"
+      ]
+    }
+  }
+}

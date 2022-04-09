@@ -1,10 +1,12 @@
-import { InventoryApi } from '../../api/inventory.api'
+import { InventoryApi } from 'api/inventory.api'
+import { sendTransaction } from 'api/transact.api'
+
 import { AppThunk } from '../store'
 import { setMessage, setStakedList, setUnStakedList } from './userSlice'
-import { InventoryItemType } from '../../Components/types'
-import { sendTransaction } from '../../api/transact.api'
-import { MessageEnum } from '../types'
+
 import data from '../../data.json'
+import { InventoryItemType } from 'types'
+import { MessageEnum } from 'enums'
 
 export const getStakedListThunk =
   (): AppThunk => async (dispatch, getState) => {
@@ -83,6 +85,7 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
 
 export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => async (dispatch, getState) => {
   try {
+    console.log('HERE')
     if (!inventory) throw 'No item selected'
 
     const unStakedList = getState().user.unStakedList

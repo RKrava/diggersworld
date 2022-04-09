@@ -85,7 +85,6 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
 
 export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => async (dispatch, getState) => {
   try {
-    console.log('HERE')
     if (!inventory) throw 'No item selected'
 
     const unStakedList = getState().user.unStakedList

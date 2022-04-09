@@ -1,6 +1,6 @@
 import { AppThunk } from '../store'
 import { ExchangeApi } from '../../api/exchange.api'
-import { setFeePercent, setMessage } from './userSlice'
+import { setFeePercent, setLoading, setMessage } from './userSlice'
 import { sendTransaction } from '../../api/transact.api'
 import { getTokenQuantities } from '../../Components/Exchange/helpers'
 import { BalanceType, ExchangeTypeEnum, MessageEnum } from '../types'
@@ -53,18 +53,23 @@ export const moneyDepositWithdrawThunk =
         }
         action.data.quantities = quantities
 
+        dispatch(setLoading(true))
+
         sendTransaction(userData, action).then(
           ({ transaction }: { transaction: { id: string } }) => {
             console.log(`Transaction broadcast! Id: ${transaction.id}`)
+
             setTimeout(() => {
               dispatch(updateUserBalanceThunk())
               dispatch(updateGameBalanceThunk())
               dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
+              dispatch(setLoading(false))
             }, 5000)
           }
         )
       } catch (error) {
         console.log(error)
+        dispatch(setLoading(false))
         const errorMessage = 'Error when moneyDepositWithdrawThunk!'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }

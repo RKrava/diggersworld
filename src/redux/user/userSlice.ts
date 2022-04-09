@@ -18,6 +18,7 @@ export interface UserState {
   templates: Array<TemplateType>
   userBalance: BalanceType
   gameBalance: BalanceType
+  riskyDangerousData: any
 }
 
 const initialState: UserState = {
@@ -48,7 +49,8 @@ const initialState: UserState = {
   },
   stakedList: [],
   unStakedList: [],
-  templates: []
+  templates: [],
+  riskyDangerousData: {}
 }
 
 export const userSlice = createSlice({
@@ -92,6 +94,21 @@ export const userSlice = createSlice({
       action: PayloadAction<boolean>
     ) => {
       state.isLoading = action.payload
+    },
+    setRiskyDangerousResult: (
+      state: UserState,
+      action: PayloadAction<{
+        isLoading: false,
+        item: InventoryItemType | null,
+        result?: string
+      }>
+    ) => {
+      state.isLoading = action.payload.isLoading
+      state.riskyDangerousData = {
+        ...state.riskyDangerousData,
+        resultItem: action.payload.item,
+        result: action.payload?.result
+      }
     }
   }
 })
@@ -106,7 +123,8 @@ export const {
   setFeePercent,
   setMessage,
   setTemplates,
-  setLoading
+  setLoading,
+  setRiskyDangerousResult
 } = userSlice.actions
 
 export default userSlice.reducer

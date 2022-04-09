@@ -4,12 +4,12 @@ import { setLoading, setMessage } from './userSlice'
 import { sendTransaction } from 'api/transact.api'
 
 import { TemplateType } from 'types'
+import { MessageEnum } from 'enums'
 
 import { getUnStakedListThunk } from 'store/user/inventoryThunk'
 import { updateGameBalanceThunk } from 'store/user/balanceThunk'
 
 import data from '../../data.json'
-import { MessageEnum } from 'enums'
 
 export const craftThunk =
   (template: TemplateType): AppThunk =>

@@ -1,11 +1,15 @@
-import { TemplateType } from '../../Components/types'
 import { AppThunk } from '../store'
-import { sendTransaction } from '../../api/transact.api'
 import { getUnStakedListThunk } from './inventoryThunk'
 import { setMessage } from './userSlice'
-import { MessageEnum } from '../types'
-import data from '../../data.json'
+
+import { sendTransaction } from 'api/transact.api'
+
+import { TemplateType } from 'types'
+
 import { updateGameBalanceThunk } from './balanceThunk'
+
+import data from '../../data.json'
+import { MessageEnum } from 'enums'
 
 export const craftThunk =
   (template: TemplateType): AppThunk =>

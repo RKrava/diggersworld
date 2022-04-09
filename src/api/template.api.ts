@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { ExplorerApi } from 'atomicassets'
-import { TemplateType } from '../Components/types'
+import { TemplateType } from 'types'
 import data from '../data.json'
 
 const api = new ExplorerApi(

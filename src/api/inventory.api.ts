@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { ExplorerApi } from 'atomicassets'
-import { InventoryItemType } from '../Components/types'
+import { InventoryItemType } from 'types'
 import data from '../data.json'
 
 const api = new ExplorerApi(

@@ -1,11 +1,15 @@
-import React, { FC, useEffect, useState } from 'react'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './Craft.css'
+
+import React, { FC, useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { RootState } from '../../redux/store'
-import { TemplateType } from '../types'
-import { craftThunk } from '../../redux/user/craftThunk'
-import craftImg from '../../img/craft.png'
+
+import { RootState } from 'store/store'
+import { craftThunk } from 'store/user/craftThunk'
+
+import { TemplateType } from 'types'
+
+import craftImg from 'img/craft.png'
 
 type CraftPropsType = {
   active: boolean,

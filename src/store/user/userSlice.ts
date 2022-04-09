@@ -1,8 +1,8 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 import * as waxjs from '@waxio/waxjs/dist'
-import { BalanceType, MessageEnum } from '../types'
-import { InventoryItemType, TemplateType, UserDataType, WalletEnum } from '../../Components/types'
 import data from '../../data.json'
+import { InventoryItemType, TemplateType, UserDataType,  BalanceType } from 'types'
+import { WalletEnum, MessageEnum } from 'enums'
 
 export interface UserState {
   isLoggedIn: boolean

@@ -1,4 +1,4 @@
-import { InventoryItemType } from './types'
+import { InventoryItemType } from 'types'
 
 export const helperSetSelected = (list: Array<InventoryItemType>, id: string): Array<InventoryItemType> => {
   return list.map((item: InventoryItemType) => {

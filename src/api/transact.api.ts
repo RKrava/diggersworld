@@ -1,4 +1,5 @@
-import { UserDataType, WalletEnum } from "../Components/types";
+import { UserDataType } from "types";
+import { WalletEnum } from "enums";
 
 export const sendTransaction = (userData: UserDataType, action: any) => {
 	if (userData.loginType === WalletEnum.anchor) {

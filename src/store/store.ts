@@ -3,11 +3,11 @@ import userReducer from './user/userSlice';
 
 export const store = configureStore({
   reducer: {
-    user: userReducer,
+    user: userReducer
   },
   middleware: (getDefaultMiddleware) => getDefaultMiddleware({
-    serializableCheck: false,
-  }),
+    serializableCheck: false
+  })
 });
 
 // Infer the `RootState` and `AppDispatch` types from the store itself

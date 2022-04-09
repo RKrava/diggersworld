@@ -1,11 +1,15 @@
 import { AppThunk } from '../store'
-import { ExchangeApi } from '../../api/exchange.api'
 import { setFeePercent, setMessage } from './userSlice'
-import { sendTransaction } from '../../api/transact.api'
-import { getTokenQuantities } from '../../Components/Exchange/helpers'
-import { BalanceType, ExchangeTypeEnum, MessageEnum } from '../types'
-import { updateGameBalanceThunk, updateUserBalanceThunk } from './balanceThunk'
+
+import { sendTransaction,ExchangeApi } from 'api'
+
+import {  ExchangeTypeEnum, MessageEnum } from 'enums'
+import { BalanceType } from 'types'
+
 import data from '../../data.json'
+
+import { updateGameBalanceThunk, updateUserBalanceThunk } from './balanceThunk'
+import { getTokenQuantities } from 'Components/Exchange/helpers'
 
 export const setFeePercentThunk = (): AppThunk => async (dispatch) => {
   try {

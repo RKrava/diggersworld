@@ -1,14 +1,18 @@
 import './LoginChoose.css';
 import React, { FC, useState } from 'react';
-import Waiting from '../Waiting/Waiting';
 import AnchorLink from 'anchor-link';
-import waxImg from '../../img/wax-primary-logo.png';
-import anchorImg from '../../img/anchor.png';
-import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '../../redux/store';
 import AnchorLinkBrowserTransport from 'anchor-link-browser-transport';
-import { setUserData } from "../../redux/user/userSlice";
-import { WalletEnum } from "../types";
+
+import Waiting from 'Components/Waiting/Waiting';
+
+import waxImg from 'img/wax-primary-logo.png';
+import anchorImg from 'img/anchor.png';
+
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from 'store/store';
+import { setUserData } from 'store/user/userSlice';
+
+import { WalletEnum } from "enums";
 
 type LoginChoosePropsType = {
   active: boolean,

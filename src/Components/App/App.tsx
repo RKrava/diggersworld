@@ -7,7 +7,7 @@ import { toast, ToastContainer } from 'react-toastify'
 
 import Login from 'Components/Login/Login'
 import Main from 'Components/Main/Main'
-import Waiting from 'Components/Waiting/Waiting'
+import Loader from 'Components/Loader/Loader'
 
 import { setMessage } from 'store/user/userSlice'
 import { RootState } from 'store/store'
@@ -18,8 +18,8 @@ import { MessageEnum } from 'enums'
 
 const App = () => {
   const dispatch = useDispatch()
-  const [isWaiting] = useState(false)
   const isLoggedIn = useSelector((state: RootState) => state.user.isLoggedIn)
+  const isLoading = useSelector((state: RootState) => state.user.isLoading)
   const message = useSelector((state: RootState) => state.user.message)
 
   useEffect(() => {
@@ -48,7 +48,7 @@ const App = () => {
 
   return (
     <>
-      <Waiting active={isWaiting} />
+      <Loader isLoading={isLoading} />
       <Login
         show={!isLoggedIn}
       />

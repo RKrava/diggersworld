@@ -1,15 +1,15 @@
-import React, { FC } from 'react';
-import './Waiting.css';
+import React, { FC } from 'react'
+import './Loader.css'
 
-type WaitingPropsType = {
-  active: boolean,
+type LoaderPropsType = {
+  isLoading: boolean,
 }
 
-const Waiting: FC<WaitingPropsType> = ({ active }) => {
+const Loader: FC<LoaderPropsType> = ({ isLoading }) => {
   return (
-    <div className={active ? 'modal-wrapper active' : 'modal-wrapper'}>
+    <div className={isLoading ? 'modal-wrapper active' : 'modal-wrapper'}>
       <div
-        className={active ? 'modal-container active' : 'modal-container'}
+        className={isLoading ? 'modal-container active' : 'modal-container'}
         onClick={(e) => e.stopPropagation()}
       >
         <p className='popup-waiting-text'>Waiting for transaction</p>
@@ -20,7 +20,7 @@ const Waiting: FC<WaitingPropsType> = ({ active }) => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Waiting;
+export default Loader

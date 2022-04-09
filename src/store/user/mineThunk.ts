@@ -1,6 +1,5 @@
 import { AppThunk } from '../store'
-import { setMessage } from './userSlice'
-
+import { setLoading, setMessage } from 'store/user/userSlice'
 import { getStakedListThunk } from './inventoryThunk'
 import { updateGameBalanceThunk } from './balanceThunk'
 
@@ -26,15 +25,18 @@ export const safeMineThunk =
             asset_id: item.id
           }
         }
+        dispatch(setLoading(true))
 
         sendTransaction(userData, action).then(() => {
           setTimeout(() => {
             dispatch(getStakedListThunk())
             dispatch(updateGameBalanceThunk())
             dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
+            dispatch(setLoading(false))
           }, 3000)
         })
       } catch (error) {
+        dispatch(setLoading(false))
         const errorMessage = 'Error when safeMineThunk!'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
@@ -57,14 +59,17 @@ export const riskyMineThunk =
             signing_value: 0
           }
         }
+        dispatch(setLoading(true))
 
         sendTransaction(userData, firstAction).then(() => {
           setTimeout(() => {
             dispatch(getStakedListThunk())
             dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
+            dispatch(setLoading(false))
           }, 3000)
         })
       } catch (error) {
+        dispatch(setLoading(false))
         const errorMessage = 'Error when riskyMineThunk!'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
@@ -85,14 +90,17 @@ export const dangerousMineThunk =
             asset_id: item.id
           }
         }
+        dispatch(setLoading(true))
 
         sendTransaction(userData, action).then(() => {
           setTimeout(() => {
             dispatch(getStakedListThunk())
             dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
+            dispatch(setLoading(false))
           }, 3000)
         })
       } catch (error) {
+        dispatch(setLoading(false))
         const errorMessage = 'Error when dangerousMineThunk!'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
@@ -112,14 +120,18 @@ export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatc
       }
     }
 
+    dispatch(setLoading(true))
+
     sendTransaction(userData, action).then(() => {
       setTimeout(() => {
         dispatch(getStakedListThunk())
         dispatch(updateGameBalanceThunk())
         dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
+        dispatch(setLoading(false))
       }, 3500)
     })
   } catch (error) {
+    dispatch(setLoading(false))
     const errorMessage = 'Error when safeMineThunk!'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }

@@ -2,7 +2,7 @@ import { InventoryApi } from 'api/inventory.api'
 import { sendTransaction } from 'api/transact.api'
 
 import { AppThunk } from '../store'
-import { setMessage, setStakedList, setUnStakedList } from './userSlice'
+import { setLoading, setMessage, setStakedList, setUnStakedList } from 'store/user/userSlice'
 
 import data from '../../data.json'
 import { InventoryItemType } from 'types'
@@ -67,6 +67,7 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
         memo: 'stake'
       }
     }
+    dispatch(setLoading(true))
 
     sendTransaction(userData, action).then((response: any) => {
       if (response.processed.receipt.status === 'executed') {
@@ -74,10 +75,12 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
           dispatch(setStakedList(updatedStakedList))
           dispatch(setUnStakedList(updatedUnStakedList))
           dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
+          dispatch(setLoading(false))
         }, 1500)
       }
     })
   } catch (error) {
+    dispatch(setLoading(false))
     const errorMessage = 'Error when stakeThunk!'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
@@ -112,6 +115,7 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
         asset_id: inventory.id
       }
     }
+    dispatch(setLoading(true))
 
     sendTransaction(userData, action).then((response: any) => {
       if (response.processed.receipt.status === 'executed') {
@@ -119,10 +123,12 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
           dispatch(setStakedList(updatedStakedList))
           dispatch(setUnStakedList(updatedUnStakedList))
           dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
+          dispatch(setLoading(false))
         }, 1500)
       }
     })
   } catch (error) {
+    dispatch(setLoading(false))
     const errorMessage = 'Error when unStakeThunk!'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }

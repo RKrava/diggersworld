@@ -6,6 +6,7 @@ import { WalletEnum, MessageEnum } from 'enums'
 
 export interface UserState {
   isLoggedIn: boolean
+  isLoading: boolean
   feePercent: number
   message: {
     type: MessageEnum,
@@ -24,6 +25,7 @@ const initialState: UserState = {
     type: MessageEnum.noType,
     text: null
   },
+  isLoading: false,
   isLoggedIn: false,
   feePercent: 0,
   userData: {
@@ -84,6 +86,12 @@ export const userSlice = createSlice({
     ) => {
       state.message.type = action.payload.type
       state.message.text = action.payload.text
+    },
+    setLoading: (
+      state: UserState,
+      action: PayloadAction<boolean>
+    ) => {
+      state.isLoading = action.payload
     }
   }
 })
@@ -97,7 +105,8 @@ export const {
   setUnStakedList,
   setFeePercent,
   setMessage,
-  setTemplates
+  setTemplates,
+  setLoading
 } = userSlice.actions
 
 export default userSlice.reducer

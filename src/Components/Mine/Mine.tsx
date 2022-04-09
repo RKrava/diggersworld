@@ -1,17 +1,18 @@
+import 'bootstrap/dist/css/bootstrap.min.css'
+import './Mine.css'
+
 import React, { FC, useEffect, useState } from 'react'
 import { useTimer } from 'react-timer-hook'
 import { useDispatch, useSelector } from 'react-redux'
-
 
 import { RootState } from 'store/store'
 import { InventoryItemType } from 'types'
 import { repairThunk, safeMineThunk } from 'store/user/mineThunk'
 
+import { formatTime } from 'helpers'
+
 import safeMineImg from 'img/mine.png'
 import repairImg from 'img/repair.png'
-
-import 'bootstrap/dist/css/bootstrap.min.css'
-import './Mine.css'
 
 type MinePropsType = {
   active: boolean
@@ -83,8 +84,8 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
         </section>
         <div className='selected-item-info'>
           <p>
-            Time to mine: <span>{hours}</span>:<span>{minutes}</span>:
-            <span>{seconds}</span>
+            Time to mine: <span>{formatTime(hours)}</span>:<span>{formatTime(minutes)}</span>:
+            <span>{formatTime(seconds)}</span>
           </p>
           <p>Durability: {selectedItem?.durability}</p>
           <img

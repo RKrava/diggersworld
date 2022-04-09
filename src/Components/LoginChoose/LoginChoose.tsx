@@ -3,7 +3,7 @@ import React, { FC, useState } from 'react';
 import AnchorLink from 'anchor-link';
 import AnchorLinkBrowserTransport from 'anchor-link-browser-transport';
 
-import Waiting from 'Components/Waiting/Waiting';
+import Loader from '../Loader/Loader';
 
 import waxImg from 'img/wax-primary-logo.png';
 import anchorImg from 'img/anchor.png';
@@ -20,12 +20,12 @@ type LoginChoosePropsType = {
 }
 
 const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
-  const [isFetching, changeFetching] = useState(false);
-  const userData = useSelector((state: RootState) => state.user.userData);
+  const [isFetching, changeIsFetching] = useState(false)
+  const userData = useSelector((state: RootState) => state.user.userData)
 
-  const dispatch = useDispatch();
+  const dispatch = useDispatch()
 
-  const transport = new AnchorLinkBrowserTransport();
+  const transport = new AnchorLinkBrowserTransport()
   const anchorLink = new AnchorLink({
     transport,
     chains: [
@@ -37,40 +37,42 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
         nodeUrl: 'https://waxtestnet.greymass.com'
       }
     ]
-  });
+  })
 
   const login = async (type: WalletEnum) => {
     setTimeout(() => {
-      changeFetching(false);
-    }, 40000);
+      changeIsFetching(false)
+    }, 40000)
 
     let newUserData = {
       loginType: userData.loginType,
       accountName: userData.accountName,
       anchorSession: userData.anchorSession,
       waxSession: userData.waxSession
-    };
-
-    newUserData.loginType = type;
-
-    if (type === 'wax') {
-      changeFetching(true);
-      newUserData.accountName = await newUserData.waxSession.login();
-    } else {
-      changeFetching(true);
-      const identity = await anchorLink.login('diggersworld');
-      const { session } = identity;
-      newUserData.anchorSession = session;
-      newUserData.accountName = session.auth.toString().split('@')[0];
     }
 
-    dispatch(setUserData(newUserData));
-    changeFetching(false);
-  };
+    newUserData.loginType = type
 
-  return isFetching ? (
-    <Waiting active={true} />
-  ) : (
+    if (type === 'wax') {
+      changeIsFetching(true)
+      newUserData.accountName = await newUserData.waxSession.login()
+    } else {
+      changeIsFetching(true)
+      const identity = await anchorLink.login('diggersworld')
+      const { session } = identity
+      newUserData.anchorSession = session
+      newUserData.accountName = session.auth.toString().split('@')[0]
+    }
+
+    dispatch(setUserData(newUserData))
+    changeIsFetching(false)
+  }
+
+  if (isFetching) {
+    return <Loader isLoading={isFetching} />
+  }
+
+  return (
     <div
       className={active ? 'modal-wrapper active' : 'modal-wrapper'}
       onClick={() => setActive(false)}
@@ -99,7 +101,7 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
         </button>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default LoginChoose;
+export default LoginChoose

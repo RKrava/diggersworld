@@ -77,6 +77,11 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
         }, 1500)
       }
     })
+      .catch(() => {
+        dispatch(setLoading(false))
+        const errorMessage = 'Error when riskyMineThunk!'
+        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+      })
   } catch (error) {
     dispatch(setLoading(false))
     const errorMessage = 'Error when stakeThunk!'
@@ -125,6 +130,11 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
         }, 1500)
       }
     })
+      .catch(() => {
+        dispatch(setLoading(false))
+        const errorMessage = 'Error when riskyMineThunk!'
+        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+      })
   } catch (error) {
     dispatch(setLoading(false))
     const errorMessage = 'Error when unStakeThunk!'

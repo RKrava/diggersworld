@@ -67,6 +67,11 @@ export const moneyDepositWithdrawThunk =
             }, 5000)
           }
         )
+          .catch(() => {
+            dispatch(setLoading(false))
+            const errorMessage = 'Error when riskyMineThunk!'
+            dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+          })
       } catch (error) {
         console.log(error)
         dispatch(setLoading(false))

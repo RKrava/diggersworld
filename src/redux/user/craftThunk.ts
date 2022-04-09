@@ -5,6 +5,7 @@ import { getUnStakedListThunk } from './inventoryThunk'
 import { setMessage } from './userSlice'
 import { MessageEnum } from '../types'
 import data from '../../data.json'
+import { updateGameBalanceThunk } from './balanceThunk'
 
 export const craftThunk =
   (template: TemplateType): AppThunk =>
@@ -27,6 +28,7 @@ export const craftThunk =
           console.log(`Transaction broadcast! Id: ${transaction.id}`)
           setTimeout(() => {
             dispatch(getUnStakedListThunk())
+            dispatch(updateGameBalanceThunk())
             dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
 
           }, 5000)

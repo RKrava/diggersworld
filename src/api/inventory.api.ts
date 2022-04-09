@@ -54,7 +54,8 @@ export const InventoryApi = {
   getUnStakedList: async (owner: string) => {
     const assets = await api.getAssets({
       owner: owner,
-      collection_name: data.collection_name
+      collection_name: data.collection_name,
+      schema_name: 'tools'
     })
 
     let unstakedList = assets.map((asset) => {

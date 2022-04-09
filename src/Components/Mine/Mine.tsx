@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useTimer } from 'react-timer-hook'
 import { RootState } from '../../redux/store'
 import { InventoryItemType } from '../types'
-import { dangerousMineThunk, repairThunk, riskyMineThunk, safeMineThunk } from '../../redux/user/mineThunk'
+import { repairThunk, safeMineThunk } from '../../redux/user/mineThunk'
 import safeMineImg from '../../img/mine.png'
 import repairImg from '../../img/repair.png'
 
@@ -90,9 +90,6 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
               dispatch(safeMineThunk(selectedItem as InventoryItemType))
             }
           />
-          <button onClick={() => dispatch(riskyMineThunk(selectedItem as InventoryItemType))}>Risky mine</button>
-          <button onClick={() => dispatch(dangerousMineThunk(selectedItem as InventoryItemType))}>Dangerous mine
-          </button>
           <img
             src={repairImg}
             className='mine-control-button'

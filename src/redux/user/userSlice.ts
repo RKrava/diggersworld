@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 import * as waxjs from '@waxio/waxjs/dist'
-import { BalanceType, MessageEnum } from '../types'
+import { BalanceType, ErrorRiskyDangerousItem, MessageEnum } from '../types'
 import { InventoryItemType, TemplateType, UserDataType, WalletEnum } from '../../Components/types'
 import data from '../../data.json'
 
@@ -109,6 +109,15 @@ export const userSlice = createSlice({
         resultItem: action.payload.item,
         result: action.payload?.result
       }
+    },
+    setRiskyDangerousError: (
+      state: UserState,
+      action: PayloadAction<Array<ErrorRiskyDangerousItem> | null>
+    ) => {
+      state.riskyDangerousData = {
+        ...state.riskyDangerousData,
+        errorItems: action.payload
+      }
     }
   }
 })
@@ -124,7 +133,8 @@ export const {
   setMessage,
   setTemplates,
   setLoading,
-  setRiskyDangerousResult
+  setRiskyDangerousResult,
+  setRiskyDangerousError
 } = userSlice.actions
 
 export default userSlice.reducer

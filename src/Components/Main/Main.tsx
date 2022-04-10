@@ -11,6 +11,7 @@ import mineImg from '../../img/mine.png'
 import inventoryImg from '../../img/Inventory.png'
 import craftImg from '../../img/craft.png'
 import exchangeImg from '../../img/exchange.png'
+import { checkRiskyDangerousError } from '../../redux/user/mineThunk'
 
 type MainPropsType = {}
 
@@ -32,6 +33,7 @@ const Main: FC<MainPropsType> = () => {
   useEffect(() => {
     dispatch(updateUserBalanceThunk())
     dispatch(updateGameBalanceThunk())
+    dispatch(checkRiskyDangerousError())
   }, [userData])
 
   return (

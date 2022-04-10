@@ -1,13 +1,15 @@
 import { AppThunk } from '../store'
 import { InventoryItemType, riskyAndDangerousMineType } from '../../Components/types'
 import { sendTransaction } from '../../api/transact.api'
-import { setLoading, setMessage, setRiskyDangerousResult } from './userSlice'
+import { setLoading, setMessage, setRiskyDangerousError, setRiskyDangerousResult } from './userSlice'
 import { getStakedListThunk } from './inventoryThunk'
-import { MessageEnum } from '../types'
+import { ErrorRiskyDangerousItem, MessageEnum } from '../types'
 import data from '../../data.json'
 import { updateGameBalanceThunk } from './balanceThunk'
 import { MineApi } from '../../api/mine.api'
 import { getUserMineResult } from '../../Components/helpers'
+import { InventoryApi } from '../../api/inventory.api'
+import { getAxiosRequestData } from '../helpers'
 
 export const safeMineThunk =
   (item: InventoryItemType): AppThunk =>
@@ -64,20 +66,7 @@ export const riskyAndDangerousMineThunk =
         }
         dispatch(setLoading(true))
 
-        const axiosData: riskyAndDangerousMineType = {
-          'code': data.game_account,
-          'table': type ? 'risky' : 'dangerous',
-          'scope': data.game_account,
-          'json': true,
-          'index_position': '1',
-          'key_type': '',
-          'encode_type': '',
-          'lower_bound': '',
-          'upper_bound': '',
-          'limit': 100,
-          'reverse': false,
-          'show_payer': false
-        }
+        const axiosData: riskyAndDangerousMineType = getAxiosRequestData(type ? 'risky' : 'dangerous')
 
         const axiosResultData = {
           code: data.game_account,
@@ -94,8 +83,7 @@ export const riskyAndDangerousMineThunk =
           show_payer: false
         }
 
-        // eslint-disable-next-line @typescript-eslint/no-shadow
-        sendTransaction(userData, action).then((data: any) => {
+        sendTransaction(userData, action).then(() => {
           setTimeout(async () => {
             const resultResponse = await MineApi.getRiskyAndDangerousMineData(axiosResultData)
             const response = await MineApi.getRiskyAndDangerousMineData(axiosData)
@@ -125,7 +113,8 @@ export const riskyAndDangerousMineThunk =
 export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk => async (dispatch, getState) => {
   try {
     const userData = getState().user.userData
-    const userResult = getState().user.riskyDangerousData.result
+    const userResult = getState().user.riskyDangerousData?.result
+    const errorItems = getState().user.riskyDangerousData?.errorItems
     const action = {
       account: data.game_account,
       name: 'revealresult',
@@ -142,14 +131,78 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
         dispatch(updateGameBalanceThunk())
         dispatch(setMessage({ type: MessageEnum.success, text: userResult }))
         dispatch(setRiskyDangerousResult({ isLoading: false, item: null }))
+        if (errorItems) {
+          dispatch(setRiskyDangerousError(errorItems?.filter((errorItem: ErrorRiskyDangerousItem) => errorItem.asset_id != item.id)))
+        }
       }, 1500)
     })
+      .catch(() => {
+        dispatch(setLoading(false))
+        const errorMessage = 'Error when riskyMineThunk!'
+        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+      })
   } catch (error) {
     dispatch(setLoading(false))
     const errorMessage = 'Error when safeMineThunk!'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }
+
+export const continueRiskyDangerousProcess =
+  (item: InventoryItemType & ErrorRiskyDangerousItem, type: boolean): AppThunk =>
+    async (dispatch) => {
+      try {
+        dispatch(setLoading(true))
+
+        const axiosData: riskyAndDangerousMineType = getAxiosRequestData(type ? 'risky' : 'dangerous')
+        const response = await MineApi.getRiskyAndDangerousMineData(axiosData)
+        const responseData = response.data.rows.find((rd: any) => rd.template_id == item.template_id)
+        const enumArray = responseData.actions
+        const valuesForEnum = responseData.chances
+
+        dispatch(setRiskyDangerousResult({
+          isLoading: false,
+          item: item,
+          result: getUserMineResult(enumArray, valuesForEnum, item.random_number)
+        }))
+
+      } catch (error) {
+        dispatch(setLoading(false))
+        const errorMessage = 'Error when riskyMineThunk!'
+        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+      }
+    }
+
+
+export const checkRiskyDangerousError =
+  (): AppThunk =>
+    async (dispatch, getState) => {
+      try {
+        const axiosData = getAxiosRequestData('randommine')
+        const response = await MineApi.getRiskyAndDangerousMineData(axiosData as any)
+
+        const accountName = getState().user.userData.accountName
+
+        const stakedList = await InventoryApi.getStakedList(accountName)
+        const newList: Array<InventoryItemType & ErrorRiskyDangerousItem> = []
+        stakedList?.forEach(item => {
+          const foundedErrorItem = response?.data.rows
+            ?.find((errorItem: ErrorRiskyDangerousItem) => errorItem.asset_id == item.id)
+          if (foundedErrorItem) {
+            newList.push({ ...item, ...foundedErrorItem })
+          }
+        })
+        newList.length && dispatch(setMessage({
+          type: MessageEnum.warning,
+          text: 'You have uncompleted transactions!'
+        }))
+        dispatch(setRiskyDangerousError(newList))
+      } catch (error) {
+        dispatch(setLoading(false))
+        const errorMessage = 'Error when checkRiskyDangerousError!'
+        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+      }
+    }
 
 export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatch, getState) => {
   try {
@@ -175,9 +228,14 @@ export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatc
         dispatch(setLoading(false))
       }, 3500)
     })
+      .catch(() => {
+        dispatch(setLoading(false))
+        const errorMessage = 'Error when repairThunk!'
+        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+      })
   } catch (error) {
     dispatch(setLoading(false))
-    const errorMessage = 'Error when safeMineThunk!'
+    const errorMessage = 'Error when repairThunk!'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }

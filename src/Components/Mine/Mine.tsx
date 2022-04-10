@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useTimer } from 'react-timer-hook'
 
 import { RootState } from '../../redux/store'
-import { repairThunk, safeMineThunk } from '../../redux/user/mineThunk'
+import { repairThunk, riskyAndDangerousMineThunk, safeMineThunk } from '../../redux/user/mineThunk'
 
 import { InventoryItemType } from '../types'
 
@@ -11,6 +11,8 @@ import { formatTime } from '../helpers'
 
 import safeMineImg from '../../img/mine.png'
 import repairImg from '../../img/repair.png'
+import dangerousImg from '../../img/dangerous.png'
+import riskyImg from '../../img/risky.png'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './Mine.css'
 
@@ -95,6 +97,18 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
             onClick={() =>
               dispatch(safeMineThunk(selectedItem as InventoryItemType))
             }
+          />
+          <img src={riskyImg}
+               className={(hours === 0 && minutes === 0 && seconds === 0) ? 'mine-control-button' : 'mine-control-button disabled'}
+               onClick={() => {
+                 dispatch(riskyAndDangerousMineThunk(selectedItem as InventoryItemType, true))
+               }}
+          />
+          <img src={dangerousImg}
+               className={(hours === 0 && minutes === 0 && seconds === 0) ? 'mine-control-button' : 'mine-control-button disabled'}
+               onClick={() => {
+                 dispatch(riskyAndDangerousMineThunk(selectedItem as InventoryItemType, false))
+               }}
           />
           <img
             src={repairImg}

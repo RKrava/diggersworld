@@ -20,3 +20,10 @@ export enum MessageEnum {
   success = 'success',
   noType = 'no-type'
 }
+
+export type ErrorRiskyDangerousItem = {
+  asset_id: string,
+  dangerous_m: number,
+  random_number: number,
+  risky_m: number
+}

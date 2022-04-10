@@ -22,7 +22,7 @@ export const InventoryApi = {
       encode_type: '',
       lower_bound: accountName,
       upper_bound: accountName,
-      limit: 10,
+      limit: 100,
       reverse: false,
       show_payer: false
     })

@@ -35,6 +35,11 @@ export const craftThunk =
             dispatch(setLoading(false))
           }, 5000)
         })
+          .catch(() => {
+            dispatch(setLoading(false))
+            const errorMessage = 'Error when riskyMineThunk!'
+            dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+          })
       } catch (error) {
         dispatch(setLoading(false))
         const errorMessage = 'Error when safeMineThunk!'

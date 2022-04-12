@@ -8,6 +8,10 @@ export interface UserState {
   isLoggedIn: boolean
   isLoading: boolean
   feePercent: number
+  isNewUser: {
+    isNew: boolean,
+    referralInviter: string | null
+  }
   message: {
     type: MessageEnum,
     text: string | null
@@ -25,6 +29,10 @@ const initialState: UserState = {
   message: {
     type: MessageEnum.noType,
     text: null
+  },
+  isNewUser: {
+    isNew: false,
+    referralInviter: null
   },
   isLoading: false,
   isLoggedIn: false,
@@ -118,6 +126,16 @@ export const userSlice = createSlice({
         ...state.riskyDangerousData,
         errorItems: action.payload
       }
+    },
+    changeUserStatus: (
+      state: UserState,
+      action: PayloadAction<{
+        isNew: boolean,
+        referralInviter: string | null
+      }>
+    ) => {
+      state.isNewUser.isNew = action.payload.isNew
+      state.isNewUser.referralInviter = action.payload.referralInviter
     }
   }
 })
@@ -134,7 +152,8 @@ export const {
   setTemplates,
   setLoading,
   setRiskyDangerousResult,
-  setRiskyDangerousError
+  setRiskyDangerousError,
+  changeUserStatus
 } = userSlice.actions
 
 export default userSlice.reducer

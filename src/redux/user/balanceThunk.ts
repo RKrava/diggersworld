@@ -1,11 +1,11 @@
 import { AppThunk } from '../store'
-import { setGameBalance, setMessage, setUserBalance } from './userSlice'
+import { changeUserStatus, setGameBalance, setMessage, setUserBalance } from './userSlice'
 import { BalanceApi } from '../../api/balance.api'
 import { MessageEnum } from '../types'
 
 const parseUserBalance = (response: any) => {
   if (response.data.length === 0) {
-    return parseFloat('0');
+    return parseFloat('0')
   }
 
   return parseFloat(response.data[0].slice(0, 6))
@@ -33,7 +33,7 @@ export const updateUserBalanceThunk = (): AppThunk => async (dispatch, getState)
   }
 }
 
-export const updateGameBalanceThunk = (): AppThunk => async (dispatch, getState) => {
+export const updateGameBalanceThunk = (referralInviter?: string): AppThunk => async (dispatch, getState) => {
   try {
     const accountName = getState().user.userData.accountName
     const isLoggedIn = getState().user.isLoggedIn
@@ -47,6 +47,10 @@ export const updateGameBalanceThunk = (): AppThunk => async (dispatch, getState)
     const balanceArray = response.data.rows.length === 0
       ? ['0', '0', '0']
       : response.data.rows[0].balance
+
+    if (response.data.rows.length === 0 && referralInviter) {
+      dispatch(changeUserStatus({ isNew: true, referralInviter }))
+    }
 
     dispatch(setGameBalance({
       iron: parseFloat(balanceArray[1].slice(0, 6)),

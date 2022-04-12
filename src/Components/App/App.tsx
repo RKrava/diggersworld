@@ -14,12 +14,19 @@ import 'react-toastify/dist/ReactToastify.css'
 import { setMessage } from '../../redux/user/userSlice'
 import RiskyDangerousResult from '../RiskyDangerousResult/RiskyDangerousResult'
 import RiskyDangerousError from '../RiskyDangerousError/RiskyDangerousError'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 const App = () => {
   const dispatch = useDispatch()
   const isLoggedIn = useSelector((state: RootState) => state.user.isLoggedIn)
   const isLoading = useSelector((state: RootState) => state.user.isLoading)
   const message = useSelector((state: RootState) => state.user.message)
+  const location = useLocation()
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    if (location.pathname !== '/') navigate("/", { replace: true })
+  }, [location])
 
   useEffect(() => {
     dispatch(getTemplatesThunk())

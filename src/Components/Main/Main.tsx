@@ -12,6 +12,8 @@ import inventoryImg from '../../img/Inventory.png'
 import craftImg from '../../img/craft.png'
 import exchangeImg from '../../img/exchange.png'
 import { checkRiskyDangerousError } from '../../redux/user/mineThunk'
+import { useParams, useSearchParams } from 'react-router-dom'
+import ReferralUserModal from '../ReferralModal/ReferralUserModal'
 
 type MainPropsType = {}
 
@@ -21,6 +23,7 @@ const Main: FC<MainPropsType> = () => {
   const [mineActive, setMineActive] = useState(false)
   const [craftActive, setCraftActive] = useState(false)
   const dispatch = useDispatch()
+  const [searchParams, setSearchParams] = useSearchParams()
 
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
   const userData = useSelector((state: RootState) => state.user.userData)
@@ -32,12 +35,13 @@ const Main: FC<MainPropsType> = () => {
 
   useEffect(() => {
     dispatch(updateUserBalanceThunk())
-    dispatch(updateGameBalanceThunk())
+    dispatch(updateGameBalanceThunk(searchParams.get('ref') as string ?? null))
     dispatch(checkRiskyDangerousError())
   }, [userData])
 
   return (
     <div className='main-container'>
+      <ReferralUserModal />
       <div className='avatar-container'>
         <h4>{userData.accountName}</h4>
       </div>

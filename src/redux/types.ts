@@ -2,6 +2,13 @@ export type BalanceType = {
   [key in BalanceEnum]: number
 }
 
+export type ToolConfig = {
+  repair_cost: BalanceType,
+  rewards: BalanceType,
+  template_name: string,
+  type: string
+}
+
 export enum BalanceEnum {
   iron = 'iron',
   sulf = 'sulf',

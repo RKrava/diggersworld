@@ -22,7 +22,7 @@ export interface UserState {
   templates: Array<TemplateType>
   userBalance: BalanceType
   gameBalance: BalanceType
-  riskyDangerousData: any
+  riskyDangerousData: any,
 }
 
 const initialState: UserState = {

@@ -28,7 +28,7 @@ export const InventoryApi = {
     })
     await Promise.all(
       response.data.rows.map(
-        (row: { asset_id: string; durability: Number; next_mine: number }) => {
+        (row: { asset_id: string; durability: number; next_mine: number }) => {
           return new Promise(async (resolve: any) => {
             return api.getAsset(row.asset_id).then((asset) => {
               stakedList.push({

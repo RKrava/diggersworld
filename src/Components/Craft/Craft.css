@@ -1,14 +1,25 @@
 .modal-craft-container {
     width: 50% !important;
     height: 80%;
+    justify-content: flex-start !important;
 }
 
 .craft-control-button {
     cursor: pointer;
     transition: 0.4s all;
-    width: 35vh;
+    width: 15vh;
+    align-self: center;
+}
+
+.craft-main-img {
+    width: 20vh;
+    align-self: center;
 }
 
 .craft-control-button:hover {
     transform: scale(1.1);
+}
+
+.toolData {
+    display: flex;
 }

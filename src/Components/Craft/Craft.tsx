@@ -6,6 +6,7 @@ import { RootState } from '../../redux/store'
 import { TemplateType } from '../types'
 import { craftThunk } from '../../redux/user/craftThunk'
 import craftImg from '../../img/craft.png'
+import { getBalanceString } from '../helpers'
 
 type CraftPropsType = {
   active: boolean,
@@ -29,7 +30,6 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
     selectTemplate(selectedTemplate?.template_id)
   }, [templates])
 
-
   const setSelected = (id: string) => {
     if (templates.length) {
       selectTemplate(id)
@@ -38,7 +38,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
   return (
     <div className={active ? 'modal-wrapper active' : 'modal-wrapper'} onClick={() => setActive(false)}>
       <div
-        className={active ? 'modal-mine-container modal-container active' : 'modal-mine-container modal-container'}
+        className={active ? 'modal-craft-container modal-container active' : 'modal-craft-container modal-container'}
         onClick={e => e.stopPropagation()}>
         <section className='vertical-carousel-container'>
           {
@@ -59,6 +59,14 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
             })}
         </section>
         <div className='selected-item-info'>
+          <h2>{selectedTemplate?.template_name}</h2>
+          <img srcSet={selectedTemplate?.imgLink} className='craft-main-img' />
+          <p className='toolData'>Rarity: {selectedTemplate?.rarity}</p>
+          <p className='toolData'>Type: {selectedTemplate?.type}</p>
+          <p className='toolData'>Craft cost: {getBalanceString(selectedTemplate?.craftCost)}</p>
+          <p className='toolData'>Rewards: {getBalanceString(selectedTemplate?.rewards)}</p>
+          <p className='toolData'>Durability: {selectedTemplate?.init_durability}</p>
+          <p className='toolData'>Repair cost: {getBalanceString(selectedTemplate?.repair_cost)}</p>
           <img
             src={craftImg}
             className='craft-control-button'

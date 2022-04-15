@@ -1,3 +1,5 @@
+import { BalanceType } from '../redux/types'
+
 export enum WalletEnum {
   wax = 'wax',
   anchor = 'anchor'
@@ -15,7 +17,7 @@ export type InventoryItemType = {
   id: string,
   template_id: string,
   imgLink: string,
-  durability: Number,
+  durability: number,
   nextMine: Date
 };
 
@@ -25,9 +27,12 @@ export type TemplateType = {
   type: string,
   imgLink: string,
   rarity: string,
-  reward: number,
-  charge_time: string,
-  durability_consume: string
+  charged_time: number,
+  durability_consume: string,
+  craftCost: BalanceType,
+  init_durability: number,
+  repair_cost: BalanceType,
+  rewards: BalanceType,
 };
 
 export type riskyAndDangerousMineType = {
@@ -55,7 +60,6 @@ export enum riskyAndDangerousMineEnum {
   RECEIVE_4M,
   RECEIVE_FD,
   Nothing,
-
   MEMBERSHIP1 = 101,
   MEMBERSHIP2 = 102,
   MEMBERSHIP3 = 103,

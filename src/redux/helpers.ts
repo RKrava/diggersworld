@@ -16,3 +16,4 @@ export const getAxiosRequestData = (tableName: string) => {
     'show_payer': false
   }
 }
+

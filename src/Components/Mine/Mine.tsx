@@ -3,24 +3,20 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useTimer } from 'react-timer-hook'
 
 import { AppThunk, RootState } from '../../redux/store'
-import {
-  repairThunk,
-  riskyAndDangerousMineThunk,
-  safeMineThunk,
-  submitRiskyDangerousResult
-} from '../../redux/user/mineThunk'
+import { repairThunk, riskyAndDangerousMineThunk, safeMineThunk } from '../../redux/user/mineThunk'
 
 import { InventoryItemType } from '../types'
 
-import { formatTime } from '../helpers'
+import { formatTime, getBalanceString } from '../helpers'
 
 import safeMineImg from '../../img/mine.png'
 import repairImg from '../../img/repair.png'
 import dangerousImg from '../../img/dangerous.png'
 import riskyImg from '../../img/risky.png'
+import yesImg from '../../img/yes.png'
+import noImg from '../../img/no.png'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './Mine.css'
-import revealImg from '../../img/reveal.png'
 
 
 type MinePropsType = {
@@ -36,6 +32,7 @@ type VerifyType = {
 
 const Mine: FC<MinePropsType> = ({ active, setActive }) => {
   const stakedList = useSelector((state: RootState) => state.user.stakedList)
+  const templates = useSelector((state: RootState) => state.user.templates)
   const [sureWithRiskyDangerous, changeSureWithRiskyDangerous] = useState<VerifyType>({
     isShow: false,
     text: ''
@@ -77,17 +74,22 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
       onClick={() => setActive(false)}
     >
       {sureWithRiskyDangerous.isShow && (
-        <div className={'modal-wrapper active'}>
+        <div className={'modal-wrapper active'} onClick={(e) => e.stopPropagation()}>
           <div
             className={'modal-container active'}
             onClick={(e) => e.stopPropagation()}
           >
             {sureWithRiskyDangerous.text}
-            <button onClick={() => {
-              dispatch(sureWithRiskyDangerous.functionToCall)
-            }}>Yes
-            </button>
-            <button onClick={() => changeSureWithRiskyDangerous({ isShow: false })}>No</button>
+            <img
+              src={yesImg}
+              className='mine-control-button'
+              onClick={() => {
+                dispatch(sureWithRiskyDangerous.functionToCall)
+                changeSureWithRiskyDangerous({ isShow: false, text: '' })
+              }} />
+            <img
+              src={noImg}
+              className='mine-control-button' onClick={() => changeSureWithRiskyDangerous({ isShow: false })} />
           </div>
         </div>
       )}
@@ -116,11 +118,18 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
           })}
         </section>
         <div className='selected-item-info'>
-          <p>
+          <h2>{templates.find(t => t.template_id == selectedItem?.template_id)?.template_name}</h2>
+          <p className='toolData'>
             Time to mine: <span>{formatTime(hours)}</span>:<span>{formatTime(minutes)}</span>:
             <span>{formatTime(seconds)}</span>
           </p>
-          <p>Durability: {selectedItem?.durability}</p>
+          <p className='toolData'>Durability: {selectedItem?.durability}</p>
+          <p className='toolData'>Type: {templates.find(t => t.template_id == selectedItem?.template_id)?.type}</p>
+          <p className='toolData'>Rarity: {templates.find(t => t.template_id == selectedItem?.template_id)?.rarity}</p>
+          <p
+            className='toolData'>Rewards: {getBalanceString(templates.find(t => t.template_id == selectedItem?.template_id)?.rewards)}</p>
+          <p className='toolData'>Repair
+            cost: {getBalanceString(templates.find(t => t.template_id == selectedItem?.template_id)?.repair_cost)}</p>
           <img
             src={safeMineImg}
             className={(hours === 0 && minutes === 0 && seconds === 0) ? 'mine-control-button' : 'mine-control-button disabled'}
@@ -134,7 +143,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                  changeSureWithRiskyDangerous({
                    isShow: true,
                    functionToCall: riskyAndDangerousMineThunk(selectedItem as InventoryItemType, true),
-                   text: 'Risky mine'
+                   text: 'Are you sure want to start risky mine?!'
                  })
                }}
           />
@@ -144,7 +153,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                  changeSureWithRiskyDangerous({
                    isShow: true,
                    functionToCall: riskyAndDangerousMineThunk(selectedItem as InventoryItemType, false),
-                   text: 'Dangerous mine'
+                   text: 'Are you sure want to start dangerous mine?!'
                  })
                }}
           />

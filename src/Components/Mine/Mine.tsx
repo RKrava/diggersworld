@@ -71,7 +71,10 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
   return (
     <div
       className={active ? 'modal-wrapper active' : 'modal-wrapper'}
-      onClick={() => setActive(false)}
+      onClick={() => {
+        setActive(false)
+        changeSureWithRiskyDangerous({ isShow: false, text: '' })
+      }}
     >
       {sureWithRiskyDangerous.isShow && (
         <div className={'modal-wrapper active'} onClick={(e) => e.stopPropagation()}>

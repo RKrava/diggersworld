@@ -1,7 +1,12 @@
 import { AppThunk } from '../store'
 import { InventoryItemType, riskyAndDangerousMineType } from '../../Components/types'
 import { sendTransaction } from '../../api/transact.api'
-import { setLoading, setMessage, setRiskyDangerousError, setRiskyDangerousResult } from './userSlice'
+import {
+  setLoading,
+  setMessage,
+  setRiskyDangerousError,
+  setRiskyDangerousResult
+} from './userSlice'
 import { getStakedListThunk } from './inventoryThunk'
 import { ErrorRiskyDangerousItem, MessageEnum } from '../types'
 import data from '../../data.json'
@@ -27,19 +32,26 @@ export const safeMineThunk =
           }
         }
         dispatch(setLoading(true))
-
-        sendTransaction(userData, action).then(() => {
-          setTimeout(() => {
+        const transactionHandler = setInterval(async () => {
+          const toolsList = await InventoryApi.getToolsTable(userData.accountName)
+          const mineAsset = toolsList.data.rows
+            .find((row: { asset_id: string; }) => row.asset_id === item.id)
+          if (mineAsset.next_mine * 1000 > Date.now()) {
             dispatch(getStakedListThunk())
             dispatch(updateGameBalanceThunk())
             dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
             dispatch(setLoading(false))
-          }, 3000)
-        }).catch(() => {
-          dispatch(setLoading(false))
-          const errorMessage = 'Error when riskyMineThunk!'
-          dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
-        })
+            clearInterval(transactionHandler)
+          }
+        }, 2000)
+
+        sendTransaction(userData, action)
+          .catch(() => {
+            dispatch(setLoading(false))
+            const errorMessage = 'Error when riskyMineThunk!'
+            clearInterval(transactionHandler)
+            dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+          })
       } catch (error) {
         dispatch(setLoading(false))
         const errorMessage = 'Error when safeMineThunk!'
@@ -220,14 +232,20 @@ export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatc
 
     dispatch(setLoading(true))
 
-    sendTransaction(userData, action).then(() => {
-      setTimeout(() => {
+    const transactionHandler = setInterval(async () => {
+      const toolsList = await InventoryApi.getToolsTable(userData.accountName)
+      const mineAsset = toolsList.data.rows
+        .find((row: { asset_id: string; }) => row.asset_id === item.id)
+      if (mineAsset.durability > item.durability) {
         dispatch(getStakedListThunk())
         dispatch(updateGameBalanceThunk())
         dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
         dispatch(setLoading(false))
-      }, 3500)
-    })
+        clearInterval(transactionHandler)
+      }
+    }, 2000)
+
+    sendTransaction(userData, action)
       .catch(() => {
         dispatch(setLoading(false))
         const errorMessage = 'Error when repairThunk!'

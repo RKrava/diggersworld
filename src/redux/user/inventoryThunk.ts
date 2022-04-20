@@ -38,21 +38,8 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
   try {
     if (!inventory) throw 'No item selected'
 
-    const unStakedList = getState().user.unStakedList
-    const stakedList = getState().user.stakedList
+    const oldStakedList = getState().user.stakedList
     const userData = getState().user.userData
-
-    const updatedUnStakedList = unStakedList.filter((item: InventoryItemType) => item.id !== inventory.id)
-    const updatedStakedList = [...stakedList, inventory]
-
-    updatedStakedList.sort((a, b) => {
-      return a.template_id === b.template_id ? 0 :
-        a.template_id > b.template_id ? 1 : -1
-    })
-    updatedUnStakedList.sort((a, b) => {
-      return a.template_id === b.template_id ? 0 :
-        a.template_id > b.template_id ? 1 : -1
-    })
 
     const action = {
       account: data.atomicAssetsAccountName,
@@ -67,19 +54,30 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
     }
     dispatch(setLoading(true))
 
-    sendTransaction(userData, action).then((response: any) => {
-      if (response.processed.receipt.status === 'executed') {
-        setTimeout(() => {
-          dispatch(setStakedList(updatedStakedList))
-          dispatch(setUnStakedList(updatedUnStakedList))
-          dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
-          dispatch(setLoading(false))
-        }, 1500)
+    const transactionHandler = setInterval(async () => {
+      const newUnStakedList = await InventoryApi.getUnStakedList(userData.accountName)
+      const newStakedList = await InventoryApi.getStakedList(userData.accountName)
+      if (newStakedList.length - oldStakedList.length === 1) {
+        newStakedList.sort((a, b) => {
+          return a.template_id === b.template_id ? 0 :
+            a.template_id > b.template_id ? 1 : -1
+        })
+        newUnStakedList.sort((a, b) => {
+          return a.template_id === b.template_id ? 0 :
+            a.template_id > b.template_id ? 1 : -1
+        })
+        dispatch(setStakedList(newStakedList))
+        dispatch(setUnStakedList(newUnStakedList))
+        dispatch(setMessage({ type: MessageEnum.success, text: 'Stake successful!' }))
+        dispatch(setLoading(false))
+        clearInterval(transactionHandler)
       }
-    })
+    }, 2000)
+    sendTransaction(userData, action)
       .catch(() => {
         dispatch(setLoading(false))
         const errorMessage = 'Error when riskyMineThunk!'
+        clearInterval(transactionHandler)
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       })
   } catch (error) {
@@ -93,21 +91,8 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
   try {
     if (!inventory) throw 'No item selected'
 
-    const unStakedList = getState().user.unStakedList
-    const stakedList = getState().user.stakedList
+    const oldUnStakedList = getState().user.unStakedList
     const userData = getState().user.userData
-
-    const updatedStakedList = stakedList.filter((item: InventoryItemType) => item.id !== inventory.id)
-    const updatedUnStakedList = [...unStakedList, inventory]
-
-    updatedStakedList.sort((a, b) => {
-      return a.template_id === b.template_id ? 0 :
-        a.template_id > b.template_id ? 1 : -1
-    })
-    updatedUnStakedList.sort((a, b) => {
-      return a.template_id === b.template_id ? 0 :
-        a.template_id > b.template_id ? 1 : -1
-    })
 
     const action = {
       account: data.game_account,
@@ -120,19 +105,31 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
     }
     dispatch(setLoading(true))
 
-    sendTransaction(userData, action).then((response: any) => {
-      if (response.processed.receipt.status === 'executed') {
-        setTimeout(() => {
-          dispatch(setStakedList(updatedStakedList))
-          dispatch(setUnStakedList(updatedUnStakedList))
-          dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
-          dispatch(setLoading(false))
-        }, 1500)
+    const transactionHandler = setInterval(async () => {
+      const newUnStakedList = await InventoryApi.getUnStakedList(userData.accountName)
+      const newStakedList = await InventoryApi.getStakedList(userData.accountName)
+      if (newUnStakedList.length - oldUnStakedList.length === 1) {
+        newStakedList.sort((a, b) => {
+          return a.template_id === b.template_id ? 0 :
+            a.template_id > b.template_id ? 1 : -1
+        })
+        newUnStakedList.sort((a, b) => {
+          return a.template_id === b.template_id ? 0 :
+            a.template_id > b.template_id ? 1 : -1
+        })
+        dispatch(setStakedList(newStakedList))
+        dispatch(setUnStakedList(newUnStakedList))
+        dispatch(setMessage({ type: MessageEnum.success, text: 'Unstake successful!' }))
+        dispatch(setLoading(false))
+        clearInterval(transactionHandler)
       }
-    })
+    }, 2000)
+
+    sendTransaction(userData, action)
       .catch(() => {
         dispatch(setLoading(false))
         const errorMessage = 'Error when riskyMineThunk!'
+        clearInterval(transactionHandler)
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       })
   } catch (error) {

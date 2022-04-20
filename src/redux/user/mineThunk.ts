@@ -95,8 +95,11 @@ export const riskyAndDangerousMineThunk =
           show_payer: false
         }
 
-        sendTransaction(userData, action).then(() => {
-          setTimeout(async () => {
+        const transactionHandler = setInterval(async () => {
+          const list = await MineApi.getRiskyAndDangerousMineData(getAxiosRequestData('randommine') as any)
+          const mineAsset = list.data.rows
+            .find((row: { asset_id: string; }) => row.asset_id === item.id)
+          if (mineAsset?.random_number !== -1) {
             const resultResponse = await MineApi.getRiskyAndDangerousMineData(axiosResultData)
             const response = await MineApi.getRiskyAndDangerousMineData(axiosData)
             const responseData = response.data.rows.find((rd: any) => rd.template_id == item.template_id)
@@ -109,10 +112,15 @@ export const riskyAndDangerousMineThunk =
               item: item,
               result: getUserMineResult(enumArray, valuesForEnum, userValue)
             }))
-          }, 5000)
+            clearInterval(transactionHandler)
+          }
+        }, 2000)
+
+        sendTransaction(userData, action).then(() => {
         }).catch(() => {
           dispatch(setLoading(false))
           const errorMessage = 'Error when riskyMineThunk!'
+          clearInterval(transactionHandler)
           dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
         })
       } catch (error) {
@@ -136,9 +144,12 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
         asset_id: item.id
       }
     }
-
-    sendTransaction(userData, action).then(() => {
-      setTimeout(() => {
+    dispatch(setLoading(true))
+    const transactionHandler = setInterval(async () => {
+      const toolsList = await InventoryApi.getToolsTable(userData.accountName)
+      const mineAsset = toolsList.data.rows
+        .find((row: { asset_id: string; }) => row.asset_id === item.id)
+      if (mineAsset.next_mine * 1000 > Date.now()) {
         dispatch(getStakedListThunk())
         dispatch(updateGameBalanceThunk())
         dispatch(setMessage({ type: MessageEnum.success, text: userResult }))
@@ -146,11 +157,15 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
         if (errorItems) {
           dispatch(setRiskyDangerousError(errorItems?.filter((errorItem: ErrorRiskyDangerousItem) => errorItem.asset_id != item.id)))
         }
-      }, 1500)
-    })
+        clearInterval(transactionHandler)
+      }
+    }, 2000)
+
+    sendTransaction(userData, action)
       .catch(() => {
         dispatch(setLoading(false))
         const errorMessage = 'Error when riskyMineThunk!'
+        clearInterval(transactionHandler)
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       })
   } catch (error) {

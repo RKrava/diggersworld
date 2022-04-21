@@ -3,6 +3,7 @@ import data from '../../data.json'
 import { changeUserStatus, setLoading, setMessage } from './userSlice'
 import { sendTransaction } from '../../api/transact.api'
 import { MessageEnum } from '../types'
+import { BalanceApi } from '../../api/balance.api'
 
 export const confirmReferralThunk =
   (referralInviter: string): AppThunk =>
@@ -20,18 +21,24 @@ export const confirmReferralThunk =
           }
         }
         dispatch(setLoading(true))
-        
-        sendTransaction(userData, action).then(() => {
-          setTimeout(() => {
+
+        const transactionHandler = setInterval(async () => {
+          const response = await BalanceApi.updateGameBalance(userData.accountName)
+          if (response.data.rows.length) {
             dispatch(setMessage({ type: MessageEnum.success, text: 'Referral account connected!' }))
             dispatch(changeUserStatus({ isNew: false, referralInviter: null }))
             dispatch(setLoading(false))
-          }, 1500)
-        }).catch(() => {
-          dispatch(setLoading(false))
-          const errorMessage = 'Error when confirmReferralThunk!'
-          dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
-        })
+            clearInterval(transactionHandler)
+          }
+        }, 2000)
+
+        sendTransaction(userData, action)
+          .catch(() => {
+            dispatch(setLoading(false))
+            const errorMessage = 'Error when confirmReferralThunk!'
+            clearInterval(transactionHandler)
+            dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+          })
       } catch (error) {
         dispatch(setLoading(false))
         const errorMessage = 'Error when confirmReferralThunk!'

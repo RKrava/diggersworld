@@ -10,6 +10,22 @@ const api = new ExplorerApi(
 )
 
 export const InventoryApi = {
+  getToolsTable: async (accountName: string) => {
+    return await axios.post(data.apiGetTableRowsUrl, {
+      json: true,
+      code: data.game_account,
+      table: data.inventoryToolsTable,
+      scope: data.game_account,
+      index_position: '2',
+      key_type: 'name',
+      encode_type: '',
+      lower_bound: accountName,
+      upper_bound: accountName,
+      limit: 1000,
+      reverse: false,
+      show_payer: false
+    })
+  },
   getStakedList: async (accountName: string) => {
     const stakedList: Array<InventoryItemType> = []
     const response = await axios.post(data.apiGetTableRowsUrl, {

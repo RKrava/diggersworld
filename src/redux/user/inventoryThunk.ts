@@ -15,7 +15,7 @@ export const getStakedListThunk =
 
       dispatch(setStakedList(stakedList))
     } catch (error) {
-      const errorMessage = 'Error when getStakedListThunk!'
+      const errorMessage = 'Unable to load staked list'
       dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
     }
   }
@@ -29,7 +29,7 @@ export const getUnStakedListThunk =
 
       dispatch(setUnStakedList(unStakedList))
     } catch (error) {
-      const errorMessage = 'Error when getUnStakedListThunk!'
+      const errorMessage = 'Unable to load unstaked list'
       dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
     }
   }
@@ -74,15 +74,17 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
       }
     }, 2000)
     sendTransaction(userData, action)
-      .catch(() => {
+      .catch((error: any) => {
+        if (error.code !== 'E_CANCEL') {
+          const message = 'Stake error'
+          dispatch(setMessage({ type: MessageEnum.error, text: message }))
+        }
         dispatch(setLoading(false))
-        const errorMessage = 'Error when riskyMineThunk!'
         clearInterval(transactionHandler)
-        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       })
   } catch (error) {
     dispatch(setLoading(false))
-    const errorMessage = 'Error when stakeThunk!'
+    const errorMessage = 'Stake error'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }
@@ -126,15 +128,17 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
     }, 2000)
 
     sendTransaction(userData, action)
-      .catch(() => {
+      .catch((error: any) => {
+        if (error.code !== 'E_CANCEL') {
+          const message = 'Unstake error'
+          dispatch(setMessage({ type: MessageEnum.error, text: message }))
+        }
         dispatch(setLoading(false))
-        const errorMessage = 'Error when riskyMineThunk!'
         clearInterval(transactionHandler)
-        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       })
   } catch (error) {
     dispatch(setLoading(false))
-    const errorMessage = 'Error when unStakeThunk!'
+    const errorMessage = 'Unstake error'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }

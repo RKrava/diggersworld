@@ -31,22 +31,24 @@ export const craftThunk =
           if (newUnStakedList.length - oldUnStakedList.length === 1) {
             dispatch(setUnStakedList(newUnStakedList))
             dispatch(updateGameBalanceThunk())
-            dispatch(setMessage({ type: MessageEnum.success, text: 'Craft is successful!' }))
+            dispatch(setMessage({ type: MessageEnum.success, text: 'Craft successful' }))
             dispatch(setLoading(false))
             clearInterval(transactionHandler)
           }
         }, 2000)
 
         sendTransaction(userData, action)
-          .catch(() => {
+          .catch((error: any) => {
+            if (error.code !== 'E_CANCEL') {
+              const errorMessage = 'Craft error'
+              dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+            }
             dispatch(setLoading(false))
             clearInterval(transactionHandler)
-            const errorMessage = 'Error when riskyMineThunk!'
-            dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
           })
       } catch (error) {
         dispatch(setLoading(false))
-        const errorMessage = 'Error when safeMineThunk!'
+        const errorMessage = 'Craft error'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
     }

@@ -1,16 +1,12 @@
 import './LoginChoose.css'
 import React, { FC, useEffect, useState } from 'react'
-import Loader from '../Loader/Loader'
-import AnchorLink from 'anchor-link'
 import waxImg from '../../img/wax-primary-logo.png'
 import anchorImg from '../../img/anchor.png'
-import { useDispatch, useSelector } from 'react-redux'
-import { RootState } from '../../redux/store'
-import AnchorLinkBrowserTransport from 'anchor-link-browser-transport'
-import { setUserData } from '../../redux/user/userSlice'
 import { WalletEnum } from '../types'
 import { Form } from 'react-bootstrap'
 import { chainsData } from './helpers'
+import { useDispatch } from 'react-redux'
+import { loginThunk } from '../../redux/user/loginThunk'
 
 type LoginChoosePropsType = {
   active: boolean,
@@ -18,10 +14,7 @@ type LoginChoosePropsType = {
 }
 
 const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
-  const [isFetching, changeIsFetching] = useState(false)
-  const userData = useSelector((state: RootState) => state.user.userData)
   const chains = chainsData
-
   const [selectedChain, changeSelectedChain] = useState<{ chainId: string, nodeUrl: string } | {}>(chains[0])
   const dispatch = useDispatch()
 
@@ -30,45 +23,6 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
       changeSelectedChain({}) // This worked for me
     }
   }, [])
-
-  const transport = new AnchorLinkBrowserTransport()
-
-  const login = async (type: WalletEnum) => {
-    setTimeout(() => {
-      changeIsFetching(false)
-    }, 40000)
-
-    let newUserData = {
-      loginType: userData.loginType,
-      accountName: userData.accountName,
-      anchorSession: userData.anchorSession,
-      waxSession: userData.waxSession
-    }
-
-    newUserData.loginType = type
-
-    if (type === 'wax') {
-      changeIsFetching(true)
-      newUserData.accountName = await newUserData.waxSession.login()
-    } else {
-      changeIsFetching(true)
-      const anchorLink = new AnchorLink({
-        transport,
-        chains: [selectedChain as any]
-      })
-      const identity = await anchorLink.login('diggersworld')
-      const { session } = identity
-      newUserData.anchorSession = session
-      newUserData.accountName = session.auth.toString().split('@')[0]
-    }
-
-    dispatch(setUserData(newUserData))
-    changeIsFetching(false)
-  }
-
-  if (isFetching) {
-    return <Loader isLoading={isFetching} />
-  }
 
   return (
     <div
@@ -87,7 +41,7 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
             <option key={chain.chainId} value={chain.chainId}>{chain.nodeUrl}</option>
           ))}
         </Form.Select>
-        <button className='login-choose-button' onClick={() => login(WalletEnum.wax)}>
+        <button className='login-choose-button' onClick={() => dispatch(loginThunk(WalletEnum.wax, selectedChain))}>
           <img
             className='login-button--img'
             src={waxImg}
@@ -95,7 +49,7 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
           />
           <p className='login-button--text'>Wax Wallet</p>
         </button>
-        <button className='login-choose-button' onClick={() => login(WalletEnum.anchor)}>
+        <button className='login-choose-button' onClick={() => dispatch(loginThunk(WalletEnum.anchor, selectedChain))}>
           <img
             className='login-button--img'
             id='login-img-anchor'

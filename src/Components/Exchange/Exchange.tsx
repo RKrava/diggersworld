@@ -55,6 +55,11 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
 
   const submitExchange = () => {
     isExchangeType('deposit') ? deposit() : withdraw()
+    setTokens({
+      sulf: 0,
+      iron: 0,
+      diamond: 0
+    })
   }
 
   const exchangeFormToken = (
@@ -170,7 +175,7 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
                 : 'echange-fee-percent hide'
             }
           >
-            Percent:
+            Fee:
             {feePercent}
           </p>
           <div className='exchange-buttons-container'>

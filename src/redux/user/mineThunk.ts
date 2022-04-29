@@ -39,22 +39,23 @@ export const safeMineThunk =
           if (mineAsset.next_mine * 1000 > Date.now()) {
             dispatch(getStakedListThunk())
             dispatch(updateGameBalanceThunk())
-            dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
+            dispatch(setMessage({ type: MessageEnum.success, text: 'Safe mine successful' }))
             dispatch(setLoading(false))
             clearInterval(transactionHandler)
           }
         }, 2000)
 
         sendTransaction(userData, action)
-          .catch(() => {
+          .catch((error: any) => {
+            if (error.code !== 'E_CANCEL') {
+              dispatch(setMessage({ type: MessageEnum.error, text: error.message }))
+            }
             dispatch(setLoading(false))
-            const errorMessage = 'Error when riskyMineThunk!'
             clearInterval(transactionHandler)
-            dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
           })
       } catch (error) {
         dispatch(setLoading(false))
-        const errorMessage = 'Error when safeMineThunk!'
+        const errorMessage = 'Safe mine error'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
     }
@@ -62,6 +63,7 @@ export const safeMineThunk =
 export const riskyAndDangerousMineThunk =
   (item: InventoryItemType, type: boolean): AppThunk =>
     async (dispatch, getState) => {
+      // type = 1 mean risky if type = 0 is dangerous
       try {
         const userData = getState().user.userData
 
@@ -105,9 +107,9 @@ export const riskyAndDangerousMineThunk =
             const responseData = response.data.rows.find((rd: any) => rd.template_id == item.template_id)
             const enumArray = responseData.actions
             const valuesForEnum = responseData.chances
-            const userValue = resultResponse.data.rows.find((row: any) => !!row.risky_m == type).random_number
-            dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
-            dispatch(setRiskyDangerousResult({
+            const userValue = resultResponse.data.rows.find((row: any) => !!row.risky_m == type)?.random_number
+
+            userValue && dispatch(setRiskyDangerousResult({
               isLoading: false,
               item: item,
               result: getUserMineResult(enumArray, valuesForEnum, userValue)
@@ -117,15 +119,17 @@ export const riskyAndDangerousMineThunk =
         }, 2000)
 
         sendTransaction(userData, action).then(() => {
-        }).catch(() => {
+        }).catch((error: any) => {
+          if (error.code !== 'E_CANCEL') {
+            const message = `${type ? 'Risky' : 'Dangerous'} mine error`
+            dispatch(setMessage({ type: MessageEnum.error, text: message }))
+          }
           dispatch(setLoading(false))
-          const errorMessage = 'Error when riskyMineThunk!'
           clearInterval(transactionHandler)
-          dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
         })
       } catch (error) {
         dispatch(setLoading(false))
-        const errorMessage = 'Error when riskyMineThunk!'
+        const errorMessage = `${type ? 'Risky' : 'Dangerous'} mine error`
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
     }
@@ -162,15 +166,17 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
     }, 2000)
 
     sendTransaction(userData, action)
-      .catch(() => {
+      .catch((error: any) => {
+        if (error.code !== 'E_CANCEL') {
+          const message = 'Reveal error'
+          dispatch(setMessage({ type: MessageEnum.error, text: message }))
+        }
         dispatch(setLoading(false))
-        const errorMessage = 'Error when riskyMineThunk!'
         clearInterval(transactionHandler)
-        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       })
   } catch (error) {
     dispatch(setLoading(false))
-    const errorMessage = 'Error when safeMineThunk!'
+    const errorMessage = 'Reveal error'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }
@@ -195,8 +201,6 @@ export const continueRiskyDangerousProcess =
 
       } catch (error) {
         dispatch(setLoading(false))
-        const errorMessage = 'Error when riskyMineThunk!'
-        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
     }
 
@@ -221,12 +225,12 @@ export const checkRiskyDangerousError =
         })
         newList.length && dispatch(setMessage({
           type: MessageEnum.warning,
-          text: 'You have uncompleted transactions!'
+          text: 'You have uncompleted unsafe mines'
         }))
         dispatch(setRiskyDangerousError(newList))
       } catch (error) {
         dispatch(setLoading(false))
-        const errorMessage = 'Error when checkRiskyDangerousError!'
+        const errorMessage = 'Failed to check uncompleted unsafe mines'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
     }
@@ -254,21 +258,23 @@ export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatc
       if (mineAsset.durability > item.durability) {
         dispatch(getStakedListThunk())
         dispatch(updateGameBalanceThunk())
-        dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
+        dispatch(setMessage({ type: MessageEnum.success, text: 'Repair successful' }))
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
       }
     }, 2000)
 
     sendTransaction(userData, action)
-      .catch(() => {
+      .catch((error: any) => {
+        if (error.code !== 'E_CANCEL') {
+          const errorMessage = 'Repair error'
+          dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+        }
         dispatch(setLoading(false))
-        const errorMessage = 'Error when repairThunk!'
-        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       })
   } catch (error) {
     dispatch(setLoading(false))
-    const errorMessage = 'Error when repairThunk!'
+    const errorMessage = 'Repair error'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }

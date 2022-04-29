@@ -9,7 +9,7 @@ export const getTemplatesThunk =
       const templates = await TemplateApi.getItems()
       dispatch(setTemplates(templates))
     } catch (error) {
-      const errorMessage = 'Error when getTemplatesThunk!'
+      const errorMessage = 'Failed to load templates'
       dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
     }
   }

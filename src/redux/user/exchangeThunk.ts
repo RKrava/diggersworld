@@ -10,11 +10,9 @@ import data from '../../data.json'
 export const setFeePercentThunk = (): AppThunk => async (dispatch) => {
   try {
     const response = await ExchangeApi.updateFeePercent()
-
     dispatch(setFeePercent(response.data.rows[0].fee))
   } catch (error) {
-    console.log(error)
-    const errorMessage = 'Error when setFeePercentThunk!'
+    const errorMessage = 'Unable to load fee percent!'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }
@@ -57,25 +55,27 @@ export const moneyDepositWithdrawThunk =
 
         sendTransaction(userData, action).then(
           ({ transaction }: { transaction: { id: string } }) => {
-            console.log(`Transaction broadcast! Id: ${transaction.id}`)
-
             setTimeout(() => {
               dispatch(updateUserBalanceThunk())
               dispatch(updateGameBalanceThunk())
-              dispatch(setMessage({ type: MessageEnum.success, text: 'Transaction is successful!' }))
+              dispatch(setMessage({
+                type: MessageEnum.success,
+                text: `${type === ExchangeTypeEnum.deposit ? 'Deposit' : 'Withdraw'} successful`
+              }))
               dispatch(setLoading(false))
             }, 5000)
           }
         )
-          .catch(() => {
+          .catch((error: any) => {
+            if (error.code !== 'E_CANCEL') {
+              const errorMessage = `${type === ExchangeTypeEnum.deposit ? 'Deposit' : 'Withdraw'} error`
+              dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+            }
             dispatch(setLoading(false))
-            const errorMessage = 'Error when riskyMineThunk!'
-            dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
           })
-      } catch (error) {
-        console.log(error)
+      } catch (e) {
         dispatch(setLoading(false))
-        const errorMessage = 'Error when moneyDepositWithdrawThunk!'
+        const errorMessage = `${type === ExchangeTypeEnum.deposit ? 'Deposit' : 'Withdraw'} error`
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
     }

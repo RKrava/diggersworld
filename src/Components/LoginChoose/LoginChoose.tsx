@@ -1,5 +1,5 @@
 import './LoginChoose.css'
-import React, { FC, useState } from 'react'
+import React, { FC, useEffect, useState } from 'react'
 import Loader from '../Loader/Loader'
 import AnchorLink from 'anchor-link'
 import waxImg from '../../img/wax-primary-logo.png'
@@ -9,6 +9,8 @@ import { RootState } from '../../redux/store'
 import AnchorLinkBrowserTransport from 'anchor-link-browser-transport'
 import { setUserData } from '../../redux/user/userSlice'
 import { WalletEnum } from '../types'
+import { Form } from 'react-bootstrap'
+import { chainsData } from './helpers'
 
 type LoginChoosePropsType = {
   active: boolean,
@@ -18,22 +20,18 @@ type LoginChoosePropsType = {
 const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
   const [isFetching, changeIsFetching] = useState(false)
   const userData = useSelector((state: RootState) => state.user.userData)
+  const chains = chainsData
 
+  const [selectedChain, changeSelectedChain] = useState<{ chainId: string, nodeUrl: string } | {}>(chains[0])
   const dispatch = useDispatch()
 
+  useEffect(() => {
+    return () => {
+      changeSelectedChain({}) // This worked for me
+    }
+  }, [])
+
   const transport = new AnchorLinkBrowserTransport()
-  const anchorLink = new AnchorLink({
-    transport,
-    chains: [
-      {
-        //chainId: '1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4',
-        //nodeUrl: 'https://wax.greymass.com',
-        chainId:
-          'f16b1833c747c43682f4386fca9cbb327929334a762755ebec17f6f23c9b8a12',
-        nodeUrl: 'https://waxtestnet.greymass.com'
-      }
-    ]
-  })
 
   const login = async (type: WalletEnum) => {
     setTimeout(() => {
@@ -54,6 +52,10 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
       newUserData.accountName = await newUserData.waxSession.login()
     } else {
       changeIsFetching(true)
+      const anchorLink = new AnchorLink({
+        transport,
+        chains: [selectedChain as any]
+      })
       const identity = await anchorLink.login('diggersworld')
       const { session } = identity
       newUserData.anchorSession = session
@@ -78,6 +80,13 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
         onClick={(e) => e.stopPropagation()}
       >
         <p className='login-choose-header'>Select wallet</p>
+        <Form.Select defaultValue={chains[0].chainId} onChange={(e) => {
+          changeSelectedChain(chains.find(item => item.chainId === e.target.value) as any)
+        }} aria-label='Default select example'>
+          {chains.map((chain) => (
+            <option key={chain.chainId} value={chain.chainId}>{chain.nodeUrl}</option>
+          ))}
+        </Form.Select>
         <button className='login-choose-button' onClick={() => login(WalletEnum.wax)}>
           <img
             className='login-button--img'
@@ -100,4 +109,4 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
   )
 }
 
-export default LoginChoose
+export default React.memo(LoginChoose)

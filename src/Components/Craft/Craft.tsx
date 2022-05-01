@@ -6,7 +6,12 @@ import { RootState } from '../../redux/store'
 import { TemplateType } from '../types'
 import { craftThunk } from '../../redux/user/craftThunk'
 import craftImg from '../../img/craft.png'
-import { getBalanceString } from '../helpers'
+import { getStringFromUpperCase } from '../helpers'
+import SulfPng from '../../img/sulf.png'
+import IronPng from '../../img/iron.png'
+import DiamondsPng from '../../img/diamonds.png'
+import { BalanceEnum, BalanceType } from '../../redux/types'
+import { Container, Row } from 'react-bootstrap'
 
 type CraftPropsType = {
   active: boolean,
@@ -35,6 +40,25 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
       selectTemplate(id)
     }
   }
+
+  const createStringWithImg = (balance: BalanceType | undefined) => {
+    if (balance) {
+      return Object.entries(balance).map(entry => {
+        if (entry[1] != 0) {
+          return <span key={entry[0]} style={{ marginLeft: '5px' }}>
+            {entry[1]}
+            <img style={{ width: '30px', margin: '-13px 0 0 3px' }}
+                 src={entry[0] === 'sulf' ? SulfPng :
+                   entry[0] === 'iron' ? IronPng : DiamondsPng}
+                 alt='' />
+          </span>
+        }
+        return null
+      })
+    }
+    return null
+  }
+
   return (
     <div className={active ? 'modal-wrapper active' : 'modal-wrapper'} onClick={() => setActive(false)}>
       <div
@@ -58,15 +82,25 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
               )
             })}
         </section>
-        <div className='selected-item-info'>
-          <h2>{selectedTemplate?.template_name}</h2>
-          <img srcSet={selectedTemplate?.imgLink} className='craft-main-img' />
-          <p className='toolData'>Rarity: {selectedTemplate?.rarity}</p>
-          <p className='toolData'>Type: {selectedTemplate?.type}</p>
-          <p className='toolData'>Craft cost: {getBalanceString(selectedTemplate?.craftCost)}</p>
-          <p className='toolData'>Rewards: {getBalanceString(selectedTemplate?.rewards)}</p>
-          <p className='toolData'>Durability: {selectedTemplate?.init_durability}</p>
-          <p className='toolData'>Repair cost: {getBalanceString(selectedTemplate?.repair_cost)}</p>
+        <div className='craft-main-place'>
+          <h2>{getStringFromUpperCase(selectedTemplate?.template_name as string)}</h2>
+          <div style={{ display: 'flex' }}>
+            <div style={{ marginLeft: '20px' }}>
+              <img srcSet={selectedTemplate?.imgLink} className='craft-main-img' />
+            </div>
+            <div style={{ margin: '10px 0 15px 20px' }}>
+              <p className='toolData'>Rarity: {getStringFromUpperCase(selectedTemplate?.rarity as string)}</p>
+              <p className='toolData'>Type: <img className='craft-mine-token'
+                                                 src={selectedTemplate?.type === 'sulf' ? SulfPng :
+                                                   selectedTemplate?.type === 'iron' ? IronPng : DiamondsPng}
+                                                 alt={selectedTemplate?.type} /></p>
+              <p className='toolData'>Craft cost: {createStringWithImg(selectedTemplate?.craftCost)}</p>
+              <p className='toolData'>Rewards: {createStringWithImg(selectedTemplate?.rewards)}</p>
+              <p className='toolData'>Durability: {selectedTemplate?.init_durability}</p>
+              <p className='toolData'>Repair cost: {createStringWithImg(selectedTemplate?.repair_cost)}</p>
+            </div>
+          </div>
+
           <img
             src={craftImg}
             className='craft-control-button'

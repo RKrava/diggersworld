@@ -7,7 +7,7 @@ import { repairThunk, riskyAndDangerousMineThunk, safeMineThunk } from '../../re
 
 import { InventoryItemType } from '../types'
 
-import { formatTime, getBalanceString } from '../helpers'
+import { formatTime, getBalanceString, getStringFromUpperCase } from '../helpers'
 
 import safeMineImg from '../../img/mine.png'
 import repairImg from '../../img/repair.png'
@@ -17,6 +17,10 @@ import yesImg from '../../img/yes.png'
 import noImg from '../../img/no.png'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './Mine.css'
+import SulfPng from '../../img/sulf.png'
+import IronPng from '../../img/iron.png'
+import DiamondsPng from '../../img/diamonds.png'
+import { BalanceType } from '../../redux/types'
 
 
 type MinePropsType = {
@@ -66,6 +70,24 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     if (stakedList.length) {
       selectStakedItemAndRestartItsTimer(id)
     }
+  }
+
+  const createStringWithImg = (balance: BalanceType | undefined) => {
+    if (balance) {
+      return Object.entries(balance).map(entry => {
+        if (entry[1] != 0) {
+          return <span key={entry[0]} style={{ marginLeft: '5px' }}>
+            {entry[1]}
+            <img style={{ width: '30px', margin: '-13px 0 0 3px' }}
+                 src={entry[0] === 'sulf' ? SulfPng :
+                   entry[0] === 'iron' ? IronPng : DiamondsPng}
+                 alt='' />
+          </span>
+        }
+        return null
+      })
+    }
+    return null
   }
 
   return (
@@ -120,19 +142,32 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
             )
           })}
         </section>
-        <div className='selected-item-info'>
-          <h2>{templates.find(t => t.template_id == selectedItem?.template_id)?.template_name}</h2>
-          <p className='toolData'>
-            Time to mine: <span>{formatTime(hours)}</span>:<span>{formatTime(minutes)}</span>:
-            <span>{formatTime(seconds)}</span>
-          </p>
-          <p className='toolData'>Durability: {selectedItem?.durability}</p>
-          <p className='toolData'>Type: {templates.find(t => t.template_id == selectedItem?.template_id)?.type}</p>
-          <p className='toolData'>Rarity: {templates.find(t => t.template_id == selectedItem?.template_id)?.rarity}</p>
-          <p
-            className='toolData'>Rewards: {getBalanceString(templates.find(t => t.template_id == selectedItem?.template_id)?.rewards)}</p>
-          <p className='toolData'>Repair
-            cost: {getBalanceString(templates.find(t => t.template_id == selectedItem?.template_id)?.repair_cost)}</p>
+        <div className='craft-main-place'>
+          <h2>{getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.template_name as string)}</h2>
+          <div style={{ display: 'flex' }}>
+            <div style={{ marginLeft: '20px' }}>
+              <img srcSet={selectedItem?.imgLink} className='craft-main-img' />
+            </div>
+            <div style={{ margin: '10px 0 15px 20px' }}>
+              <p className='toolData'>
+                Time to mine: <span>{formatTime(hours)}</span>:<span>{formatTime(minutes)}</span>:
+                <span>{formatTime(seconds)}</span>
+              </p>
+              <p className='toolData'>Durability: {selectedItem?.durability}</p>
+              <p className='toolData'>Type: <img className='craft-mine-token'
+                                                 src={templates.find(t => t.template_id == selectedItem?.template_id)?.type === 'sulf' ? SulfPng :
+                                                   templates.find(t => t.template_id == selectedItem?.template_id)?.type === 'iron' ? IronPng : DiamondsPng}
+                                                 alt={'selectedTemplate?.type'} />
+              </p>
+              <p
+                className='toolData'>Rarity: {getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.rarity as string)}</p>
+              <p
+                className='toolData'>Rewards: {createStringWithImg(templates.find(t => t.template_id == selectedItem?.template_id)?.rewards)}</p>
+              <p className='toolData'>Repair
+                cost: {createStringWithImg(templates.find(t => t.template_id == selectedItem?.template_id)?.repair_cost)}</p>
+            </div>
+          </div>
+
           <img
             src={safeMineImg}
             className={(hours === 0 && minutes === 0 && seconds === 0) ? 'mine-control-button' : 'mine-control-button disabled'}

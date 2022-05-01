@@ -12,8 +12,12 @@ import inventoryImg from '../../img/Inventory.png'
 import craftImg from '../../img/craft.png'
 import exchangeImg from '../../img/exchange.png'
 import { checkRiskyDangerousError } from '../../redux/user/mineThunk'
-import { useParams, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import ReferralUserModal from '../ReferralModal/ReferralUserModal'
+import SulfPng from '../../img/sulf.png'
+import IronPng from '../../img/iron.png'
+import DiamondsPng from '../../img/diamonds.png'
+import mainLogoImg from '../../img/diggersworld-logo.png'
 
 type MainPropsType = {}
 
@@ -43,24 +47,24 @@ const Main: FC<MainPropsType> = () => {
     <div className='main-container'>
       <ReferralUserModal />
       <div className='avatar-container'>
-        <h4>{userData.accountName}</h4>
+        <div>Welcome, {userData.accountName}!</div>
       </div>
       <div className='tokens-container'>
         <div className='token-content' id='token-sulf'>
           <p className='token-number'>
-            Sulfur:
+            <img className='token-img' src={SulfPng} alt='sulfur' />
             {gameBalance.sulf}
           </p>
         </div>
         <div className='token-content' id='token-iron'>
           <p className='token-number'>
-            Iron:
+            <img className='token-img' src={IronPng} alt='sulfur' />
             {gameBalance.iron}
           </p>
         </div>
         <div className='token-content' id='token-diamond'>
           <p className='token-number'>
-            Diamonds:
+            <img className='token-img' src={DiamondsPng} alt='sulfur' />
             {gameBalance.diamond}
           </p>
         </div>

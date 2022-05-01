@@ -89,3 +89,5 @@ export const getBalanceString = (balance: BalanceType | undefined): string => {
 
   return resultString
 }
+
+export const getStringFromUpperCase = (message: string) => (message?.slice(0, 1).toUpperCase() as string + message?.slice(1))

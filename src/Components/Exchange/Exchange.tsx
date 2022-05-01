@@ -9,6 +9,9 @@ import { RootState } from '../../redux/store'
 import { BalanceEnum, BalanceType, ExchangeTypeEnum } from '../../redux/types'
 import { moneyDepositWithdrawThunk, setFeePercentThunk } from '../../redux/user/exchangeThunk'
 import './Exchange.css'
+import SulfPng from '../../img/sulf.png'
+import IronPng from '../../img/iron.png'
+import DiamondsPng from '../../img/diamonds.png'
 
 type ExchangePropsType = {
   active: boolean
@@ -122,7 +125,7 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
           <div className='tokens-form'>
             <InputGroup className='mb-3'>
               <InputGroup.Text className='exchange-form-token-number'>
-                Sulfur
+                <img className='token-exchange-img' src={SulfPng} alt='sulfur' />
               </InputGroup.Text>
               <FormControl
                 name={BalanceEnum.sulf}
@@ -138,7 +141,7 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
 
             <InputGroup className='mb-3'>
               <InputGroup.Text className='exchange-form-token-number'>
-                Iron
+                <img className='token-exchange-img' src={IronPng} alt='sulfur' />
               </InputGroup.Text>
               <FormControl
                 name={BalanceEnum.iron}
@@ -154,7 +157,7 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
 
             <InputGroup className='mb-3'>
               <InputGroup.Text className='exchange-form-token-number'>
-                Diamonds
+                <img className='token-exchange-img' src={DiamondsPng} alt='sulfur' />
               </InputGroup.Text>
               <FormControl
                 name={BalanceEnum.diamond}

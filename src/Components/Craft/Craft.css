@@ -1,25 +1,36 @@
 .modal-craft-container {
-    width: 50% !important;
-    height: 80%;
-    justify-content: flex-start !important;
+	width: 50% !important;
+	height: 80%;
+	justify-content: flex-start !important;
 }
 
 .craft-control-button {
-    cursor: pointer;
-    transition: 0.4s all;
-    width: 15vh;
-    align-self: center;
+	cursor: pointer;
+	transition: 0.4s all;
+	width: 15vh;
+	align-self: center;
 }
 
 .craft-main-img {
-    width: 20vh;
-    align-self: center;
+	width: 24vh;
+	align-self: center;
 }
 
 .craft-control-button:hover {
-    transform: scale(1.1);
+	transform: scale(1.1);
 }
 
 .toolData {
-    display: flex;
+	display: flex;
+}
+
+.craft-mine-token {
+	width: 30px;
+	margin: -5px 0 0 10px;
+}
+
+.craft-main-place {
+	display: flex;
+	flex-direction: column;
+	margin: 0 auto;
 }

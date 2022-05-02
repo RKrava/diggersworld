@@ -82,30 +82,32 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
               )
             })}
         </section>
-        <div className='craft-main-place'>
-          <h2>{getStringFromUpperCase(selectedTemplate?.template_name as string)}</h2>
-          <div style={{ display: 'flex' }}>
-            <div style={{ marginLeft: '20px' }}>
-              <img srcSet={selectedTemplate?.imgLink} className='craft-main-img' />
+        <div style={{ marginLeft: '55px' }}>
+          <div className='craft-main-place'>
+            <h2>{getStringFromUpperCase(selectedTemplate?.template_name as string)}</h2>
+            <div style={{ display: 'flex' }}>
+              <div style={{ marginLeft: '20px' }}>
+                <img srcSet={selectedTemplate?.imgLink} className='craft-main-img' />
+              </div>
+              <div style={{ margin: '10px 0 15px 20px' }}>
+                <p className='toolData'>Rarity: {getStringFromUpperCase(selectedTemplate?.rarity as string)}</p>
+                <p className='toolData'>Type: <img className='craft-mine-token'
+                                                   src={selectedTemplate?.type === 'sulf' ? SulfPng :
+                                                     selectedTemplate?.type === 'iron' ? IronPng : DiamondsPng}
+                                                   alt={selectedTemplate?.type} /></p>
+                <p className='toolData'>Craft cost: {createStringWithImg(selectedTemplate?.craftCost)}</p>
+                <p className='toolData'>Rewards: {createStringWithImg(selectedTemplate?.rewards)}</p>
+                <p className='toolData'>Durability: {selectedTemplate?.init_durability}</p>
+                <p className='toolData'>Repair cost: {createStringWithImg(selectedTemplate?.repair_cost)}</p>
+              </div>
             </div>
-            <div style={{ margin: '10px 0 15px 20px' }}>
-              <p className='toolData'>Rarity: {getStringFromUpperCase(selectedTemplate?.rarity as string)}</p>
-              <p className='toolData'>Type: <img className='craft-mine-token'
-                                                 src={selectedTemplate?.type === 'sulf' ? SulfPng :
-                                                   selectedTemplate?.type === 'iron' ? IronPng : DiamondsPng}
-                                                 alt={selectedTemplate?.type} /></p>
-              <p className='toolData'>Craft cost: {createStringWithImg(selectedTemplate?.craftCost)}</p>
-              <p className='toolData'>Rewards: {createStringWithImg(selectedTemplate?.rewards)}</p>
-              <p className='toolData'>Durability: {selectedTemplate?.init_durability}</p>
-              <p className='toolData'>Repair cost: {createStringWithImg(selectedTemplate?.repair_cost)}</p>
-            </div>
-          </div>
 
-          <img
-            src={craftImg}
-            className='craft-control-button'
-            onClick={() => dispatch(craftThunk(selectedTemplate as TemplateType))}
-          />
+            <img
+              src={craftImg}
+              className='craft-control-button'
+              onClick={() => dispatch(craftThunk(selectedTemplate as TemplateType))}
+            />
+          </div>
         </div>
       </div>
     </div>

@@ -67,6 +67,10 @@
 
 .echange-fee-percent {
 	margin-bottom: 0;
+	background-color: red;
+	padding: 1.5px;
+	border: 2px solid #8c2018;
+	border-radius: 2px;
 }
 
 .echange-fee-percent.hide {

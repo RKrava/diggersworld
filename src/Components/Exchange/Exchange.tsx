@@ -12,6 +12,7 @@ import './Exchange.css'
 import SulfPng from '../../img/sulf.png'
 import IronPng from '../../img/iron.png'
 import DiamondsPng from '../../img/diamonds.png'
+import { useWindowSize } from '../hooks/useWindowSize'
 
 type ExchangePropsType = {
   active: boolean
@@ -30,6 +31,8 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
   const userBalance = useSelector((state: RootState) => state.user.userBalance)
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
   const feePercent = useSelector((state: RootState) => state.user.feePercent)
+  const [width] = useWindowSize()
+  const WIDTH_BREAKPOINT = 1300
 
   const changeExchangeType = (type: string) => {
     if (exchangeType !== type) {
@@ -73,7 +76,7 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
       ? userBalance[balanceType]
       : gameBalance[balanceType].toString()
 
-    return `Available: ${balanceToUse}`
+    return `${width > WIDTH_BREAKPOINT ? 'Available: ' : ''} ${balanceToUse}`
   }
 
   const deposit = () => {

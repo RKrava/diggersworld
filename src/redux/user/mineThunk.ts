@@ -101,7 +101,7 @@ export const riskyAndDangerousMineThunk =
           const list = await MineApi.getRiskyAndDangerousMineData(getAxiosRequestData('randommine') as any)
           const mineAsset = list.data.rows
             .find((row: { asset_id: string; }) => row.asset_id === item.id)
-          if (mineAsset?.random_number !== -1) {
+          if (mineAsset?.random_number !== -1 && mineAsset) {
             const resultResponse = await MineApi.getRiskyAndDangerousMineData(axiosResultData)
             const response = await MineApi.getRiskyAndDangerousMineData(axiosData)
             const responseData = response.data.rows.find((rd: any) => rd.template_id == item.template_id)
@@ -153,11 +153,22 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
       const toolsList = await InventoryApi.getToolsTable(userData.accountName)
       const mineAsset = toolsList.data.rows
         .find((row: { asset_id: string; }) => row.asset_id === item.id)
-      if (mineAsset.next_mine * 1000 > Date.now()) {
-        dispatch(getStakedListThunk())
-        dispatch(updateGameBalanceThunk())
-        dispatch(setMessage({ type: MessageEnum.success, text: userResult }))
-        dispatch(setRiskyDangerousResult({ isLoading: false, item: null }))
+      const isBurn = userResult === 'The tool has been burned' || userResult === 'The tool has been upgraded'
+      const isSuccessTime = mineAsset?.next_mine * 1000 > Date.now()
+      
+      if (isSuccessTime || isBurn) {
+        const callFunction = () => {
+          dispatch(getStakedListThunk())
+          dispatch(updateGameBalanceThunk())
+          dispatch(setMessage({ type: MessageEnum.success, text: userResult }))
+          dispatch(setRiskyDangerousResult({ isLoading: false, item: null }))
+        }
+        if (isBurn) {
+          setTimeout(() => {
+            callFunction()
+          }, 1500)
+        }
+        callFunction()
         if (errorItems) {
           dispatch(setRiskyDangerousError(errorItems?.filter((errorItem: ErrorRiskyDangerousItem) => errorItem.asset_id != item.id)))
         }

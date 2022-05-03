@@ -17,7 +17,6 @@ import ReferralUserModal from '../ReferralModal/ReferralUserModal'
 import SulfPng from '../../img/sulf.png'
 import IronPng from '../../img/iron.png'
 import DiamondsPng from '../../img/diamonds.png'
-import mainLogoImg from '../../img/diggersworld-logo.png'
 
 type MainPropsType = {}
 
@@ -29,6 +28,7 @@ const Main: FC<MainPropsType> = () => {
   const dispatch = useDispatch()
   const [searchParams, setSearchParams] = useSearchParams()
 
+  const stakedList = useSelector((state: RootState) => state.user.stakedList)
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
   const userData = useSelector((state: RootState) => state.user.userData)
 
@@ -74,11 +74,11 @@ const Main: FC<MainPropsType> = () => {
         <Inventory active={inventoryActive} setActive={setInventoryActive} />
         <Craft active={craftActive} setActive={setCraftActive} />
         <Mine active={mineActive} setActive={setMineActive} />
-        <img
+        {stakedList.length >= 1 && (<img
           src={mineImg}
           className='control-button'
           onClick={() => setMineActive(true)}
-        />
+        />)}
         <img
           src={inventoryImg}
           className='control-button'

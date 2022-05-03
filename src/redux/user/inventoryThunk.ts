@@ -39,6 +39,7 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
     if (!inventory) throw 'No item selected'
 
     const oldStakedList = getState().user.stakedList
+    const oldUnStakedList = getState().user.unStakedList
     const userData = getState().user.userData
 
     const action = {
@@ -57,7 +58,8 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
     const transactionHandler = setInterval(async () => {
       const newUnStakedList = await InventoryApi.getUnStakedList(userData.accountName)
       const newStakedList = await InventoryApi.getStakedList(userData.accountName)
-      if (newStakedList.length - oldStakedList.length === 1) {
+      if (newStakedList.length - oldStakedList.length === 1 &&
+        oldUnStakedList.length - newUnStakedList.length === 1) {
         newStakedList.sort((a, b) => {
           return a.template_id === b.template_id ? 0 :
             a.template_id > b.template_id ? 1 : -1
@@ -93,6 +95,7 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
   try {
     if (!inventory) throw 'No item selected'
 
+    const oldStakedList = getState().user.stakedList
     const oldUnStakedList = getState().user.unStakedList
     const userData = getState().user.userData
 
@@ -110,7 +113,8 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
     const transactionHandler = setInterval(async () => {
       const newUnStakedList = await InventoryApi.getUnStakedList(userData.accountName)
       const newStakedList = await InventoryApi.getStakedList(userData.accountName)
-      if (newUnStakedList.length - oldUnStakedList.length === 1) {
+      if (newUnStakedList.length - oldUnStakedList.length === 1 &&
+        oldStakedList.length - newStakedList.length === 1) {
         newStakedList.sort((a, b) => {
           return a.template_id === b.template_id ? 0 :
             a.template_id > b.template_id ? 1 : -1

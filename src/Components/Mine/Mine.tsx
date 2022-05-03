@@ -21,6 +21,7 @@ import SulfPng from '../../img/sulf.png'
 import IronPng from '../../img/iron.png'
 import DiamondsPng from '../../img/diamonds.png'
 import { BalanceType } from '../../redux/types'
+import { log } from 'util'
 
 
 type MinePropsType = {
@@ -90,6 +91,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     return null
   }
 
+  const shouldBeDisabled = (hours === 0 && minutes === 0 && seconds === 0)
   return (
     <div
       className={active ? 'modal-wrapper active' : 'modal-wrapper'}
@@ -172,29 +174,34 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
               <div style={{ flexDirection: 'row', justifyContent: 'center' }}>
                 <img
                   src={safeMineImg}
-                  className={(hours === 0 && minutes === 0 && seconds === 0) ? 'mine-control-button' : 'mine-control-button disabled'}
-                  onClick={() =>
-                    dispatch(safeMineThunk(selectedItem as InventoryItemType))
-                  }
+                  className={shouldBeDisabled ? 'mine-control-button' : 'mine-control-button disabled'}
+                  onClick={() => {
+                    shouldBeDisabled && dispatch(safeMineThunk(selectedItem as InventoryItemType))
+                  }}
                 />
                 <img src={riskyImg}
-                     className={(hours === 0 && minutes === 0 && seconds === 0) ? 'mine-control-button' : 'mine-control-button disabled'}
+                     className={shouldBeDisabled ? 'mine-control-button' : 'mine-control-button disabled'}
                      onClick={() => {
-                       changeSureWithRiskyDangerous({
-                         isShow: true,
-                         functionToCall: riskyAndDangerousMineThunk(selectedItem as InventoryItemType, true),
-                         text: 'Are you sure want to start risky mine?!'
-                       })
+                       if (shouldBeDisabled) {
+                         changeSureWithRiskyDangerous({
+                           isShow: true,
+                           functionToCall: riskyAndDangerousMineThunk(selectedItem as InventoryItemType, true),
+                           text: 'Are you sure want to start risky mine?!'
+                         })
+                       }
                      }}
                 />
                 <img src={dangerousImg}
-                     className={(hours === 0 && minutes === 0 && seconds === 0) ? 'mine-control-button' : 'mine-control-button disabled'}
+                     className={shouldBeDisabled ? 'mine-control-button' : 'mine-control-button disabled'}
                      onClick={() => {
-                       changeSureWithRiskyDangerous({
-                         isShow: true,
-                         functionToCall: riskyAndDangerousMineThunk(selectedItem as InventoryItemType, false),
-                         text: 'Are you sure want to start dangerous mine?!'
-                       })
+                       if (shouldBeDisabled) {
+                         changeSureWithRiskyDangerous({
+                           isShow: true,
+                           functionToCall: riskyAndDangerousMineThunk(selectedItem as InventoryItemType, false),
+                           text: 'Are you sure want to start dangerous mine?!'
+                         })
+                       }
+
                      }}
                 />
               </div>

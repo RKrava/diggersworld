@@ -1,12 +1,7 @@
 import { AppThunk } from '../store'
 import { InventoryItemType, riskyAndDangerousMineType } from '../../Components/types'
 import { sendTransaction } from '../../api/transact.api'
-import {
-  setLoading,
-  setMessage,
-  setRiskyDangerousError,
-  setRiskyDangerousResult
-} from './userSlice'
+import { setLoading, setMessage, setRiskyDangerousError, setRiskyDangerousResult } from './userSlice'
 import { getStakedListThunk } from './inventoryThunk'
 import { ErrorRiskyDangerousItem, MessageEnum } from '../types'
 import data from '../../data.json'
@@ -48,7 +43,8 @@ export const safeMineThunk =
         sendTransaction(userData, action)
           .catch((error: any) => {
             if (error.code !== 'E_CANCEL') {
-              dispatch(setMessage({ type: MessageEnum.error, text: error.message }))
+              const errorMessage = 'Safe mine error'
+              dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
             }
             dispatch(setLoading(false))
             clearInterval(transactionHandler)
@@ -155,7 +151,7 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
         .find((row: { asset_id: string; }) => row.asset_id === item.id)
       const isBurn = userResult === 'The tool has been burned' || userResult === 'The tool has been upgraded'
       const isSuccessTime = mineAsset?.next_mine * 1000 > Date.now()
-      
+
       if (isSuccessTime || isBurn) {
         const callFunction = () => {
           dispatch(getStakedListThunk())

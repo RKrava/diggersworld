@@ -7,7 +7,29 @@ export const getTemplatesThunk =
   (): AppThunk => async (dispatch) => {
     try {
       const templates = await TemplateApi.getItems()
-      dispatch(setTemplates(templates))
+      if (templates.length) {
+        const rare: any = []
+        const common: any = []
+        const epic: any = []
+        templates.forEach((template) => {
+          switch (template.rarity) {
+            case 'rare': {
+              rare.push(template)
+              break
+            }
+            case 'common': {
+              common.push(template)
+              break
+            }
+            case 'epic': {
+              epic.push(template)
+              break
+            }
+          }
+        })
+        const result = [...common, ...rare, ...epic]
+        dispatch(setTemplates(result))
+      }
     } catch (error) {
       const errorMessage = 'Failed to load templates'
       dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))

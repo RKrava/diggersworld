@@ -7,9 +7,9 @@ import { repairThunk, riskyAndDangerousMineThunk, safeMineThunk } from '../../re
 
 import { InventoryItemType } from '../types'
 
-import { formatTime, getBalanceString, getStringFromUpperCase } from '../helpers'
+import { formatTime, getStringFromUpperCase } from '../helpers'
 
-import safeMineImg from '../../img/mine.png'
+import safeMineImg from '../../img/mine-old.png'
 import repairImg from '../../img/repair.png'
 import dangerousImg from '../../img/dangerous.png'
 import riskyImg from '../../img/risky.png'

@@ -34,6 +34,12 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
   const [width] = useWindowSize()
   const WIDTH_BREAKPOINT = 1300
 
+  useEffect(() => {
+    if (!active) {
+      setExchangeType('deposit')
+    }
+  }, [active])
+
   const changeExchangeType = (type: string) => {
     if (exchangeType !== type) {
       setExchangeType(type)

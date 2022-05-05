@@ -8,15 +8,21 @@ import { RootState } from '../../redux/store'
 import { updateGameBalanceThunk, updateUserBalanceThunk } from '../../redux/user/balanceThunk'
 import Mine from '../Mine/Mine'
 import mineImg from '../../img/mine.png'
+import mineImgText from '../../img/Mine_t.png'
 import inventoryImg from '../../img/Inventory.png'
+import inventoryImgText from '../../img/Inventory_t.png'
 import craftImg from '../../img/craft.png'
+import craftImgText from '../../img/Craft_t.png'
 import exchangeImg from '../../img/exchange.png'
+import exchangeImgText from '../../img/Exchange_t.png'
 import { checkRiskyDangerousError } from '../../redux/user/mineThunk'
 import { useSearchParams } from 'react-router-dom'
 import ReferralUserModal from '../ReferralModal/ReferralUserModal'
 import SulfPng from '../../img/sulf.png'
 import IronPng from '../../img/iron.png'
 import DiamondsPng from '../../img/diamonds.png'
+import avatarPng from '../../img/avratar.png'
+import addButtonPng from '../../img/add-button.png'
 
 type MainPropsType = {}
 
@@ -47,26 +53,42 @@ const Main: FC<MainPropsType> = () => {
     <div className='main-container'>
       <ReferralUserModal />
       <div className='avatar-container'>
-        <div>Welcome, {userData.accountName}!</div>
+        <div className='avatar'>
+          <img src={avatarPng} alt='avatar' />
+        </div>
+        <div style={{ marginLeft: '10px', marginTop: '5px' }}>{userData.accountName}</div>
       </div>
       <div className='tokens-container'>
         <div className='token-content' id='token-sulf'>
-          <p className='token-number'>
-            <img className='token-img' src={SulfPng} alt='sulfur' />
+          <div className='token-img'>
+            <img src={SulfPng} alt='sulfur' />
+          </div>
+          <div className='token-number'>
             {gameBalance.sulf}
-          </p>
+          </div>
         </div>
+
         <div className='token-content' id='token-iron'>
-          <p className='token-number'>
-            <img className='token-img' src={IronPng} alt='sulfur' />
+          <div className='token-img'>
+            <img src={IronPng} alt='sulfur' />
+          </div>
+          <div className='token-number'>
             {gameBalance.iron}
-          </p>
+          </div>
         </div>
+
         <div className='token-content' id='token-diamond'>
-          <p className='token-number'>
-            <img className='token-img' src={DiamondsPng} alt='sulfur' />
+          <div className='token-img'>
+            <img src={DiamondsPng} alt='sulfur' />
+          </div>
+          <div className='token-number'>
             {gameBalance.diamond}
-          </p>
+          </div>
+        </div>
+        <div className='token-content-plus'>
+          <img onClick={() => {
+            exchangeShow()
+          }} src={addButtonPng} alt='' />
         </div>
       </div>
       <div className='controls-container'>
@@ -74,26 +96,51 @@ const Main: FC<MainPropsType> = () => {
         <Inventory active={inventoryActive} setActive={setInventoryActive} />
         <Craft active={craftActive} setActive={setCraftActive} />
         <Mine active={mineActive} setActive={setMineActive} />
-        {stakedList.length >= 1 && (<img
-          src={mineImg}
-          className='control-button'
-          onClick={() => setMineActive(true)}
-        />)}
-        <img
-          src={inventoryImg}
-          className='control-button'
-          onClick={() => setInventoryActive(true)}
-        />
-        <img
-          src={craftImg}
-          className='control-button'
-          onClick={() => setCraftActive(true)}
-        />
-        <img
-          src={exchangeImg}
-          className='control-button'
-          onClick={() => exchangeShow()}
-        />
+        <div className='main-control-panel'>
+          {stakedList.length >= 1 && (
+            <div className='main-control-panel-item'>
+              <img
+                src={mineImg}
+                className='control-button control-button-mine'
+                onClick={() => setMineActive(true)}
+              />
+              <img src={mineImgText}
+                   className='control-button-text-mine'
+                   onClick={() => setMineActive(true)} />
+            </div>)}
+          <div>
+            <img
+              src={inventoryImg}
+              className='control-button control-button-inventory'
+              onClick={() => setInventoryActive(true)}
+            />
+            <img src={inventoryImgText}
+                 className='control-button-text-inventory'
+                 onClick={() => setInventoryActive(true)} />
+          </div>
+          <div>
+            <img
+              src={craftImg}
+              className='control-button control-button-craft'
+              onClick={() => setCraftActive(true)}
+            />
+            <img src={craftImgText}
+                 className='control-button-text-craft'
+                 onClick={() => setCraftActive(true)} />
+          </div>
+          <div>
+            <img
+              src={exchangeImg}
+              className='control-button control-button-exchange'
+              onClick={() => exchangeShow()}
+            />
+            <img src={exchangeImgText}
+                 className='control-button-text-exchange'
+                 onClick={() => exchangeShow()} />
+          </div>
+        </div>
+
+
       </div>
     </div>
   )

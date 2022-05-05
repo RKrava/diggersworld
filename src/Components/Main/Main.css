@@ -10,12 +10,24 @@
 }
 
 .avatar-container {
+	background: url("../../img/avatar-border.png") no-repeat;
+	display: flex;
+	background-size: inherit;
 	position: absolute;
+	padding: 8px 24px 8px 8px;
 	top: 4%;
 	left: 3%;
 	color: white;
 	margin: auto;
 	font-size: 20px;
+	text-shadow: #402110 2px 2px 0,
+	#402110 -2px -2px 0,
+	#402110 -2px 2px 0,
+	#402110 2px -2px 0;
+}
+
+.avatar img {
+	width: 35px;
 }
 
 .avatar__logo-img {
@@ -28,7 +40,8 @@
 
 .tokens-container {
 	position: absolute;
-	left: 35%;
+	left: 30%;
+	top: 4%;
 	display: flex;
 	flex-direction: row;
 }
@@ -39,15 +52,68 @@
 	margin: auto;
 	position: fixed;
 	text-align: center;
+	background: url("../../img/menu-border.png") no-repeat;
+	background-size: 50%;
 	width: 100%;
+	background-position: center;
 	padding-bottom: 1.5%;
+}
+
+.main-control-panel {
+	display: flex;
+	margin: 0 auto;
+	width: 50%;
+}
+
+.main-control-panel-item {
+	margin: auto 0;
 }
 
 .control-button {
 	margin: 0 1rem;
-	width: 10%;
 	cursor: pointer;
 	transition: 0.4s all;
+}
+
+.control-button-mine {
+	width: 70%;
+}
+
+.control-button-text-mine {
+	margin: 0 1rem 1rem;
+	width: 50%;
+}
+
+.control-button-text {
+	margin: 0 1rem 1rem;
+	width: 50%;
+}
+
+.control-button-inventory {
+	width: 58%;
+}
+
+.control-button-text-inventory {
+	margin: 0 1rem 2rem;
+	width: 70%;
+}
+
+.control-button-craft {
+	width: 72%;
+}
+
+.control-button-text-craft {
+	margin: 0 1rem 1rem;
+	width: 50%;
+}
+
+.control-button-exchange {
+	width: 58%;
+}
+
+.control-button-text-exchange {
+	margin: 0 1rem 1rem;
+	width: 60%;
 }
 
 .control-button:hover {
@@ -59,20 +125,43 @@ h4 {
 }
 
 .token-content {
-	margin: 4vh 10vh 10vh 10vh;
+	display: flex;
+	width: 240px;
+	margin-right: 25px;
+	background: url("../../img/avatar-border.png") no-repeat;
+	background-size: contain;
+}
+
+.token-content-plus img {
+	cursor: pointer;
+	transition: 0.4s all;
+	margin-top: -10px;
+	width: 70px;
+}
+
+.token-content-plus:hover img {
+	transform: scale(1.1);
 }
 
 .token-number {
+	padding: 15px;
+	margin: 0 auto;
 	color: white;
 	font-size: 20px;
+	font-weight: bolder;
+	letter-spacing: 1px;
+	text-shadow: #402110 2px 2px 0,
+	#402110 -2px -2px 0,
+	#402110 -2px 2px 0,
+	#402110 2px -2px 0;
 }
 
 .mining-button {
 	width: 100%;
 }
 
-.token-img {
-	width: 30px;
-	padding-bottom: 5px;
-	margin-right: 5px;
+.token-img img {
+	width: 100px;
+	margin-left: -20px;
+	margin-top: -20px;
 }

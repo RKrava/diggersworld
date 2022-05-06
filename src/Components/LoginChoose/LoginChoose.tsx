@@ -38,7 +38,7 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
         onClick={(e) => e.stopPropagation()}
       >
         <p className='login-choose-header'>Select wallet</p>
-        <Form.Select defaultValue={chains[0].chainId} onChange={(e) => {
+        <Form.Select className='login-select-input' defaultValue={chains[0].chainId} onChange={(e) => {
           changeSelectedChain(chains.find(item => item.chainId === e.target.value) as any)
         }} aria-label='Default select example'>
           {chains.map((chain) => (

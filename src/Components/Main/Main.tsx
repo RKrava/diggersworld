@@ -97,17 +97,16 @@ const Main: FC<MainPropsType> = () => {
         <Craft active={craftActive} setActive={setCraftActive} />
         <Mine active={mineActive} setActive={setMineActive} />
         <div className='main-control-panel'>
-          {stakedList.length >= 1 && (
-            <div className='main-control-panel-item'>
-              <img
-                src={mineImg}
-                className='control-button control-button-mine'
-                onClick={() => setMineActive(true)}
-              />
-              <img src={mineImgText}
-                   className='control-button-text-mine'
-                   onClick={() => setMineActive(true)} />
-            </div>)}
+          <div className={`main-control-panel-item ${stakedList.length < 1 && 'disabled-button'}`}>
+            <img
+              src={mineImg}
+              className='control-button control-button-mine'
+              onClick={() => setMineActive(true)}
+            />
+            <img src={mineImgText}
+                 className='control-button-text-mine'
+                 onClick={() => setMineActive(true)} />
+          </div>
           <div>
             <img
               src={inventoryImg}

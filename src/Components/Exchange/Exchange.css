@@ -88,3 +88,194 @@
 .token-exchange-img {
 	width: 30px;
 }
+
+/* MODAL STYLES */
+
+.modal-container-exchange {
+	margin-top: 40px;
+	/*background: url("../../img/exchange-background.png") no-repeat;*/
+	background-size: contain;
+	transform: scale(0.5);
+	transition: 0.4s all;
+	position: relative;
+	width: 80%;
+	height: 80%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+}
+
+.modal-container-exchange.active {
+	transform: scale(1);
+}
+
+.exchange-header {
+	position: relative;
+}
+
+#exchange-background {
+	width: 90%;
+}
+
+#exchange-header {
+	width: 27%;
+	position: absolute;
+	top: -50px;
+	left: 36.5%;
+}
+
+#exchange-close {
+	width: 60px;
+	top: -30px;
+	right: 3%;
+	cursor: pointer;
+	position: absolute;
+}
+
+#exchange-second-background {
+	width: 75%;
+	position: absolute;
+	top: 19%;
+	left: 12.5%;
+}
+
+#exchange-deposit-icon {
+	width: 15%;
+	position: absolute;
+	left: 12.5%;
+	top: 9.6%;
+}
+
+#exchange-withdraw-icon {
+	width: 17%;
+	position: absolute;
+	left: 28.5%;
+	top: 9.6%;
+}
+
+#available-text {
+	width: 12%;
+	position: absolute;
+	left: 43%;
+	top: 22%;
+}
+
+#sulfur-block {
+	position: absolute;
+	display: flex;
+	top: 29%;
+	left: 15%;
+	width: 70%;
+	border-radius: 5px;
+}
+
+.exchange-image-block {
+	width: 15%;
+	text-align: start;
+	margin-left: 2%;
+}
+
+.exchange-image-block img {
+	width: 80%;
+}
+
+.exchange-token-name-block {
+	text-align: start;
+	width: 30%;
+	font-size: 28px;
+	color: #F9D306;
+	margin: auto 0;
+	text-shadow: #402110 1px 1px 0, #402110 -1px -1px 0, #402110 -1px 1px 0, #402110 1px -1px 0;
+}
+
+.exchange-token-count-block {
+	width: 45%;
+	font-size: 28px;
+	text-align: start;
+	padding-left: 8%;
+	color: #ffffff;
+	margin: auto 0;
+	text-shadow: #402110 1px 1px 0,
+	#402110 -1px -1px 0,
+	#402110 -1px 1px 0,
+	#402110 1px -1px 0;
+}
+
+.exchange-token-input-block {
+	text-align: left;
+	margin: auto 0;
+}
+
+.exchange-token-input-block input {
+	width: 80%;
+	height: 55px;
+	text-align: center;
+	background-color: #FEDAA0;
+	padding: 5px;
+	font-size: 20px;
+	color: #F5CE19;
+	border: none;
+	text-shadow: #402110 1px 1px 0,
+	#402110 -1px -1px 0,
+	#402110 -1px 1px 0,
+	#402110 1px -1px 0;
+}
+
+.exchange-token-input-block input::-webkit-outer-spin-button,
+.exchange-token-input-block input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+#iron-block {
+	position: absolute;
+	display: flex;
+	padding: 5px 0;
+	top: 46%;
+	left: 15%;
+	width: 70%;
+	border-radius: 5px;
+}
+
+#diamonds-block {
+	position: absolute;
+	display: flex;
+	padding: 5px 0;
+	top: 63%;
+	left: 15%;
+	width: 70%;
+	border-radius: 5px;
+}
+
+#exchange-submit {
+	width: 20%;
+	position: absolute;
+	left: 40%;
+	top: 79%;
+	cursor: pointer;
+}
+
+#sulfur-background-icon {
+	position: absolute;
+	width: 70%;
+	height: 16%;
+	left: 15%;
+	top: 27.5%;
+}
+
+#iron-background-icon {
+	position: absolute;
+	width: 70%;
+	height: 16%;
+	left: 15%;
+	top: 44.5%;
+}
+
+#diamonds-background-icon {
+	position: absolute;
+	width: 70%;
+	height: 16%;
+	left: 15%;
+	top: 62%;
+}

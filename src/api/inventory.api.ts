@@ -53,7 +53,8 @@ export const InventoryApi = {
                 selected: false,
                 durability: row.durability,
                 nextMine: new Date(row.next_mine * 1000),
-                template_id: asset.template?.template_id as string
+                template_id: asset.template?.template_id as string,
+                mineable: true
               })
               resolve()
             })
@@ -61,6 +62,42 @@ export const InventoryApi = {
         }
       )
     )
+
+    const memberResponse = await axios.post(data.apiGetTableRowsUrl, {
+      json: true,
+      code: data.game_account,
+      table: data.inventoryMembershipTable,
+      scope: data.game_account,
+      index_position: '1',
+      key_type: 'name',
+      encode_type: '',
+      lower_bound: accountName,
+      upper_bound: accountName,
+      limit: 100,
+      reverse: false,
+      show_payer: false
+    })
+    await Promise.all(
+      memberResponse.data.rows.map(
+        (row: { asset_id: string;}) => {
+          return new Promise(async (resolve: any) => {
+            return api.getAsset(row.asset_id).then((asset) => {
+              stakedList.push({
+                id: asset.asset_id,
+                imgLink: data.baseImgLink + asset.data.img,
+                selected: false,
+                durability: 0,
+                nextMine: new Date(),
+                template_id: asset.template?.template_id as string,
+                mineable: false
+              })
+              resolve()
+            })
+          })
+        }
+      )
+    )
+
     stakedList.sort((a, b) => {
       return a.template_id === b.template_id ? 0 :
         a.template_id > b.template_id ? 1 : -1
@@ -74,6 +111,12 @@ export const InventoryApi = {
       schema_name: 'tools'
     })
 
+    const memberships = await api.getAssets({
+      owner: owner,
+      collection_name: data.collection_name,
+      schema_name: 'membership'
+    })
+
     let unstakedList = assets.map((asset) => {
       return {
         id: asset.asset_id,
@@ -81,6 +124,15 @@ export const InventoryApi = {
         selected: false,
         template_id: asset.template?.template_id as string
       }
+    })
+
+    memberships.map((membership)=> {
+      unstakedList.push({
+        id: membership.asset_id,
+        imgLink: data.baseImgLink + membership.data.img,
+        selected: false,
+        template_id: membership.template?.template_id as string
+      })
     })
 
     unstakedList.sort((a, b) => {

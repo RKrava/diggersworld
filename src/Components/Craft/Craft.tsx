@@ -12,6 +12,7 @@ import IronPng from '../../img/iron.png'
 import DiamondsPng from '../../img/diamonds.png'
 import { BalanceEnum, BalanceType } from '../../redux/types'
 import { Container, Row } from 'react-bootstrap'
+import exchangeBackgroundImg from '../../img/exchange-background.png'
 
 type CraftPropsType = {
   active: boolean,
@@ -67,6 +68,9 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
         <section className='vertical-carousel-container'>
           {
             templates.map((template: TemplateType) => {
+              if (template.rarity === 'legendary')
+              {return null}
+
               return (
                 <img
                   key={template.template_id}

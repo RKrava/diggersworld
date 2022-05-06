@@ -11,6 +11,7 @@
   "balanceGameTable": "userbalance",
   "exchangeFeeTable": "config",
   "inventoryToolsTable": "tools",
+  "inventoryMembershipTable": "memberships",
   "templateToolsTable": "toolsconfig",
   "craftActionName": "craft",
   "withdrawActionName": "withdraw",

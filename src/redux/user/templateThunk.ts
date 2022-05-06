@@ -11,6 +11,7 @@ export const getTemplatesThunk =
         const rare: any = []
         const common: any = []
         const epic: any = []
+        const legendary: any = []
         templates.forEach((template) => {
           switch (template.rarity) {
             case 'rare': {
@@ -25,9 +26,13 @@ export const getTemplatesThunk =
               epic.push(template)
               break
             }
+            case 'legendary': {
+              legendary.push(template)
+              break
+            }
           }
         })
-        const result = [...common, ...rare, ...epic]
+        const result = [...common, ...rare, ...epic, ...legendary]
         dispatch(setTemplates(result))
       }
     } catch (error) {

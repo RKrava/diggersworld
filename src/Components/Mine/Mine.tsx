@@ -5,7 +5,7 @@ import { useTimer } from 'react-timer-hook'
 import { AppThunk, RootState } from '../../redux/store'
 import { repairThunk, riskyAndDangerousMineThunk, safeMineThunk } from '../../redux/user/mineThunk'
 
-import { InventoryItemType } from '../types'
+import { InventoryItemType, TemplateType } from '../types'
 
 import { formatTime, getStringFromUpperCase } from '../helpers'
 
@@ -21,7 +21,7 @@ import SulfPng from '../../img/sulf.png'
 import IronPng from '../../img/iron.png'
 import DiamondsPng from '../../img/diamonds.png'
 import { BalanceType } from '../../redux/types'
-import { log } from 'util'
+
 
 
 type MinePropsType = {
@@ -71,6 +71,20 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     if (stakedList.length) {
       selectStakedItemAndRestartItsTimer(id)
     }
+  }
+
+  const calculateRepairCost = (template:TemplateType | undefined) => {
+    if (!template || !selectedItem)
+    {
+      return
+    }
+    let newRepairCost : BalanceType =
+      {
+        sulf: (template.repair_cost.sulf / template.init_durability) * (template.init_durability - selectedItem.durability),
+        iron: (template.repair_cost.iron / template.init_durability) * (template.init_durability - selectedItem.durability),
+        diamond: (template.repair_cost.diamond / template.init_durability) * (template.init_durability - selectedItem.durability)
+      }
+    return newRepairCost;
   }
 
   const createStringWithImg = (balance: BalanceType | undefined) => {
@@ -130,6 +144,11 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
       >
         <section className='vertical-carousel-container'>
           {stakedList.map((item: InventoryItemType) => {
+            if (!item.mineable)
+            {
+              return null
+            }
+
             return (
               <img
                 key={item.id}
@@ -167,8 +186,8 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                 <p
                   className='toolData'>Rewards: {createStringWithImg(templates.find(t => t.template_id == selectedItem?.template_id)?.rewards)}</p>
                 <p className='toolData'>Repair
-                  cost: {createStringWithImg(templates.find(t => t.template_id == selectedItem?.template_id)?.repair_cost)}</p>
-              </div>
+                  cost: {createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id)))}</p>
+                </div>
             </div>
             <div>
               <div style={{ flexDirection: 'row', justifyContent: 'center' }}>

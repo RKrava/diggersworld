@@ -120,8 +120,20 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
           <img id='exchange-header' src={exchangeImg} alt='' />
           <img id='exchange-close' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
           <img id='exchange-second-background' src={exchangeSecondBackgroundImg} alt='' />
-          <img id='exchange-deposit-icon' src={depositIconImg} alt='' />
-          <img id='exchange-withdraw-icon' src={withdrawIconImg} alt='' />
+          <img id='exchange-deposit-icon' src={depositIconImg} alt=''
+               onClick={() => changeExchangeType('deposit')}
+               className={
+                     isExchangeType('deposit')
+                         ? 'selected'
+                        : ''
+                    }/>
+          <img id='exchange-withdraw-icon' src={withdrawIconImg} alt=''
+               onClick={() => changeExchangeType('withdraw')}
+               className={
+                 isExchangeType('withdraw')
+                   ? 'selected'
+                   : ''
+               } />
           <img id='available-text' src={availableTextImg} alt='' />
           <img id='sulfur-background-icon' src={exchangeBackForTokenImg} alt='' />
           <div id='sulfur-block'>

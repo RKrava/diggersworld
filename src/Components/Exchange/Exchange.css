@@ -145,6 +145,11 @@
 	position: absolute;
 	left: 12.5%;
 	top: 9.6%;
+	filter: brightness(0.8);
+}
+
+#exchange-deposit-icon.selected {
+	filter: brightness(1);
 }
 
 #exchange-withdraw-icon {
@@ -152,6 +157,10 @@
 	position: absolute;
 	left: 28.5%;
 	top: 9.6%;
+}
+
+#exchange-withdraw-icon.selected {
+	filter: brightness(1.4);
 }
 
 #available-text {

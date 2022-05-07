@@ -1,0 +1,24 @@
+.modal-container-toaster {
+	margin-top: 40px;
+	background-size: contain;
+	transform: scale(0.5);
+	transition: 0.4s all;
+	position: relative;
+	width: 50%;
+	height: 50%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+}
+
+.modal-container-toaster.active {
+	transform: scale(1);
+}
+
+#modal-container-toaster-content {
+	background: white;
+	width: 100%;
+	text-align: center;
+	height: 100%;
+}

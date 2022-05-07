@@ -37,6 +37,7 @@ type VerifyType = {
 const Mine: FC<MinePropsType> = ({ active, setActive }) => {
   const stakedList = useSelector((state: RootState) => state.user.stakedList)
   const templates = useSelector((state: RootState) => state.user.templates)
+  const userMembership = useSelector((state: RootState) => state.user.membership)
   const [sureWithRiskyDangerous, changeSureWithRiskyDangerous] = useState<VerifyType>({
     isShow: false,
     text: ''
@@ -113,6 +114,16 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     return arr.every((element: any) => element === null)
   }
 
+  const getHoursCount = (item: InventoryItemType, userCount: number) => {
+    const itemTime = new Date(item?.nextMine).getTime()
+    const currentTime = Date.now()
+    const timeToReturn = (currentTime - itemTime) / 3600000
+    // debugger
+    if (Math.floor(timeToReturn) < 0) return 0
+    if (Math.floor(timeToReturn) > userCount) return userCount
+    return Math.floor(timeToReturn)
+  }
+
   const shouldBeDisabled = (hours === 0 && minutes === 0 && seconds === 0)
   return (
     <div
@@ -173,7 +184,14 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
         <div style={{ marginLeft: '50px' }}>
           <div className='craft-main-place'>
             <h2
-              className='text-tool-name'>{getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.template_name as string)}</h2>
+              className='text-tool-name'>{getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.template_name as string)}
+              &nbsp;
+              {userMembership?.isMember && (
+                <span>
+                  {getHoursCount(selectedItem as InventoryItemType, userMembership.count + 1)}/{userMembership.count + 1}
+                </span>
+              )}
+            </h2>
             <div style={{ display: 'flex' }}>
               <div style={{ marginLeft: '20px' }}>
                 <img srcSet={selectedItem?.imgLink} className='craft-main-img' />

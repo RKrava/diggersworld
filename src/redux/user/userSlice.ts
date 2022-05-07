@@ -16,6 +16,10 @@ export interface UserState {
     type: MessageEnum,
     text: string | null
   }
+  membership: {
+    isMember: boolean,
+    count: number
+  } | null
   userData: UserDataType
   stakedList: Array<InventoryItemType>
   unStakedList: Array<InventoryItemType>
@@ -37,6 +41,7 @@ const initialState: UserState = {
   isLoading: false,
   isLoggedIn: false,
   feePercent: 0,
+  membership: null,
   userData: {
     loginType: WalletEnum.wax,
     accountName: '',
@@ -136,6 +141,15 @@ export const userSlice = createSlice({
     ) => {
       state.isNewUser.isNew = action.payload.isNew
       state.isNewUser.referralInviter = action.payload.referralInviter
+    },
+    changeUserMembership: (
+      state: UserState,
+      action: PayloadAction<{
+        isMember: boolean,
+        count: number
+      } | null>
+    ) => {
+      state.membership = action.payload
     }
   }
 })
@@ -153,7 +167,8 @@ export const {
   setLoading,
   setRiskyDangerousResult,
   setRiskyDangerousError,
-  changeUserStatus
+  changeUserStatus,
+  changeUserMembership
 } = userSlice.actions
 
 export default userSlice.reducer

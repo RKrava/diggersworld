@@ -88,7 +88,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
         </section>
         <div style={{ marginLeft: '55px' }}>
           <div className='craft-main-place'>
-            <h2>{getStringFromUpperCase(selectedTemplate?.template_name as string)}</h2>
+            <h2 className='text-tool-name'>{getStringFromUpperCase(selectedTemplate?.template_name as string)}</h2>
             <div style={{ display: 'flex' }}>
               <div style={{ marginLeft: '20px' }}>
                 <img srcSet={selectedTemplate?.imgLink} className='craft-main-img' />

@@ -165,7 +165,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
         </section>
         <div style={{ marginLeft: '50px' }}>
           <div className='craft-main-place'>
-            <h2>{getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.template_name as string)}</h2>
+            <h2 className='text-tool-name'>{getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.template_name as string)}</h2>
             <div style={{ display: 'flex' }}>
               <div style={{ marginLeft: '20px' }}>
                 <img srcSet={selectedItem?.imgLink} className='craft-main-img' />

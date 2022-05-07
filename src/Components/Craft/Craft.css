@@ -31,6 +31,7 @@
 
 .craft-main-place {
 	display: flex;
+	width: 110%;
 	flex-direction: column;
 	margin: 0 auto;
 }

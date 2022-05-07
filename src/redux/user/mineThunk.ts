@@ -149,20 +149,20 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
       const toolsList = await InventoryApi.getToolsTable(userData.accountName)
       const mineAsset = toolsList.data.rows
         .find((row: { asset_id: string; }) => row.asset_id === item.id)
-      const isBurn = userResult === 'The tool has been burned' || userResult === 'The tool has been upgraded'
+      const isBurnOrUpgrade = userResult === 'The tool has been burned' || userResult === 'The tool has been upgraded'
       const isSuccessTime = mineAsset?.next_mine * 1000 > Date.now()
 
-      if (isSuccessTime || isBurn) {
+      if (isSuccessTime || isBurnOrUpgrade) {
         const callFunction = () => {
           dispatch(getStakedListThunk())
           dispatch(updateGameBalanceThunk())
           dispatch(setMessage({ type: MessageEnum.success, text: userResult }))
           dispatch(setRiskyDangerousResult({ isLoading: false, item: null }))
         }
-        if (isBurn) {
+        if (isBurnOrUpgrade) {
           setTimeout(() => {
             callFunction()
-          }, 1500)
+          }, 2500)
         }
         callFunction()
         if (errorItems) {

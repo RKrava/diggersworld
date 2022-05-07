@@ -23,7 +23,6 @@ import DiamondsPng from '../../img/diamonds.png'
 import { BalanceType } from '../../redux/types'
 
 
-
 type MinePropsType = {
   active: boolean
   setActive: (isActive: boolean) => void
@@ -73,18 +72,17 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     }
   }
 
-  const calculateRepairCost = (template:TemplateType | undefined) => {
-    if (!template || !selectedItem)
-    {
+  const calculateRepairCost = (template: TemplateType | undefined) => {
+    if (!template || !selectedItem) {
       return
     }
-    let newRepairCost : BalanceType =
+    let newRepairCost: BalanceType =
       {
         sulf: (template.repair_cost.sulf / template.init_durability) * (template.init_durability - selectedItem.durability),
         iron: (template.repair_cost.iron / template.init_durability) * (template.init_durability - selectedItem.durability),
         diamond: (template.repair_cost.diamond / template.init_durability) * (template.init_durability - selectedItem.durability)
       }
-    return newRepairCost;
+    return newRepairCost
   }
 
   const createStringWithImg = (balance: BalanceType | undefined) => {
@@ -103,6 +101,16 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
       })
     }
     return null
+  }
+
+  useEffect(() => {
+    if (!stakedList.filter(listItem => listItem.mineable)?.length) {
+      setActive(false)
+    }
+  }, [stakedList])
+
+  const allAreNull = (arr: any) => {
+    return arr.every((element: any) => element === null)
   }
 
   const shouldBeDisabled = (hours === 0 && minutes === 0 && seconds === 0)
@@ -144,8 +152,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
       >
         <section className='vertical-carousel-container'>
           {stakedList.map((item: InventoryItemType) => {
-            if (!item.mineable)
-            {
+            if (!item.mineable) {
               return null
             }
 
@@ -165,7 +172,8 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
         </section>
         <div style={{ marginLeft: '50px' }}>
           <div className='craft-main-place'>
-            <h2 className='text-tool-name'>{getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.template_name as string)}</h2>
+            <h2
+              className='text-tool-name'>{getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.template_name as string)}</h2>
             <div style={{ display: 'flex' }}>
               <div style={{ marginLeft: '20px' }}>
                 <img srcSet={selectedItem?.imgLink} className='craft-main-img' />
@@ -185,9 +193,11 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                   className='toolData'>Rarity:&nbsp;{getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.rarity as string)}</p>
                 <p
                   className='toolData'>Rewards: {createStringWithImg(templates.find(t => t.template_id == selectedItem?.template_id)?.rewards)}</p>
-                <p className='toolData'>Repair
-                  cost: {createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id)))}</p>
-                </div>
+                {!allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id))) || []) && (
+                  <p className='toolData'>Repair
+                    cost: {createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id)))}</p>
+                )}
+              </div>
             </div>
             <div>
               <div style={{ flexDirection: 'row', justifyContent: 'center' }}>

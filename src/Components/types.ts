@@ -65,3 +65,9 @@ export enum riskyAndDangerousMineEnum {
   MEMBERSHIP2 = 102,
   MEMBERSHIP3 = 103,
 }
+
+export const MembershipData = {
+  '417439': 2,
+  '417440': 4,
+  '417441': 12
+}

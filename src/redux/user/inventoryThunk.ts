@@ -1,7 +1,7 @@
 import { InventoryApi } from '../../api/inventory.api'
 import { AppThunk } from '../store'
-import { setLoading, setMessage, setStakedList, setUnStakedList } from './userSlice'
-import { InventoryItemType } from '../../Components/types'
+import { changeUserMembership, setLoading, setMessage, setStakedList, setUnStakedList } from './userSlice'
+import { InventoryItemType, MembershipData } from '../../Components/types'
 import { sendTransaction } from '../../api/transact.api'
 import { MessageEnum } from '../types'
 import data from '../../data.json'
@@ -12,6 +12,16 @@ export const getStakedListThunk =
       const accountName = getState().user.userData.accountName
 
       const stakedList = await InventoryApi.getStakedList(accountName)
+
+      const stoneMember = !!stakedList.find(listItem => listItem.template_id === '417439') ? '417439' : ''
+      const goldMember = !!stakedList.find(listItem => listItem.template_id === '417440') ? '417440' : ''
+      const rubyMember = !!stakedList.find(listItem => listItem.template_id === '417441') ? '417441' : ''
+
+      if (stoneMember || goldMember || rubyMember) {
+        const membershipType = (stoneMember || goldMember || rubyMember) || '417439'
+        const count = MembershipData[membershipType]
+        dispatch(changeUserMembership({ isMember: true, count }))
+      }
 
       dispatch(setStakedList(stakedList))
     } catch (error) {
@@ -68,6 +78,17 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
           return a.template_id === b.template_id ? 0 :
             a.template_id > b.template_id ? 1 : -1
         })
+
+        const stoneMember = !!newStakedList.find(listItem => listItem.template_id === '417439') ? '417439' : ''
+        const goldMember = !!newStakedList.find(listItem => listItem.template_id === '417440') ? '417440' : ''
+        const rubyMember = !!newStakedList.find(listItem => listItem.template_id === '417441') ? '417441' : ''
+
+        if (stoneMember || goldMember || rubyMember) {
+          const membershipType = (stoneMember || goldMember || rubyMember) || '417439'
+          const count = MembershipData[membershipType]
+          dispatch(changeUserMembership({ isMember: true, count }))
+        }
+
         dispatch(setStakedList(newStakedList))
         dispatch(setUnStakedList(newUnStakedList))
         dispatch(setMessage({ type: MessageEnum.success, text: 'Stake successful!' }))
@@ -98,6 +119,7 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
     const oldStakedList = getState().user.stakedList
     const oldUnStakedList = getState().user.unStakedList
     const userData = getState().user.userData
+    const membership = getState().user.membership
 
     const action = {
       account: data.game_account,
@@ -123,6 +145,19 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
           return a.template_id === b.template_id ? 0 :
             a.template_id > b.template_id ? 1 : -1
         })
+
+        const stoneMember = !!newStakedList.find(listItem => listItem.template_id === '417439') ? '417439' : ''
+        const goldMember = !!newStakedList.find(listItem => listItem.template_id === '417440') ? '417440' : ''
+        const rubyMember = !!newStakedList.find(listItem => listItem.template_id === '417441') ? '417441' : ''
+
+        if (stoneMember || goldMember || rubyMember) {
+          const membershipType = (stoneMember || goldMember || rubyMember) || '417439'
+          const count = MembershipData[membershipType]
+          dispatch(changeUserMembership({ isMember: true, count }))
+        } else if (membership?.isMember && !(stoneMember || goldMember || rubyMember)) {
+          dispatch(changeUserMembership(null))
+        }
+
         dispatch(setStakedList(newStakedList))
         dispatch(setUnStakedList(newUnStakedList))
         dispatch(setMessage({ type: MessageEnum.success, text: 'Unstake successful!' }))

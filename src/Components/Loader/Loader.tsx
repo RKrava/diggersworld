@@ -7,7 +7,7 @@ type LoaderPropsType = {
 
 const Loader: FC<LoaderPropsType> = ({ isLoading }) => {
   return (
-    <div className={isLoading ? 'modal-wrapper active' : 'modal-wrapper'}>
+    <div style={{ zIndex: 100000 }} className={isLoading ? 'modal-wrapper active' : 'modal-wrapper'}>
       <div
         className={isLoading ? 'modal-container active' : 'modal-container'}
         onClick={(e) => e.stopPropagation()}

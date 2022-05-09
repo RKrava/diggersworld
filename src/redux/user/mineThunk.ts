@@ -162,9 +162,10 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
         if (isBurnOrUpgrade) {
           setTimeout(() => {
             callFunction()
-          }, 2500)
+          }, 5000)
+        } else {
+          callFunction()
         }
-        callFunction()
         if (errorItems) {
           dispatch(setRiskyDangerousError(errorItems?.filter((errorItem: ErrorRiskyDangerousItem) => errorItem.asset_id != item.id)))
         }

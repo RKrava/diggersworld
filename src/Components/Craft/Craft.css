@@ -35,3 +35,403 @@
 	flex-direction: column;
 	margin: 0 auto;
 }
+
+/* STYLES FOR NEW CRAFT */
+
+#craft-container {
+	position: relative;
+}
+
+#craft-header {
+	width: 50%;
+	position: absolute;
+	top: -10%;
+	left: 25.5%;
+}
+
+#craft-name {
+	width: 8%;
+	position: absolute;
+	top: -5.5%;
+	left: 33%;
+}
+
+#craft-left-scroll {
+	width: 9%;
+	position: absolute;
+	top: 34%;
+	left: -0.5%;
+	cursor: pointer;
+}
+
+#craft-right-scroll {
+	width: 9%;
+	position: absolute;
+	top: 34%;
+	cursor: pointer;
+	right: -0.5%;
+}
+
+#craft-block-1-img {
+	width: 20%;
+	position: absolute;
+	top: 12%;
+	left: 9%;
+}
+
+#craft-block-2-img {
+	width: 20%;
+	position: absolute;
+	top: 12%;
+	left: 29.8%;
+}
+
+#craft-block-3-img {
+	width: 20%;
+	position: absolute;
+	top: 12%;
+	left: 50.6%;
+}
+
+#craft-block-4-img {
+	width: 20%;
+	position: absolute;
+	top: 12%;
+	left: 71.4%;
+}
+
+#craft-block-1-item-img {
+	width: 20%;
+	position: absolute;
+	top: 10.5%;
+	left: 8.3%;
+}
+
+#craft-block-2-item-img {
+	width: 20%;
+	position: absolute;
+	top: 10.5%;
+	left: 29.1%;
+}
+
+#craft-block-3-item-img {
+	width: 20%;
+	position: absolute;
+	top: 10.5%;
+	left: 49.9%;
+}
+
+#craft-block-4-item-img {
+	width: 20%;
+	position: absolute;
+	top: 10.5%;
+	left: 70.7%;
+}
+
+#craft-block-1-durability-img {
+	width: 2%;
+	position: absolute;
+	top: 46.5%;
+	left: 23%;
+}
+
+#craft-block-2-durability-img {
+	width: 2%;
+	position: absolute;
+	top: 46.5%;
+	left: 43.8%;
+}
+
+#craft-block-3-durability-img {
+	width: 2%;
+	position: absolute;
+	top: 46.5%;
+	left: 64.6%;
+}
+
+#craft-block-4-durability-img {
+	width: 2%;
+	position: absolute;
+	top: 46.5%;
+	left: 85.4%;
+}
+
+#craft-block-1-durability-text {
+	position: absolute;
+	font-size: 1.3vw;
+	top: 46.5%;
+	left: 25.4%;
+	text-shadow: #FFFFFF 1px 1px 0,
+	#FFFFFF -1px -1px 0,
+	#FFFFFF -1px 1px 0,
+	#FFFFFF 1px -1px 0;
+}
+
+#craft-block-2-durability-text {
+	position: absolute;
+	font-size: 1.3vw;
+	top: 46.5%;
+	left: 46.2%;
+	text-shadow: #FFFFFF 1px 1px 0,
+	#FFFFFF -1px -1px 0,
+	#FFFFFF -1px 1px 0,
+	#FFFFFF 1px -1px 0;
+}
+
+#craft-block-3-durability-text {
+	position: absolute;
+	font-size: 1.3vw;
+	top: 46.5%;
+	left: 67%;
+	text-shadow: #FFFFFF 1px 1px 0,
+	#FFFFFF -1px -1px 0,
+	#FFFFFF -1px 1px 0,
+	#FFFFFF 1px -1px 0;
+}
+
+#craft-block-4-durability-text {
+	position: absolute;
+	font-size: 1.3vw;
+	top: 46.5%;
+	left: 87.8%;
+	text-shadow: #FFFFFF 1px 1px 0,
+	#FFFFFF -1px -1px 0,
+	#FFFFFF -1px 1px 0,
+	#FFFFFF 1px -1px 0;
+}
+
+#craft-block-1-craft-cost-bg {
+	width: 18%;
+	position: absolute;
+	top: 64%;
+	left: 10%;
+}
+
+#craft-block-2-craft-cost-bg {
+	width: 18%;
+	position: absolute;
+	top: 64%;
+	left: 30.8%;
+}
+
+#craft-block-3-craft-cost-bg {
+	width: 18%;
+	position: absolute;
+	top: 64%;
+	left: 51.6%;
+}
+
+#craft-block-4-craft-cost-bg {
+	width: 18%;
+	position: absolute;
+	top: 64%;
+	left: 72.4%;
+}
+
+#craft-block-1-rarity-text {
+	position: absolute;
+	color: white;
+	font-size: 1.2vw;
+	top: 54%;
+	left: 10.6%;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#craft-block-2-rarity-text {
+	position: absolute;
+	color: white;
+	font-size: 1.2vw;
+	top: 54%;
+	left: 31.4%;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#craft-block-3-rarity-text {
+	position: absolute;
+	color: white;
+	font-size: 1.2vw;
+	top: 54%;
+	left: 52.2%;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#craft-block-4-rarity-text {
+	position: absolute;
+	color: white;
+	font-size: 1.2vw;
+	top: 54%;
+	left: 73%;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#craft-block-1-rarity-desc-text {
+	position: absolute;
+	color: white;
+	font-size: 1.5vw;
+	top: 58%;
+	left: 10.6%;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#craft-block-2-rarity-desc-text {
+	position: absolute;
+	color: white;
+	font-size: 1.5vw;
+	top: 58%;
+	left: 31.4%;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#craft-block-3-rarity-desc-text {
+	position: absolute;
+	color: white;
+	font-size: 1.5vw;
+	top: 58%;
+	left: 52.2%;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#craft-block-4-rarity-desc-text {
+	position: absolute;
+	color: white;
+	font-size: 1.5vw;
+	top: 58%;
+	left: 73%;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#craft-block-1-rewards-text {
+	position: absolute;
+	color: white;
+	font-size: 1.2vw;
+	top: 54%;
+	left: 21%;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#craft-block-2-rewards-text {
+	position: absolute;
+	color: white;
+	font-size: 1.2vw;
+	top: 54%;
+	left: 41.8%;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#craft-block-3-rewards-text {
+	position: absolute;
+	color: white;
+	font-size: 1.2vw;
+	top: 54%;
+	left: 62.6%;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#craft-block-4-rewards-text {
+	position: absolute;
+	color: white;
+	font-size: 1.2vw;
+	top: 54%;
+	left: 83.4%;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#craft-block-1-token {
+	width: 5%;
+	position: absolute;
+	top: 58%;
+	left: 17.5%;
+}
+
+#craft-block-2-token {
+	width: 5%;
+	position: absolute;
+	top: 58%;
+	left: 38.3%;
+}
+
+#craft-block-3-token {
+	width: 5%;
+	position: absolute;
+	top: 58%;
+	left: 59.5%;
+}
+
+#craft-block-4-token {
+	width: 5%;
+	position: absolute;
+	top: 58%;
+	left: 79.9%;
+}
+
+#craft-block-1-token-rewards {
+	position: absolute;
+	color: yellow;
+	font-size: 2.4vw;
+	top: 58%;
+	left: 23%;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+}
+
+#craft-block-2-token-rewards {
+	position: absolute;
+	color: yellow;
+	font-size: 2.4vw;
+	top: 58%;
+	left: 43.8%;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+}
+
+#craft-block-3-token-rewards {
+	position: absolute;
+	color: yellow;
+	font-size: 2.4vw;
+	top: 58%;
+	left: 64.6%;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+}
+
+#craft-block-4-token-rewards {
+	position: absolute;
+	color: yellow;
+	font-size: 2.4vw;
+	top: 58%;
+	left: 85.4%;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+}

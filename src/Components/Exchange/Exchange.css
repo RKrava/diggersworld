@@ -114,21 +114,21 @@
 	position: relative;
 }
 
-#exchange-background {
+.exchange-background {
 	width: 90%;
 }
 
 #exchange-header {
 	width: 27%;
 	position: absolute;
-	top: -50px;
+	top: -12%;
 	left: 36.5%;
 }
 
-#exchange-close {
-	width: 60px;
-	top: -30px;
-	right: 3%;
+.exchange-close {
+	width: 7%;
+	top: -8%;
+	right: 2%;
 	cursor: pointer;
 	position: absolute;
 }

@@ -435,3 +435,276 @@
 	left: 85.4%;
 	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
 }
+
+.craft-block-craft-cost-text {
+	position: absolute;
+	color: yellow;
+	font-size: 1.3vw;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+}
+
+#craft-block-1-craft-cost-text {
+	top: 65%;
+	left: 11.7%;
+}
+
+#craft-block-2-craft-cost-text {
+	top: 65%;
+	left: 32.5%;
+}
+
+#craft-block-3-craft-cost-text {
+	top: 65%;
+	left: 53.3%;
+}
+
+#craft-block-4-craft-cost-text {
+	top: 65%;
+	left: 74.1%;
+}
+
+.craft-block-craft-cost-craft-text {
+	position: absolute;
+	color: brown;
+	font-size: 1.2vw;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+}
+
+#craft-block-1-craft-cost-craft-text {
+	top: 71%;
+	left: 11.2%;
+}
+
+#craft-block-2-craft-cost-craft-text {
+	top: 71%;
+	left: 32%;
+}
+
+#craft-block-3-craft-cost-craft-text {
+	top: 71%;
+	left: 52.8%;
+}
+
+#craft-block-4-craft-cost-craft-text {
+	top: 71%;
+	left: 73.6%;
+}
+
+#craft-block-1-craft-cost-repair-text {
+	top: 71%;
+	left: 21.2%;
+}
+
+#craft-block-2-craft-cost-repair-text {
+	top: 71%;
+	left: 42%;
+}
+
+#craft-block-3-craft-cost-repair-text {
+	top: 71%;
+	left: 62.8%;
+}
+
+#craft-block-4-craft-cost-repair-text {
+	top: 71%;
+	left: 83.6%;
+}
+
+.craft-block-token-cost-craft {
+	width: 2.7%;
+	position: absolute;
+}
+
+#craft-block-1-token-cost-craft-1 {
+	top: 76%;
+	left: 11.1%;
+}
+
+#craft-block-2-token-cost-craft-1 {
+	top: 76%;
+	left: 31.9%;
+}
+
+#craft-block-3-token-cost-craft-1 {
+	top: 76%;
+	left: 52.7%;
+}
+
+#craft-block-4-token-cost-craft-1 {
+	top: 76%;
+	left: 73.5%;
+}
+
+.craft-block-craft-cost-craft-count-text {
+	position: absolute;
+	color: #ffffff;
+	font-size: 1.5vw;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+}
+
+#craft-block-1-craft-cost-craft-count-1 {
+	top: 76%;
+	left: 14.1%;
+}
+
+#craft-block-2-craft-cost-craft-count-1 {
+	top: 76%;
+	left: 34.9%;
+}
+
+#craft-block-3-craft-cost-craft-count-1 {
+	top: 76%;
+	left: 55.7%;
+}
+
+#craft-block-4-craft-cost-craft-count-1 {
+	top: 76%;
+	left: 76.5%;
+}
+
+
+#craft-block-1-token-cost-craft-2 {
+	top: 82.5%;
+	left: 11.1%;
+}
+
+#craft-block-2-token-cost-craft-2 {
+	top: 82.5%;
+	left: 31.9%;
+}
+
+#craft-block-3-token-cost-craft-2 {
+	top: 82.5%;
+	left: 52.7%;
+}
+
+#craft-block-4-token-cost-craft-2 {
+	top: 82.5%;
+	left: 73.5%;
+}
+
+#craft-block-1-craft-cost-craft-count-2 {
+	top: 82%;
+	left: 14.1%;
+}
+
+#craft-block-2-craft-cost-craft-count-2 {
+	top: 82%;
+	left: 34.9%;
+}
+
+#craft-block-3-craft-cost-craft-count-2 {
+	top: 82%;
+	left: 55.7%;
+}
+
+#craft-block-4-craft-cost-craft-count-2 {
+	top: 82%;
+	left: 76.5%;
+}
+
+#craft-block-1-token-cost-repair-1 {
+	top: 76%;
+	left: 21.1%;
+}
+
+#craft-block-2-token-cost-repair-1 {
+	top: 76%;
+	left: 41.9%;
+}
+
+#craft-block-3-token-cost-repair-1 {
+	top: 76%;
+	left: 62.7%;
+}
+
+#craft-block-4-token-cost-repair-1 {
+	top: 76%;
+	left: 83.5%;
+}
+
+#craft-block-1-craft-cost-repair-count-1 {
+	top: 76%;
+	left: 24.1%
+}
+
+#craft-block-2-craft-cost-repair-count-1 {
+	top: 76%;
+	left: 44.9%
+}
+
+#craft-block-3-craft-cost-repair-count-1 {
+	top: 76%;
+	left: 65.7%
+}
+
+#craft-block-4-craft-cost-repair-count-1 {
+	top: 76%;
+	left: 86.5%
+}
+
+#craft-block-1-token-cost-repair-2 {
+	top: 82.5%;
+	left: 21.1%;
+}
+
+#craft-block-2-token-cost-repair-2 {
+	top: 82.5%;
+	left: 41.9%;
+}
+
+#craft-block-3-token-cost-repair-2 {
+	top: 82.5%;
+	left: 62.7%;
+}
+
+#craft-block-4-token-cost-repair-2 {
+	top: 82.5%;
+	left: 83.5%;
+}
+
+#craft-block-1-craft-cost-repair-count-2 {
+	top: 82%;
+	left: 24.1%
+}
+
+#craft-block-2-craft-cost-repair-count-2 {
+	top: 82%;
+	left: 44.9%
+}
+
+#craft-block-3-craft-cost-repair-count-2 {
+	top: 82%;
+	left: 65.7%
+}
+
+#craft-block-4-craft-cost-repair-count-2 {
+	top: 82%;
+	left: 86.5%
+}
+
+.craft-block-craft-btn {
+	width: 14%;
+	position: absolute;
+	cursor: pointer;
+}
+
+#craft-block-1-craft-btn {
+	top: 90%;
+	left: 12%;
+}
+
+#craft-block-2-craft-btn {
+	top: 90%;
+	left: 32.8%;
+}
+
+#craft-block-3-craft-btn {
+	top: 90%;
+	left: 53.6%;
+}
+
+#craft-block-4-craft-btn {
+	top: 90%;
+	left: 74.4%;
+}

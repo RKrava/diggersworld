@@ -22,6 +22,7 @@ import withdrawIconImg from '../../img/withdroaw-icon.png'
 import availableTextImg from '../../img/available-text.png'
 import exchangeSubmitImg from '../../img/exchange-submit.png'
 import exchangeBackForTokenImg from '../../img/exchange-back-for-token.png'
+import withdrawPercentImg from '../../img/percent-bg.png'
 
 type ExchangePropsType = {
   active: boolean
@@ -116,17 +117,17 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className='exchange-header'>
-          <img id='exchange-background' src={exchangeBackgroundImg} alt='' />
+          <img className='exchange-background' src={exchangeBackgroundImg} alt='' />
           <img id='exchange-header' src={exchangeImg} alt='' />
-          <img id='exchange-close' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
+          <img className='exchange-close' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
           <img id='exchange-second-background' src={exchangeSecondBackgroundImg} alt='' />
           <img id='exchange-deposit-icon' src={depositIconImg} alt=''
                onClick={() => changeExchangeType('deposit')}
                className={
-                     isExchangeType('deposit')
-                         ? 'selected'
-                        : ''
-                    }/>
+                 isExchangeType('deposit')
+                   ? 'selected'
+                   : ''
+               } />
           <img id='exchange-withdraw-icon' src={withdrawIconImg} alt=''
                onClick={() => changeExchangeType('withdraw')}
                className={

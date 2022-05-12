@@ -1,5 +1,13 @@
-import { InventoryItemType, riskyAndDangerousMineEnum } from './types'
+import { InventoryItemType, riskyAndDangerousMineEnum, TemplateType } from './types'
 import { BalanceType } from '../redux/types'
+import craftBombC from '../img/craft/bomb_common.png'
+import craftBombE from '../img/craft/bomb_epic.png'
+import craftBombR from '../img/craft/bomb_rare.png'
+import craftHammerE from '../img/craft/hammer_epic.png'
+import craftHammerR from '../img/craft/hammer_rare.png'
+import craftPickC from '../img/craft/pick_common.png'
+import craftPickE from '../img/craft/pick_epic.png'
+import craftPickR from '../img/craft/pick_rare.png'
 
 const riskyDangerousEnumDescription: { [key: string]: string } = {
   'BURN': 'The tool has been burned',
@@ -91,3 +99,26 @@ export const getBalanceString = (balance: BalanceType | undefined): string => {
 }
 
 export const getStringFromUpperCase = (message: string) => (message?.slice(0, 1).toUpperCase() as string + message?.slice(1))
+
+export const getCraftImages = (template: TemplateType) => {
+  // debugger
+  switch (`${template.template_id}`) {
+    case '403093':
+      return craftBombC
+    case '403095':
+      return craftPickC
+    case '403096':
+      return craftHammerR
+    case '403097':
+      return craftHammerE
+    case '403098':
+      return craftPickE
+    case '403099':
+      return craftPickR
+    case '403102':
+      return craftBombE
+    case '403104':
+      return craftBombR
+  }
+}
+

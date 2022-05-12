@@ -7,6 +7,12 @@ import { getStakedListThunk, getUnStakedListThunk, stakeThunk, unStakeThunk } fr
 import { InventoryItemType } from '../types'
 import stakeImg from '../../img/stake.png'
 import unstakeImg from '../../img/Unstake.png'
+import exchangeCloseImg from '../../img/exchange-close.png'
+import inventoryImg from '../../img/inventory-title.png'
+import inventoryItemsBackground from '../../img/inventory_items_bg.png'
+import toolsTextImg from '../../img/text_tools.png'
+import availableTextImg from '../../img/text_available.png'
+import membershipTextImg from '../../img/text_membership.png'
 
 
 type InventoryPropsType = {
@@ -16,6 +22,8 @@ type InventoryPropsType = {
 
 const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
   const dispatch = useDispatch()
+
+  const [inventoryType, setInventoryType] = useState('tools')
   const stakedList = useSelector((state: RootState) => state.user.stakedList)
   const unStakedList = useSelector((state: RootState) => state.user.unStakedList)
   const [selectedItem, changeSelectedItem] = useState<InventoryItemType | null>(null)
@@ -50,12 +58,19 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
         }
         onClick={(e) => e.stopPropagation()}
       >
+        <img id='inventory-close' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
+        <img id='inventory-header' src={inventoryImg} alt='' />
+        <img id='inventory-items-stacked-background' src={inventoryItemsBackground} alt='' />
+        <img id='inventory-items-unstacked-background' src={inventoryItemsBackground} alt='' />
+        <img id='inventory-tools-icon' className={inventoryType === 'tools' ? 'selected' : ''} src={toolsTextImg} alt='' onClick={() => setInventoryType('tools')}/>
+        <img id='inventory-membership-icon' className={inventoryType === 'membership' ? 'selected' : ''} src={membershipTextImg} alt='' onClick={() => setInventoryType('membership')}/>
+        <img id='inventory-available-icon' src={availableTextImg} alt=''/>
         <div className='inventory-wrapper'>
           <div className='inventory-container'>
             <InventoryItemList
               setSelected={setSelected}
               type='staked'
-              items={stakedList}
+              items={stakedList.filter(sl => sl.mineable === (inventoryType === 'tools'))}
               selectedItem={selectedItem}
             />
             <InventoryItemList
@@ -65,7 +80,6 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
               selectedItem={selectedItem}
             />
           </div>
-          <div className='button-container'>
             <div className='unstake-button-container'>
               <img
                 src={unstakeImg}
@@ -86,7 +100,6 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
                 className='inventory-button stake-button'
               />
             </div>
-          </div>
         </div>
       </div>
     </div>

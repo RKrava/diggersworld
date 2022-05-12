@@ -2,6 +2,7 @@ import './Inventory.css'
 import React, { FC } from 'react'
 import InventoryItem from './InventoryItem'
 import { InventoryItemType } from '../types'
+import InventoryItemSocket from './InventoryItemSocket'
 
 type InventoryItemListPropsType = {
 	type: string
@@ -11,6 +12,17 @@ type InventoryItemListPropsType = {
 }
 
 const InventoryItemList: FC<InventoryItemListPropsType> = ({ type, items, setSelected, selectedItem }) => {
+	let sockets = []
+	let socketsNumber = items.length % 3 === 0 ? 0 : 3 - (items.length % 3)
+
+	if (items.length + socketsNumber < 9) {
+		socketsNumber = 9 - items.length
+	}
+
+	for (let i = 0; i < socketsNumber; i++) {
+		sockets.push(i)
+	}
+
 	return (
 	 <div
 		className={
@@ -19,7 +31,8 @@ const InventoryItemList: FC<InventoryItemListPropsType> = ({ type, items, setSel
 			 : 'inventory-container-list inventory-unstaked-list'
 		}
 	 >
-		 {items.map((item: any) => {
+		 {
+			 items.map((item: any) => {
 			 return (
 				<InventoryItem
 				 item={item}
@@ -29,7 +42,15 @@ const InventoryItemList: FC<InventoryItemListPropsType> = ({ type, items, setSel
 				 type={type}
 				/>
 			 )
-		 })}
+		 })
+		 }
+		 {
+			 sockets.map((item: any) => {
+				 return (
+					 <InventoryItemSocket key={item} left={type === 'staked'}/>
+				 )
+			 })
+		 }
 	 </div>
 	)
 }

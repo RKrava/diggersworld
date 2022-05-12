@@ -1,8 +1,14 @@
 import React, { FC, useState } from 'react'
 import LoginChoose from '../LoginChoose/LoginChoose'
 import './Login.css'
-import mainLogoImg from '../../img/diggersworld-logo.png'
+import startBack from '../../img/start_background.png'
+import { Form } from 'react-bootstrap'
 import loginImg from '../../img/login.png'
+import loginButtonImg from '../../img/start_login_btn.png'
+import welcomeTextImg from '../../img/welcome_text.png'
+import rpcTextImg from '../../img/start_rpc_text.png'
+import { chainsData } from '../LoginChoose/helpers'
+
 
 type LoginPropsType = {
   show: boolean
@@ -10,6 +16,8 @@ type LoginPropsType = {
 
 const Login: FC<LoginPropsType> = ({ show }) => {
   const [showLoginChoose, setShowLoginChoose] = useState(false)
+  const chains = chainsData
+  const [selectedChain, changeSelectedChain] = useState<{ chainId: string, nodeUrl: string } | {}>(chains[0])
 
   if (!show) {
     return null
@@ -19,9 +27,21 @@ const Login: FC<LoginPropsType> = ({ show }) => {
     <>
       <div className='login-container'>
         <div className='login-button-container'>
-          <img className='main-logo-img' src={mainLogoImg} alt='diggersworld-logo' />
-          <img src={loginImg} className='login-button'
-               onClick={() => setShowLoginChoose(!showLoginChoose)} />
+          <div className='start-container'>
+            <img className='main-logo-img' src={startBack} alt='background' />
+            <img className='welcome-text' src={welcomeTextImg} alt='Welcome' />
+            <img className='login-button' src={loginButtonImg} alt='login'  onClick={() => setShowLoginChoose(!showLoginChoose)} />
+            <img className='rpc-text' src={rpcTextImg} alt='login' />
+            <div className='select-container'>
+              <select className='login-select-input' defaultValue={chains[0].chainId} onChange={(e) => {
+                changeSelectedChain(chains.find(item => item.chainId === e.target.value) as any)
+              }} aria-label='Default select example'>
+                {chains.map((chain) => (
+                  <option key={chain.chainId} value={chain.chainId}>{chain.nodeUrl}</option>
+                ))}
+              </select>
+            </div>
+          </div>
         </div>
       </div>
       <LoginChoose

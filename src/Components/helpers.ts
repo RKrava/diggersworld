@@ -1,5 +1,19 @@
 import { InventoryItemType, riskyAndDangerousMineEnum } from './types'
 import { BalanceType } from '../redux/types'
+import inventoryBombC from '../img/inventory/bomb_common.png'
+import inventoryBombR from '../img/inventory/bomb_rare.png'
+import inventoryBombE from '../img/inventory/bomb_epic.png'
+import inventoryBombL from '../img/inventory/bomb_leg.png'
+import inventoryPickC from '../img/inventory/pick_common.png'
+import inventoryPickR from '../img/inventory/pick_rare.png'
+import inventoryPickE from '../img/inventory/pick_epic.png'
+import inventoryPickL from '../img/inventory/pick_leg.png'
+import inventoryHammerR from '../img/inventory/hammer_rare.png'
+import inventoryHammerE from '../img/inventory/hammer_epic.png'
+import inventoryHammerL from '../img/inventory/hammer_leg.png'
+import membershipStone from '../img/member_stone.png'
+import membershipGold from '../img/member_gold.png'
+import membershipRuby from '../img/member_ruby.png'
 
 const riskyDangerousEnumDescription: { [key: string]: string } = {
   'BURN': 'The tool has been burned',
@@ -11,9 +25,9 @@ const riskyDangerousEnumDescription: { [key: string]: string } = {
   'RECEIVE_4M': 'You have received tokens*4 without durability',
   'RECEIVE_FD': 'You have received tokens for full durability',
   'Nothing': 'Nothing happened',
-  'MEMBERSHIP1': '',
-  'MEMBERSHIP2': '',
-  'MEMBERSHIP3': ''
+  'MEMBERSHIP1': 'You have received stone membership',
+  'MEMBERSHIP2': 'You have received gold membership',
+  'MEMBERSHIP3': 'You have received ruby membership'
 }
 
 export const getBalanceTypeFromArray = (tokensNumber: Array<string>): BalanceType => {
@@ -91,3 +105,24 @@ export const getBalanceString = (balance: BalanceType | undefined): string => {
 }
 
 export const getStringFromUpperCase = (message: string) => (message?.slice(0, 1).toUpperCase() as string + message?.slice(1))
+
+export const getInventoryImg = (item: InventoryItemType) => {
+  switch (item.template_id)
+  {
+    case '403093': return inventoryBombC;
+    case '403095': return inventoryPickC;
+    case '403096': return inventoryHammerR;
+    case '403097': return inventoryHammerE;
+    case '403098': return inventoryPickE;
+    case '403099': return inventoryPickR;
+    case '403102': return inventoryBombE;
+    case '403104': return inventoryBombR;
+    case '417436': return inventoryBombL;
+    case '417437': return inventoryHammerL;
+    case '417438': return inventoryPickL;
+    case '417439': return membershipStone;
+    case '417440': return membershipGold;
+    case '417441': return membershipRuby;
+
+  }
+}

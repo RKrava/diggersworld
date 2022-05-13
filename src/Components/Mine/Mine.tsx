@@ -7,11 +7,9 @@ import { repairThunk, riskyAndDangerousMineThunk, safeMineThunk } from '../../re
 
 import { InventoryItemType, TemplateType } from '../types'
 
-import { formatTime, getStringFromUpperCase } from '../helpers'
+import { formatTime, getInventoryImg, getStringFromUpperCase } from '../helpers'
 
-import safeMineImg from '../../img/mine-old.png'
-import repairImg from '../../img/repair.png'
-import dangerousImg from '../../img/dangerous.png'
+
 import riskyImg from '../../img/risky.png'
 import yesImg from '../../img/yes.png'
 import noImg from '../../img/no.png'
@@ -21,7 +19,27 @@ import SulfPng from '../../img/sulf.png'
 import IronPng from '../../img/iron.png'
 import DiamondsPng from '../../img/diamonds.png'
 import { BalanceType } from '../../redux/types'
+import exchangeBackgroundImg from '../../img/exchange-background.png'
+import exchangeCloseImg from '../../img/exchange-close.png'
+import mineTitlePng from '../../img/mine/mine-title.png'
+import mineSecondBgPng from '../../img/mine/selected-item-pr-bg.png'
+import safeMineBtnImg from '../../img/mine/safe-btn.png'
+import safeMineDisabledBtnImg from '../../img/mine/safe-of-btn.png'
+import repairBtnImg from '../../img/mine/repair-btn.png'
+import repairDisabledBtnImg from '../../img/mine/repair-off-btn.png'
+import riskyMineBtnImg from '../../img/mine/risky-btn.png'
+import riskyMineDisabledBtnImg from '../../img/mine/risky-of-btn.png'
+import dangerousMineDisabledBtnImg from '../../img/mine/dangerous-off-btn.png'
+import dangerousMineBtnImg from '../../img/mine/dangerous-btn.png'
 
+import mineItemBgImg from '../../img/mine/item-bg.png'
+import selectBgImg from '../../img/mine/select-bg.png'
+import selectTitleTextImg from '../../img/mine/select-ttile.png'
+import timerBgImg from '../../img/mine/timer-bg.png'
+import watchImg from '../../img/mine/watch.png'
+import textDividerImg from '../../img/mine/text-divider.png'
+import timeToMineTextImg from '../../img/mine/time-to-mine.png'
+import { getRewards } from '../Craft/Craft'
 
 type MinePropsType = {
   active: boolean
@@ -88,15 +106,23 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
 
   const createStringWithImg = (balance: BalanceType | undefined) => {
     if (balance) {
+      let currentRow = 0
       return Object.entries(balance).map(entry => {
         if (entry[1] != 0) {
-          return <span key={entry[0]} style={{ marginLeft: '5px' }}>
-            {entry[1]}
-            <img style={{ width: '30px', margin: '-13px 0 0 3px' }}
-                 src={entry[0] === 'sulf' ? SulfPng :
-                   entry[0] === 'iron' ? IronPng : DiamondsPng}
-                 alt='' />
-          </span>
+          currentRow += 1
+          return (
+            <>
+              <img
+                id={`mine-repair-cost-token-${currentRow}`}
+                src={entry[0] === 'sulf' ? SulfPng :
+                  entry[0] === 'iron' ? IronPng : DiamondsPng}
+                alt='' />
+              <span
+                id={`mine-repair-cost-token-count-${currentRow}`}>
+              {entry[1]}
+             </span>
+            </>
+          )
         }
         return null
       })
@@ -156,111 +182,126 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
       <div
         className={
           active
-            ? 'modal-mine-container modal-container active'
-            : 'modal-mine-container modal-container'
+            ? 'modal-container-exchange active'
+            : 'modal-container-exchange'
         }
         onClick={(e) => e.stopPropagation()}
       >
-        <section className='vertical-carousel-container'>
-          {stakedList.map((item: InventoryItemType) => {
-            if (!item.mineable) {
-              return null
+        <div id='mine-container'>
+          <section className='vertical-carousel-container'>
+            {stakedList.map((item: InventoryItemType) => {
+              if (!item.mineable) {
+                return null
+              }
+
+              return (
+                <img
+                  key={item.id}
+                  src={getInventoryImg(item)}
+                  onClick={() => setSelected(item.id)}
+                  className={
+                    item.id === selectedItem?.id
+                      ? 'carousel__img--item active'
+                      : 'carousel__img--item'
+                  }
+                />
+              )
+            })}
+          </section>
+          <img className='exchange-background' src={exchangeBackgroundImg} alt='' />
+          <img id='mine-header' src={mineTitlePng} alt='' />
+          <img className='exchange-close' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
+          <img id='mine-second-block-bg-img' src={mineSecondBgPng} alt='' />
+          <img id='mine-select-bg' src={selectBgImg} alt='' />
+          <img id='mine-item-bg' src={mineItemBgImg} alt='' />
+          <img id='mine-select-title-text' src={selectTitleTextImg} alt='' />
+          <img id='mine-selected-item' src={getInventoryImg(selectedItem as InventoryItemType)} alt='' />
+          {createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id)))}
+          <span
+            className='mine-item-name-text'>
+            {getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.template_name as string)}
+            {/*&nbsp;*/}
+            {/*{userMembership?.isMember && (*/}
+            {/*  <span>*/}
+            {/*    {getHoursCount(selectedItem as InventoryItemType, userMembership.count + 1)}/{userMembership.count + 1}*/}
+            {/*  </span>*/}
+            {/*)}*/}
+          </span>
+          <img id='mine-timer-bg-img' src={timerBgImg} alt='' />
+          <img id='mine-time-to-mine-img' src={timeToMineTextImg} alt='' />
+          <span id='mine-timer-text'>
+            {formatTime(hours)}:{formatTime(minutes)}:{formatTime(seconds)}
+          </span>
+          <img id='mine-watch' src={watchImg} alt='' />
+
+          <span id='mine-text-rarity' className='mine-text-default'>
+            Rarity
+          </span>
+          <span id='mine-text-rarity-description' className='mine-text-description'>
+            {getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.rarity as string)}
+          </span>
+          <img id='mine-rarity-divider' className='mine-text-divider' src={textDividerImg} alt='' />
+
+          <span id='mine-text-durability' className='mine-text-default'>
+            Durability
+          </span>
+          <span id='mine-text-durability-description' className='mine-text-description'>
+           {selectedItem?.durability}
+          </span>
+          <img id='mine-durability-divider' className='mine-text-divider' src={textDividerImg} alt='' />
+
+          <span id='mine-text-type' className='mine-text-default'>
+            Type
+          </span>
+          <span id='mine-text-type-description' className='mine-text-description'>
+           {templates.find(t => t.template_id == selectedItem?.template_id)?.type === 'sulf' ? 'Sulfur' :
+             templates.find(t => t.template_id == selectedItem?.template_id)?.type === 'iron' ? 'Iron' : 'Diamond'}
+          </span>
+          <img id='mine-type-divider' className='mine-text-divider' src={textDividerImg} alt='' />
+
+          <span id='mine-rewards-text'>
+            Rewards:
+          </span>
+          <span id='mine-rewards-count'>
+            {getRewards(templates.find(t => t.template_id == selectedItem?.template_id)?.rewards)}
+          </span>
+          <img id={`mine-rewards-token`}
+               src={templates.find(t => t.template_id == selectedItem?.template_id)?.type === 'sulf' ?
+                 SulfPng : templates.find(t => t.template_id == selectedItem?.template_id)?.type === 'iron' ? IronPng : DiamondsPng}
+               alt='' />
+
+          <img id='mine-btn-safe'
+               onClick={() => {
+                 shouldBeDisabled && dispatch(safeMineThunk(selectedItem as InventoryItemType))
+               }} className={shouldBeDisabled ? 'mine-buttons' : 'mine-buttons disabled'}
+               srcSet={shouldBeDisabled ? safeMineBtnImg : safeMineDisabledBtnImg} alt='' />
+          <img id='mine-btn-risky' onClick={() => {
+            if (shouldBeDisabled) {
+              changeSureWithRiskyDangerous({
+                isShow: true,
+                functionToCall: riskyAndDangerousMineThunk(selectedItem as InventoryItemType, true),
+                text: 'Are you sure want to start risky mine?!'
+              })
             }
-
-            return (
-              <img
-                key={item.id}
-                src={item.imgLink}
-                onClick={() => setSelected(item.id)}
-                className={
-                  item.id === selectedItem?.id
-                    ? 'carousel__img--item active'
-                    : 'carousel__img--item'
-                }
-              />
-            )
-          })}
-        </section>
-        <div style={{ marginLeft: '50px' }}>
-          <div className='craft-main-place'>
-            <h2
-              className='text-tool-name'>{getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.template_name as string)}
-              &nbsp;
-              {userMembership?.isMember && (
-                <span>
-                  {getHoursCount(selectedItem as InventoryItemType, userMembership.count + 1)}/{userMembership.count + 1}
-                </span>
-              )}
-            </h2>
-            <div style={{ display: 'flex' }}>
-              <div style={{ marginLeft: '20px' }}>
-                <img srcSet={selectedItem?.imgLink} className='craft-main-img' />
-              </div>
-              <div style={{ margin: '10px 0 15px 20px' }}>
-                <p className='toolData'>
-                  Time to mine: &nbsp;<span>{formatTime(hours)}</span>:<span>{formatTime(minutes)}</span>:
-                  <span>{formatTime(seconds)}</span>
-                </p>
-                <p className='toolData'>Durability: {selectedItem?.durability}</p>
-                <p className='toolData'>Type: <img className='craft-mine-token'
-                                                   src={templates.find(t => t.template_id == selectedItem?.template_id)?.type === 'sulf' ? SulfPng :
-                                                     templates.find(t => t.template_id == selectedItem?.template_id)?.type === 'iron' ? IronPng : DiamondsPng}
-                                                   alt={'selectedTemplate?.type'} />
-                </p>
-                <p
-                  className='toolData'>Rarity:&nbsp;{getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.rarity as string)}</p>
-                <p
-                  className='toolData'>Rewards: {createStringWithImg(templates.find(t => t.template_id == selectedItem?.template_id)?.rewards)}</p>
-                {!allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id))) || []) && (
-                  <p className='toolData'>Repair
-                    cost: {createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id)))}</p>
-                )}
-              </div>
-            </div>
-            <div>
-              <div style={{ flexDirection: 'row', justifyContent: 'center' }}>
-                <img
-                  src={safeMineImg}
-                  className={shouldBeDisabled ? 'mine-control-button' : 'mine-control-button disabled'}
-                  onClick={() => {
-                    shouldBeDisabled && dispatch(safeMineThunk(selectedItem as InventoryItemType))
-                  }}
-                />
-                <img src={riskyImg}
-                     className={shouldBeDisabled ? 'mine-control-button' : 'mine-control-button disabled'}
-                     onClick={() => {
-                       if (shouldBeDisabled) {
-                         changeSureWithRiskyDangerous({
-                           isShow: true,
-                           functionToCall: riskyAndDangerousMineThunk(selectedItem as InventoryItemType, true),
-                           text: 'Are you sure want to start risky mine?!'
-                         })
-                       }
-                     }}
-                />
-                <img src={dangerousImg}
-                     className={shouldBeDisabled ? 'mine-control-button' : 'mine-control-button disabled'}
-                     onClick={() => {
-                       if (shouldBeDisabled) {
-                         changeSureWithRiskyDangerous({
-                           isShow: true,
-                           functionToCall: riskyAndDangerousMineThunk(selectedItem as InventoryItemType, false),
-                           text: 'Are you sure want to start dangerous mine?!'
-                         })
-                       }
-
-                     }}
-                />
-              </div>
-              <div>
-                <img
-                  src={repairImg}
-                  className='mine-control-button'
-                  onClick={() => dispatch(repairThunk(selectedItem as InventoryItemType))}
-                />
-              </div>
-            </div>
-          </div>
+          }} className={shouldBeDisabled ? 'mine-buttons' : 'mine-buttons disabled'}
+               src={shouldBeDisabled ? riskyMineBtnImg : riskyMineDisabledBtnImg} alt='' />
+          <img id='mine-btn-dangerous' onClick={() => {
+            if (shouldBeDisabled) {
+              changeSureWithRiskyDangerous({
+                isShow: true,
+                functionToCall: riskyAndDangerousMineThunk(selectedItem as InventoryItemType, false),
+                text: 'Are you sure want to start dangerous mine?!'
+              })
+            }
+          }} className={shouldBeDisabled ? 'mine-buttons' : 'mine-buttons disabled'}
+               src={shouldBeDisabled ? dangerousMineBtnImg : dangerousMineDisabledBtnImg}
+               alt='' />
+          <img
+            srcSet={!allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id))) || []) ? repairBtnImg : repairDisabledBtnImg}
+            className='mine-buttons'
+            id='mine-btn-repair'
+            onClick={() => dispatch(repairThunk(selectedItem as InventoryItemType))}
+          />
         </div>
       </div>
     </div>

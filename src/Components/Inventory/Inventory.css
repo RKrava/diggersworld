@@ -1,67 +1,67 @@
 .inventory-container-list {
-    height: 27vw;
-    width: 36.8%;
-    display: grid;
-    overflow-y: scroll;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-auto-rows: 0.25fr;
-    position: absolute;
-    top: 20%;
+	height: 27vw;
+	width: 36.8%;
+	display: grid;
+	overflow-y: scroll;
+	grid-template-columns: 1fr 1fr 1fr;
+	grid-auto-rows: 0.25fr;
+	position: absolute;
+	top: 20%;
 }
 
 .inventory-unstaked-list {
-    right: 11%;
+	right: 11%;
 }
 
 .inventory-staked-list {
-    left: 11%;
+	left: 11%;
 }
 
 .inventory-wrapper {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    position: absolute;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	position: absolute;
 }
 
 .modal-inventory-container {
-    margin-top: 40px;
-    background-size: contain;
-    transform: scale(0.5);
-    transition: 0.4s all;
-    position: relative;
-    width: 80%;
-    height: 80%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
+	margin-top: 40px;
+	background-size: contain;
+	transform: scale(0.5);
+	transition: 0.4s all;
+	position: relative;
+	width: 80%;
+	height: 80%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
 }
 
 .modal-inventory-container.active {
-    transform: scale(1);
+	transform: scale(1);
 }
 
 
 .inventory-container {
-    width: 100%;
-    display: flex;
+	width: 100%;
+	display: flex;
 }
 
 .button-container {
-    width: 100%;
-    margin-top: 1%;
-    display: flex;
+	width: 100%;
+	margin-top: 1%;
+	display: flex;
 }
 
 .inventory-button {
-    width: 100%;
-    cursor: pointer;
-    transition: 0.4s all;
+	width: 100%;
+	cursor: pointer;
+	transition: 0.4s all;
 }
 
 .inventory-button:hover {
-    transform: scale(1.1);
+	transform: scale(1.1);
 }
 
 .stake-button {
@@ -71,127 +71,127 @@
 }
 
 .inventory-item-img {
-    width: 90%;
-    height: 90%;
+	width: 100%;
+	height: 100%;
+	padding: 2% 4% 3% 4%;
 }
 
 .inventory-item {
-    margin: 3%;
 }
 
 .inventory-item.selected {
-    background-image: url("/src/img/selected_border.png");
-    background-size: 100% 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+	background-image: url("/src/img/selected_border.png");
+	background-size: 100% 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 }
 
 .inventory-item:hover {
-    filter: brightness(1.2);
+	filter: brightness(1.2);
 }
 
 ::-webkit-scrollbar {
-    width: 7px;
-    border-radius: 10px;
+	width: 7px;
+	border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb {
-    border-radius: 10px;
-    -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
-    background-color: #555;
+	border-radius: 10px;
+	-webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, .3);
+	background-color: #555;
 }
 
 ::-webkit-scrollbar-track {
-    background-image: url("/src/img/scroll_bg.png");
-    background-size: 100% 100%;
+	background-image: url("/src/img/scroll_bg.png");
+	background-size: 100% 100%;
 }
 
 .unstake-button-container {
-    position: absolute;
-    bottom: -3%;
-    left: 19%;
-    width: 19%;
+	position: absolute;
+	bottom: -3%;
+	left: 19%;
+	width: 19%;
 }
 
 .stake-button-container {
-    right: 22%;
-    position: absolute;
-    bottom: -3%;
-    width: 16%;
+	right: 22%;
+	position: absolute;
+	bottom: -3%;
+	width: 16%;
 }
 
 #inventory-close {
-    width: 7%;
-    top: -8%;
-    right: 2%;
-    cursor: pointer;
-    position: absolute;
+	width: 7%;
+	top: -8%;
+	right: 2%;
+	cursor: pointer;
+	position: absolute;
 }
 
 #inventory-header {
-    width: 27%;
-    position: absolute;
-    top: -10%;
-    left: 36.5%;
+	width: 27%;
+	position: absolute;
+	top: -10%;
+	left: 36.5%;
 }
 
 #inventory-items-stacked-background {
-    width: 39%;
-    position: absolute;
-    top: 17%;
-    left: 10%;
-    height: 29vw;
+	width: 39%;
+	position: absolute;
+	top: 17%;
+	left: 10%;
+	height: 29vw;
 }
 
 #inventory-items-unstacked-background {
-    width: 39%;
-    position: absolute;
-    top: 17%;
-    right: 10%;
-    height: 29vw;
+	width: 39%;
+	position: absolute;
+	top: 17%;
+	right: 10%;
+	height: 29vw;
 }
 
 #inventory-tools-icon {
-    width: 13%;
-    position: absolute;
-    cursor: pointer;
-    left: 10%;
-    top: 9%;
-    filter: brightness(0.8);
+	width: 13%;
+	position: absolute;
+	cursor: pointer;
+	left: 10%;
+	top: 9%;
+	filter: brightness(0.8);
 }
 
 #inventory-membership-icon {
-    width: 17%;
-    position: absolute;
-    cursor: pointer;
-    left: 24%;
-    top: 8.8%;
-    filter: brightness(0.8);
+	width: 17%;
+	position: absolute;
+	cursor: pointer;
+	left: 24%;
+	top: 8.8%;
+	filter: brightness(0.8);
 }
 
 #inventory-tools-icon.selected {
-    filter: brightness(1);
+	filter: brightness(1);
 }
 
 #inventory-membership-icon.selected {
-    filter: brightness(1);
+	filter: brightness(1);
 }
 
 #inventory-available-icon {
-    width: 13.5%;
-    position: absolute;
-    cursor: pointer;
-    right: 35.5%;
-    top: 8.7%;
+	width: 13.5%;
+	position: absolute;
+	cursor: pointer;
+	right: 35.5%;
+	top: 8.7%;
 }
 
 .inventory-main-container {
-    position: relative;
-    display: flex;
-    justify-content: center;
+	position: relative;
+	display: flex;
+	justify-content: center;
 }
 
 #inventory-background {
-    width: 90%;
+	width: 90%;
 }

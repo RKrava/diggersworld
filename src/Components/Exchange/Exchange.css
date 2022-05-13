@@ -38,7 +38,6 @@
 
 .exchange-header {
 	width: 100%;
-	margin-bottom: 5%;
 }
 
 .exchange-navbar {
@@ -114,18 +113,18 @@
 	position: relative;
 }
 
-#exchange-background {
+.exchange-background {
 	width: 90%;
 }
 
 #exchange-header {
 	width: 27%;
 	position: absolute;
-	top: -50px;
+	top: -12%;
 	left: 36.5%;
 }
 
-#exchange-close {
+.exchange-close {
 	width: 7%;
 	top: -8%;
 	right: 2%;
@@ -145,12 +144,12 @@
 	position: absolute;
 	cursor: pointer;
 	left: 12.5%;
-	top: 9.6%;
+	top: 9.2%;
 	filter: brightness(0.8);
 }
 
 #exchange-deposit-icon.selected {
-	filter: brightness(1);
+	filter: brightness(1.4);
 }
 
 #exchange-withdraw-icon {
@@ -172,60 +171,82 @@
 	top: 22%;
 }
 
-#sulfur-block {
+.exchange-token-img {
 	position: absolute;
-	display: flex;
-	top: 29%;
-	left: 15%;
-	width: 70%;
-	border-radius: 5px;
+	width: 8%;
 }
 
-.exchange-image-block {
-	width: 15%;
-	text-align: start;
-	margin-left: 2%;
+#sulfur-image {
+	top: 27%;
+	left: 16%;
 }
 
-.exchange-image-block img {
-	width: 80%;
+#iron-image {
+	top: 45.5%;
+	left: 16%;
 }
 
-.exchange-token-name-block {
-	text-align: start;
-	width: 30%;
-	font-size: 28px;
+#diamonds-image {
+	top: 62.5%;
+	left: 16%;
+}
+
+.exchange-token-name {
+	position: absolute;
+	font-size: 2.5vw;
 	color: #F9D306;
-	margin: auto 0;
 	text-shadow: #402110 1px 1px 0, #402110 -1px -1px 0, #402110 -1px 1px 0, #402110 1px -1px 0;
 }
 
-.exchange-token-count-block {
-	width: 45%;
-	font-size: 28px;
-	text-align: start;
-	padding-left: 8%;
+#sulfur-name {
+	top: 30.5%;
+	left: 25%;
+}
+
+#iron-name {
+	top: 47.5%;
+	left: 25%;
+}
+
+#diamonds-name {
+	top: 64.5%;
+	left: 25%;
+}
+
+.exchange-token-count {
+	font-size: 2.5vw;
+	position: absolute;
 	color: #ffffff;
-	margin: auto 0;
+	width: 15%;
 	text-shadow: #402110 1px 1px 0,
 	#402110 -1px -1px 0,
 	#402110 -1px 1px 0,
 	#402110 1px -1px 0;
 }
 
-.exchange-token-input-block {
-	text-align: left;
-	margin: auto 0;
+#sulfur-token-count {
+	top: 30.5%;
+	left: 42%;
 }
 
-.exchange-token-input-block input {
-	width: 80%;
-	height: 55px;
+#iron-token-count {
+	top: 47.5%;
+	left: 42%;
+}
+
+#diamonds-token-count {
+	top: 64.5%;
+	left: 42%;
+}
+
+.exchange-token-input {
+	width: 18%;
+	height: 12%;
+	position: absolute;
 	text-align: center;
 	background-color: #FEDAA0;
 	caret-color: #000000;
-	padding: 5px;
-	font-size: 20px;
+	font-size: 2.5vw;
 	color: #F5CE19;
 	border: none;
 	text-shadow: #402110 1px 1px 0,
@@ -234,31 +255,27 @@
 	#402110 1px -1px 0;
 }
 
-.exchange-token-input-block input::-webkit-outer-spin-button,
-.exchange-token-input-block input::-webkit-inner-spin-button {
+#sulfur-token-input {
+	top: 29.5%;
+	left: 65%;
+}
+
+#iron-token-input {
+	top: 46.5%;
+	left: 65%;
+}
+
+#diamonds-token-input {
+	top: 63.5%;
+	left: 65%;
+}
+
+.exchange-token-input::-webkit-outer-spin-button,
+.exchange-token-input::-webkit-inner-spin-button {
 	-webkit-appearance: none;
 	margin: 0;
 }
 
-#iron-block {
-	position: absolute;
-	display: flex;
-	padding: 5px 0;
-	top: 46%;
-	left: 15%;
-	width: 70%;
-	border-radius: 5px;
-}
-
-#diamonds-block {
-	position: absolute;
-	display: flex;
-	padding: 5px 0;
-	top: 63%;
-	left: 15%;
-	width: 70%;
-	border-radius: 5px;
-}
 
 #exchange-submit {
 	width: 20%;
@@ -290,4 +307,33 @@
 	height: 16%;
 	left: 15%;
 	top: 62%;
+}
+
+#exchange-fee-bg {
+	position: absolute;
+	width: 18%;
+	right: 17.5%;
+	top: 0;
+}
+
+#exchange-fee-text {
+	position: absolute;
+	width: 6%;
+	right: 27.5%;
+	top: 3.5%;
+}
+
+#exchange-withdraw-rope {
+	position: absolute;
+	width: 6%;
+	right: 13.3%;
+	top: 6.5%;
+}
+
+#exchange-withdraw-fee {
+	color: #ffffff;
+	font-size: 2vw;
+	position: absolute;
+	right: 21%;
+	top: 3.8%;
 }

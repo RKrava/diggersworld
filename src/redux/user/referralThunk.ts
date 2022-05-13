@@ -35,7 +35,7 @@ export const confirmReferralThunk =
         sendTransaction(userData, action)
           .catch((error: any) => {
             if (error.code !== 'E_CANCEL') {
-              const errorMessage = 'Could not connect referral account'
+              const errorMessage = 'Could not connect referral account. Please reload the page'
               dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
             }
             dispatch(setLoading(false))
@@ -43,7 +43,7 @@ export const confirmReferralThunk =
           })
       } catch (error) {
         dispatch(setLoading(false))
-        const errorMessage = 'Could not connect referral account'
+        const errorMessage = 'Could not connect referral account. Please reload the page'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
     }

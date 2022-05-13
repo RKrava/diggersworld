@@ -25,7 +25,7 @@ export const getStakedListThunk =
 
       dispatch(setStakedList(stakedList))
     } catch (error) {
-      const errorMessage = 'Unable to load staked list'
+      const errorMessage = 'Unable to load staked list. Please reload the page'
       dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
     }
   }
@@ -39,7 +39,7 @@ export const getUnStakedListThunk =
 
       dispatch(setUnStakedList(unStakedList))
     } catch (error) {
-      const errorMessage = 'Unable to load unstaked list'
+      const errorMessage = 'Unable to load unstaked list. Please reload the page'
       dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
     }
   }
@@ -91,7 +91,6 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
 
         dispatch(setStakedList(newStakedList))
         dispatch(setUnStakedList(newUnStakedList))
-        dispatch(setMessage({ type: MessageEnum.success, text: 'Stake successful!' }))
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
       }
@@ -107,7 +106,7 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
       })
   } catch (error) {
     dispatch(setLoading(false))
-    const errorMessage = 'Stake error'
+    const errorMessage = 'Stake error. Please reload the page'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }
@@ -160,7 +159,6 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
 
         dispatch(setStakedList(newStakedList))
         dispatch(setUnStakedList(newUnStakedList))
-        dispatch(setMessage({ type: MessageEnum.success, text: 'Unstake successful!' }))
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
       }
@@ -177,7 +175,7 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
       })
   } catch (error) {
     dispatch(setLoading(false))
-    const errorMessage = 'Unstake error'
+    const errorMessage = 'Unstake error. Please reload the page'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }

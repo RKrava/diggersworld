@@ -191,7 +191,8 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
                   id={`craft-block-${rightIndex}-craft-btn`}
                   className='craft-block-craft-btn'
                   src={craftBtnImg}
-                  alt='' />
+                  alt=''
+                  style={window.innerHeight < 370 ? {top: '85%'} : {}}/>
               </div>
             )
           })}

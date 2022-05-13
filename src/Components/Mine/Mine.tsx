@@ -274,7 +274,8 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                onClick={() => {
                  shouldBeDisabled && dispatch(safeMineThunk(selectedItem as InventoryItemType))
                }} className={shouldBeDisabled ? 'mine-buttons' : 'mine-buttons disabled'}
-               srcSet={shouldBeDisabled ? safeMineBtnImg : safeMineDisabledBtnImg} alt='' />
+               srcSet={shouldBeDisabled ? safeMineBtnImg : safeMineDisabledBtnImg} alt=''
+               style={window.innerHeight < 370 ? {top: '80%'} : {}}/>
           <img id='mine-btn-risky' onClick={() => {
             if (shouldBeDisabled) {
               changeSureWithRiskyDangerous({
@@ -284,7 +285,8 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
               })
             }
           }} className={shouldBeDisabled ? 'mine-buttons' : 'mine-buttons disabled'}
-               src={shouldBeDisabled ? riskyMineBtnImg : riskyMineDisabledBtnImg} alt='' />
+               src={shouldBeDisabled ? riskyMineBtnImg : riskyMineDisabledBtnImg} alt=''
+               style={window.innerHeight < 370 ? {top: '80%'} : {}} />
           <img id='mine-btn-dangerous' onClick={() => {
             if (shouldBeDisabled) {
               changeSureWithRiskyDangerous({
@@ -295,7 +297,8 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
             }
           }} className={shouldBeDisabled ? 'mine-buttons' : 'mine-buttons disabled'}
                src={shouldBeDisabled ? dangerousMineBtnImg : dangerousMineDisabledBtnImg}
-               alt='' />
+               alt=''
+               style={window.innerHeight < 370 ? {top: '80%'} : {}}/>
           <img
             srcSet={!allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id))) || []) ? repairBtnImg : repairDisabledBtnImg}
             className='mine-buttons'

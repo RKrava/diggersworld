@@ -19,6 +19,9 @@ import withdrawIconImg from '../../img/withdroaw-icon.png'
 import availableTextImg from '../../img/available-text.png'
 import exchangeSubmitImg from '../../img/exchange-submit.png'
 import exchangeBackForTokenImg from '../../img/exchange-back-for-token.png'
+import feeBgImg from '../../img/exchange/fee-bg.png'
+import feeTextImg from '../../img/exchange/fee.png'
+import ropeImg from '../../img/exchange/rope.png'
 
 type ExchangePropsType = {
   active: boolean
@@ -113,17 +116,17 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className='exchange-header'>
-          <img id='exchange-background' src={exchangeBackgroundImg} alt='' />
+          <img className='exchange-background' src={exchangeBackgroundImg} alt='' />
           <img id='exchange-header' src={exchangeImg} alt='' />
-          <img id='exchange-close' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
+          <img className='exchange-close' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
           <img id='exchange-second-background' src={exchangeSecondBackgroundImg} alt='' />
           <img id='exchange-deposit-icon' src={depositIconImg} alt=''
                onClick={() => changeExchangeType('deposit')}
                className={
-                     isExchangeType('deposit')
-                         ? 'selected'
-                        : ''
-                    }/>
+                 isExchangeType('deposit')
+                   ? 'selected'
+                   : ''
+               } />
           <img id='exchange-withdraw-icon' src={withdrawIconImg} alt=''
                onClick={() => changeExchangeType('withdraw')}
                className={
@@ -133,67 +136,72 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
                } />
           <img id='available-text' src={availableTextImg} alt='' />
           <img id='sulfur-background-icon' src={exchangeBackForTokenImg} alt='' />
+
           <div id='sulfur-block'>
-            <div className='exchange-image-block'>
-              <img src={SulfPng} alt='' />
-            </div>
-            <div className='exchange-token-name-block'>
+            <img id='sulfur-image' className='exchange-token-img' src={SulfPng} alt='' />
+            <span id='sulfur-name' className='exchange-token-name'>
               Sulfur:
-            </div>
-            <div className='exchange-token-count-block'>
+            </span>
+            <span id='sulfur-token-count' className='exchange-token-count'>
               {exchangeFormToken(ExchangeTypeEnum.deposit, BalanceEnum.sulf)}
-            </div>
-            <div className='exchange-token-input-block'>
-              <input
-                type='number'
-                name={BalanceEnum.sulf}
-                value={tokens.sulf}
-                onChange={tokenHandleChange}
-              />
-            </div>
+            </span>
+            <input
+              id='sulfur-token-input'
+              className='exchange-token-input'
+              type='number'
+              name={BalanceEnum.sulf}
+              value={tokens.sulf}
+              onChange={tokenHandleChange}
+            />
           </div>
 
           <img id='iron-background-icon' src={exchangeBackForTokenImg} alt='' />
-          <div id='iron-block'>
-            <div className='exchange-image-block'>
-              <img src={IronPng} alt='' />
-            </div>
-            <div className='exchange-token-name-block'>
+          <div>
+            <img id='iron-image' className='exchange-token-img' src={IronPng} alt='' />
+            <span id='iron-name' className='exchange-token-name'>
               Iron:
-            </div>
-            <div className='exchange-token-count-block'>
+            </span>
+            <span id='iron-token-count' className='exchange-token-count'>
               {exchangeFormToken(ExchangeTypeEnum.deposit, BalanceEnum.iron)}
-            </div>
-            <div className='exchange-token-input-block'>
-              <input
-                type='number'
-                name={BalanceEnum.iron}
-                value={tokens.iron}
-                onChange={tokenHandleChange}
-              />
-            </div>
+            </span>
+            <input
+              id='iron-token-input'
+              className='exchange-token-input'
+              type='number'
+              name={BalanceEnum.iron}
+              value={tokens.iron}
+              onChange={tokenHandleChange}
+            />
           </div>
 
           <img id='diamonds-background-icon' src={exchangeBackForTokenImg} alt='' />
-          <div id='diamonds-block'>
-            <div className='exchange-image-block'>
-              <img src={DiamondsPng} alt='' />
-            </div>
-            <div className='exchange-token-name-block'>
+          <div>
+            <img id='diamonds-image' className='exchange-token-img' src={DiamondsPng} alt='' />
+            <span id='diamonds-name' className='exchange-token-name'>
               Diamonds:
-            </div>
-            <div className='exchange-token-count-block'>
+            </span>
+            <span id='diamonds-token-count' className='exchange-token-count'>
               {exchangeFormToken(ExchangeTypeEnum.deposit, BalanceEnum.diamond)}
-            </div>
-            <div className='exchange-token-input-block'>
-              <input
-                type='number'
-                name={BalanceEnum.diamond}
-                value={tokens.diamond}
-                onChange={tokenHandleChange}
-              />
-            </div>
+            </span>
+            <input
+              id='diamonds-token-input'
+              className='exchange-token-input'
+              type='number'
+              name={BalanceEnum.diamond}
+              value={tokens.diamond}
+              onChange={tokenHandleChange}
+            />
           </div>
+          {exchangeType === 'withdraw' && (
+            <>
+              <img id='exchange-fee-bg' src={feeBgImg} alt='' />
+              <img id='exchange-fee-text' src={feeTextImg} alt='' />
+              <img id='exchange-withdraw-rope' src={ropeImg} alt='' />
+              <span id='exchange-withdraw-fee'>
+                {feePercent}%
+              </span>
+            </>
+          )}
           <img
             id='exchange-submit'
             src={exchangeSubmitImg}
@@ -201,100 +209,6 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
             onClick={() => submitExchange()}
           />
         </div>
-        <div>
-        </div>
-        {/*<div className='exchange-header'>*/}
-        {/*  <div className='exchange-navbar'>*/}
-        {/*    <div*/}
-        {/*      onClick={() => changeExchangeType('deposit')}*/}
-        {/*      className={*/}
-        {/*        isExchangeType('deposit')*/}
-        {/*          ? 'exchange-navbar--item deposit selected'*/}
-        {/*          : 'exchange-navbar--item deposit'*/}
-        {/*      }*/}
-        {/*    >*/}
-        {/*      <img src={depositImg} className='deposit-img' />*/}
-        {/*    </div>*/}
-        {/*    <div*/}
-        {/*      onClick={() => changeExchangeType('withdraw')}*/}
-        {/*      className={*/}
-        {/*        isExchangeType('withdraw')*/}
-        {/*          ? 'exchange-navbar--item selected'*/}
-        {/*          : 'exchange-navbar--item'*/}
-        {/*      }*/}
-        {/*    >*/}
-        {/*      <img src={withdrawImg} className='withdraw-img' />*/}
-        {/*    </div>*/}
-        {/*  </div>*/}
-        {/*</div>*/}
-        {/*<div className='exchange-form-container'>*/}
-        {/*  <div className='tokens-form'>*/}
-        {/*    <InputGroup className='mb-3'>*/}
-        {/*      <InputGroup.Text className='exchange-form-token-number'>*/}
-        {/*        <img className='token-exchange-img' src={SulfPng} alt='sulfur' />*/}
-        {/*      </InputGroup.Text>*/}
-        {/*      <FormControl*/}
-        {/*        name={BalanceEnum.sulf}*/}
-        {/*        onChange={tokenHandleChange}*/}
-        {/*        value={tokens.sulf}*/}
-        {/*        type='number'*/}
-        {/*        aria-label='Sulfur amount'*/}
-        {/*      />*/}
-        {/*      <InputGroup.Text className='exchange-form-token-available'>*/}
-        {/*        {exchangeFormToken(ExchangeTypeEnum.deposit, BalanceEnum.sulf)}*/}
-        {/*      </InputGroup.Text>*/}
-        {/*    </InputGroup>*/}
-
-        {/*    <InputGroup className='mb-3'>*/}
-        {/*      <InputGroup.Text className='exchange-form-token-number'>*/}
-        {/*        <img className='token-exchange-img' src={IronPng} alt='sulfur' />*/}
-        {/*      </InputGroup.Text>*/}
-        {/*      <FormControl*/}
-        {/*        name={BalanceEnum.iron}*/}
-        {/*        onChange={tokenHandleChange}*/}
-        {/*        value={tokens.iron}*/}
-        {/*        type='number'*/}
-        {/*        aria-label='Iron amount'*/}
-        {/*      />*/}
-        {/*      <InputGroup.Text className='exchange-form-token-available'>*/}
-        {/*        {exchangeFormToken(ExchangeTypeEnum.deposit, BalanceEnum.iron)}*/}
-        {/*      </InputGroup.Text>*/}
-        {/*    </InputGroup>*/}
-
-        {/*    <InputGroup className='mb-3'>*/}
-        {/*      <InputGroup.Text className='exchange-form-token-number'>*/}
-        {/*        <img className='token-exchange-img' src={DiamondsPng} alt='sulfur' />*/}
-        {/*      </InputGroup.Text>*/}
-        {/*      <FormControl*/}
-        {/*        name={BalanceEnum.diamond}*/}
-        {/*        onChange={tokenHandleChange}*/}
-        {/*        value={tokens.diamond}*/}
-        {/*        type='number'*/}
-        {/*        aria-label='Diamond amount'*/}
-        {/*      />*/}
-        {/*      <InputGroup.Text className='exchange-form-token-available'>*/}
-        {/*        {exchangeFormToken(ExchangeTypeEnum.deposit, BalanceEnum.diamond)}*/}
-        {/*      </InputGroup.Text>*/}
-        {/*    </InputGroup>*/}
-        {/*  </div>*/}
-        {/*  <p*/}
-        {/*    className={*/}
-        {/*      isExchangeType('withdraw')*/}
-        {/*        ? 'echange-fee-percent'*/}
-        {/*        : 'echange-fee-percent hide'*/}
-        {/*    }*/}
-        {/*  >*/}
-        {/*    Fee:*/}
-        {/*    {feePercent}*/}
-        {/*  </p>*/}
-        {/*  <div className='exchange-buttons-container'>*/}
-        {/*    <img*/}
-        {/*      src={submitImg}*/}
-        {/*      onClick={() => submitExchange()}*/}
-        {/*      className='exchange-button'*/}
-        {/*    />*/}
-        {/*  </div>*/}
-        {/*</div>*/}
       </div>
     </div>
   )

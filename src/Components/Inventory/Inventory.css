@@ -1,6 +1,6 @@
 .inventory-container-list {
-    height: 437px;
-    width: 44.8%;
+    height: 27vw;
+    width: 36.8%;
     display: grid;
     overflow-y: scroll;
     grid-template-columns: 1fr 1fr 1fr;
@@ -10,11 +10,11 @@
 }
 
 .inventory-unstaked-list {
-    right: 5%;
+    right: 11%;
 }
 
 .inventory-staked-list {
-    left: 5%;
+    left: 11%;
 }
 
 .inventory-wrapper {
@@ -30,8 +30,8 @@
     transform: scale(0.5);
     transition: 0.4s all;
     position: relative;
-    width: 90%;
-    height: 90%;
+    width: 80%;
+    height: 80%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -109,15 +109,15 @@
 
 .unstake-button-container {
     position: absolute;
-    bottom: 0;
-    left: 15%;
+    bottom: -3%;
+    left: 19%;
     width: 19%;
 }
 
 .stake-button-container {
-    right: 20%;
+    right: 22%;
     position: absolute;
-    bottom: 0;
+    bottom: -3%;
     width: 16%;
 }
 
@@ -141,7 +141,7 @@
     position: absolute;
     top: 17%;
     left: 10%;
-    height: 33vw;
+    height: 29vw;
 }
 
 #inventory-items-unstacked-background {
@@ -149,7 +149,7 @@
     position: absolute;
     top: 17%;
     right: 10%;
-    height: 33vw;
+    height: 29vw;
 }
 
 #inventory-tools-icon {

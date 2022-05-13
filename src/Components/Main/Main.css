@@ -172,3 +172,106 @@ h4 {
 	opacity: 0.7;
 	pointer-events: none;
 }
+
+.main-header-container {
+	position: relative;
+	width: 100%;
+	height: 15vw;
+}
+
+.main-block-bg {
+	width: 17%;
+	position: absolute;
+}
+
+#main-avatar-bg {
+	top: 15%;
+	left: 2%;
+}
+
+#main-avatar-img {
+	width: 3%;
+	position: absolute;
+	top: 17.8%;
+	left: 2.5%;
+}
+
+#main-account-name {
+	position: absolute;
+	top: 19.8%;
+	color: #ffffff;
+	font-size: 1.7vw;
+	left: 6%;
+	text-shadow: #402110 2px 2px 0,
+	#402110 -2px -2px 0,
+	#402110 -2px 2px 0,
+	#402110 2px -2px 0;
+}
+
+#main-sulfur-bg {
+	top: 15%;
+	left: 32%;
+}
+
+#main-iron-bg {
+	top: 15%;
+	left: 52%;
+}
+
+#main-diamonds-bg {
+	top: 15%;
+	left: 72%;
+}
+
+#main-plus-token {
+	width: 4%;
+	position: absolute;
+	top: 15%;
+	right: 4%;
+	cursor: pointer;
+}
+
+.main-token-img {
+	width: 7.5%;
+	position: absolute;
+}
+
+#main-token-sulfur-img {
+	top: -2%;
+	left: 30%;
+}
+
+#main-token-iron-img {
+	top: 4%;
+	left: 50%;
+}
+
+#main-token-diamonds-img {
+	top: 5%;
+	left: 70%;
+}
+
+.main-token-count {
+	position: absolute;
+	color: #ffffff;
+	font-size: 1.5vw;
+	width: 10%;
+	text-align: center;
+	text-shadow: #402110 2px 2px 0,
+	#402110 -2px -2px 0,
+	#402110 -2px 2px 0,
+	#402110 2px -2px 0;
+	top: 20.8%;
+}
+
+#main-token-sulfur-count {
+	left: 37%;
+}
+
+#main-token-iron-count {
+	left: 57%;
+}
+
+#main-token-diamonds-count {
+	left: 77%;
+}

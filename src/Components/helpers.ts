@@ -1,5 +1,13 @@
-import { InventoryItemType, riskyAndDangerousMineEnum } from './types'
+import { InventoryItemType, riskyAndDangerousMineEnum, TemplateType } from './types'
 import { BalanceType } from '../redux/types'
+import craftBombC from '../img/craft/bomb_common.png'
+import craftBombE from '../img/craft/bomb_epic.png'
+import craftBombR from '../img/craft/bomb_rare.png'
+import craftHammerE from '../img/craft/hammer_epic.png'
+import craftHammerR from '../img/craft/hammer_rare.png'
+import craftPickC from '../img/craft/pick_common.png'
+import craftPickE from '../img/craft/pick_epic.png'
+import craftPickR from '../img/craft/pick_rare.png'
 import inventoryBombC from '../img/inventory/bomb_common.png'
 import inventoryBombR from '../img/inventory/bomb_rare.png'
 import inventoryBombE from '../img/inventory/bomb_epic.png'
@@ -25,9 +33,9 @@ const riskyDangerousEnumDescription: { [key: string]: string } = {
   'RECEIVE_4M': 'You have received tokens*4 without durability',
   'RECEIVE_FD': 'You have received tokens for full durability',
   'Nothing': 'Nothing happened',
-  'MEMBERSHIP1': 'You have received stone membership',
-  'MEMBERSHIP2': 'You have received gold membership',
-  'MEMBERSHIP3': 'You have received ruby membership'
+  'MEMBERSHIP1': '',
+  'MEMBERSHIP2': '',
+  'MEMBERSHIP3': ''
 }
 
 export const getBalanceTypeFromArray = (tokensNumber: Array<string>): BalanceType => {
@@ -126,3 +134,26 @@ export const getInventoryImg = (item: InventoryItemType) => {
 
   }
 }
+
+export const getCraftImages = (template: TemplateType) => {
+
+  switch (`${template.template_id}`) {
+    case '403093':
+      return craftBombC
+    case '403095':
+      return craftPickC
+    case '403096':
+      return craftHammerR
+    case '403097':
+      return craftHammerE
+    case '403098':
+      return craftPickE
+    case '403099':
+      return craftPickR
+    case '403102':
+      return craftBombE
+    case '403104':
+      return craftBombR
+  }
+}
+

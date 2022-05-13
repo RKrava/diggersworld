@@ -68,42 +68,39 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
           <img id='inventory-tools-icon' className={inventoryType === 'tools' ? 'selected' : ''} src={toolsTextImg} alt='' onClick={() => setInventoryType('tools')}/>
           <img id='inventory-membership-icon' className={inventoryType === 'membership' ? 'selected' : ''} src={membershipTextImg} alt='' onClick={() => setInventoryType('membership')}/>
           <img id='inventory-available-icon' src={availableTextImg} alt=''/>
-          {/*<div className='inventory-wrapper'>*/}
-          {/*  <div className='inventory-container'>*/}
-          {/*    <InventoryItemList*/}
-          {/*      setSelected={setSelected}*/}
-          {/*      type='staked'*/}
-          {/*      items={stakedList.filter(sl => sl.mineable === (inventoryType === 'tools'))}*/}
-          {/*      selectedItem={selectedItem}*/}
-          {/*    />*/}
-          {/*    <InventoryItemList*/}
-          {/*      setSelected={setSelected}*/}
-          {/*      type='unstaked'*/}
-          {/*      items={unStakedList}*/}
-          {/*      selectedItem={selectedItem}*/}
-          {/*    />*/}
-          {/*  </div>*/}
-          {/*    <div className='unstake-button-container'>*/}
-          {/*      <img*/}
-          {/*        src={unstakeImg}*/}
-          {/*        onClick={() => {*/}
-          {/*          dispatch(unStakeThunk(selectedItem))*/}
-          {/*          changeSelectedItem(null)*/}
-          {/*        }}*/}
-          {/*        className='inventory-button unstake-button'*/}
-          {/*      />*/}
-          {/*    </div>*/}
-          {/*    <div className='stake-button-container'>*/}
-          {/*      <img*/}
-          {/*        src={stakeImg}*/}
-          {/*        onClick={() => {*/}
-          {/*          dispatch(stakeThunk(selectedItem))*/}
-          {/*          changeSelectedItem(null)*/}
-          {/*        }}*/}
-          {/*        className='inventory-button stake-button'*/}
-          {/*      />*/}
-          {/*    </div>*/}
-          {/*</div>*/}
+
+              <InventoryItemList
+                setSelected={setSelected}
+                type='staked'
+                items={stakedList.filter(sl => sl.mineable === (inventoryType === 'tools'))}
+                selectedItem={selectedItem}
+              />
+              <InventoryItemList
+                setSelected={setSelected}
+                type='unstaked'
+                items={unStakedList}
+                selectedItem={selectedItem}
+              />
+          <div className='unstake-button-container'>
+            <img
+              src={unstakeImg}
+              onClick={() => {
+                dispatch(unStakeThunk(selectedItem))
+                changeSelectedItem(null)
+              }}
+              className='inventory-button unstake-button'
+            />
+          </div>
+          <div className='stake-button-container'>
+            <img
+              src={stakeImg}
+              onClick={() => {
+                dispatch(stakeThunk(selectedItem))
+                changeSelectedItem(null)
+              }}
+              className='inventory-button stake-button'
+            />
+          </div>
         </div>
       </div>
     </div>

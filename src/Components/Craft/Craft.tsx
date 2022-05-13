@@ -23,6 +23,7 @@ import craftItemBgImg from '../../img/craft/craft-item-bg.png'
 import durabilityImg from '../../img/craft/durability.png'
 import craftCostBgImg from '../../img/craft/craft-cost-bg.png'
 import craftBtnImg from '../../img/craft/craft-btn.png'
+import craftDisabledBtnImg from '../../img/craft/craft-off-btn.png'
 
 type CraftPropsType = {
   active: boolean,
@@ -45,6 +46,7 @@ export const getRewards = (balance: BalanceType | undefined) => {
 const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
   const dispatch = useDispatch()
   const templates = useSelector((state: RootState) => state.user.templates)
+  const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
   const [selectedTemplate, changeSelectedTemplate] = useState<TemplateType | null>(
     null
   )
@@ -114,6 +116,16 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
       })
     }
     return null
+  }
+
+  const isUserHaveTokens = (balance: BalanceType) => {
+    let counter = 0
+    Object.keys(balance).forEach((key) => {
+      if ((gameBalance[key as BalanceEnum] >= balance[key as BalanceEnum]) && balance[key as BalanceEnum]) {
+        counter += 1
+      }
+    })
+    return counter === 2
   }
 
   return (
@@ -186,12 +198,21 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
                 </span>
                 {getCraftCost(template?.craftCost, rightIndex)}
                 {getCraftRepair(template?.repair_cost, rightIndex)}
-                <img
-                  onClick={() => dispatch(craftThunk(template))}
-                  id={`craft-block-${rightIndex}-craft-btn`}
-                  className='craft-block-craft-btn'
-                  src={craftBtnImg}
-                  alt='' />
+                {isUserHaveTokens(template?.craftCost) ? (
+                  <img
+                    onClick={() => dispatch(craftThunk(template))}
+                    id={`craft-block-${rightIndex}-craft-btn`}
+                    className='craft-block-craft-btn'
+                    src={craftBtnImg}
+                    alt='' />
+                ) : (
+                  <img
+                    id={`craft-block-${rightIndex}-craft-btn`}
+                    className='craft-block-craft-btn'
+                    src={craftDisabledBtnImg}
+                    alt='' />
+                )}
+
               </div>
             )
           })}

@@ -8,6 +8,20 @@ import craftHammerR from '../img/craft/hammer_rare.png'
 import craftPickC from '../img/craft/pick_common.png'
 import craftPickE from '../img/craft/pick_epic.png'
 import craftPickR from '../img/craft/pick_rare.png'
+import inventoryBombC from '../img/inventory/bomb_common.png'
+import inventoryBombR from '../img/inventory/bomb_rare.png'
+import inventoryBombE from '../img/inventory/bomb_epic.png'
+import inventoryBombL from '../img/inventory/bomb_leg.png'
+import inventoryPickC from '../img/inventory/pick_common.png'
+import inventoryPickR from '../img/inventory/pick_rare.png'
+import inventoryPickE from '../img/inventory/pick_epic.png'
+import inventoryPickL from '../img/inventory/pick_leg.png'
+import inventoryHammerR from '../img/inventory/hammer_rare.png'
+import inventoryHammerE from '../img/inventory/hammer_epic.png'
+import inventoryHammerL from '../img/inventory/hammer_leg.png'
+import membershipStone from '../img/member_stone.png'
+import membershipGold from '../img/member_gold.png'
+import membershipRuby from '../img/member_ruby.png'
 
 const riskyDangerousEnumDescription: { [key: string]: string } = {
   'BURN': 'The tool has been burned',
@@ -100,8 +114,29 @@ export const getBalanceString = (balance: BalanceType | undefined): string => {
 
 export const getStringFromUpperCase = (message: string) => (message?.slice(0, 1).toUpperCase() as string + message?.slice(1))
 
+export const getInventoryImg = (item: InventoryItemType) => {
+  switch (item.template_id)
+  {
+    case '403093': return inventoryBombC;
+    case '403095': return inventoryPickC;
+    case '403096': return inventoryHammerR;
+    case '403097': return inventoryHammerE;
+    case '403098': return inventoryPickE;
+    case '403099': return inventoryPickR;
+    case '403102': return inventoryBombE;
+    case '403104': return inventoryBombR;
+    case '417436': return inventoryBombL;
+    case '417437': return inventoryHammerL;
+    case '417438': return inventoryPickL;
+    case '417439': return membershipStone;
+    case '417440': return membershipGold;
+    case '417441': return membershipRuby;
+
+  }
+}
+
 export const getCraftImages = (template: TemplateType) => {
-  // debugger
+
   switch (`${template.template_id}`) {
     case '403093':
       return craftBombC

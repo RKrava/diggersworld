@@ -1,0 +1,117 @@
+.table-container {
+	position: relative;
+}
+
+#table-content-bg-img {
+	position: absolute;
+	top: 18%;
+	left: 12%;
+	width: 76%;
+}
+
+#table-header-name-text {
+	width: 34%;
+	top: -10%;
+	left: 34%;
+	position: absolute;
+}
+
+#table-yes-btn {
+	position: absolute;
+	width: 14%;
+	bottom: -4%;
+	left: 37%;
+	cursor: pointer;
+}
+
+#table-no-btn {
+	position: absolute;
+	width: 14%;
+	bottom: -4%;
+	left: 52%;
+	cursor: pointer;
+}
+
+#table-text {
+	position: absolute;
+	top: 11%;
+	font-size: 1.5vw;
+	left: 23%;
+	color: #CD5520;
+}
+
+#table-content-rarity-text {
+	position: absolute;
+	top: 20%;
+	font-size: 2vw;
+	left: 15%;
+	color: #E05212;
+}
+
+#table-content-epic-text {
+	position: absolute;
+	top: 20%;
+	font-size: 2vw;
+	right: 17.8%;
+	color: #E05212;
+}
+
+.table-white-bg {
+	width: 60%;
+	position: absolute;
+	left: 14.5%;
+}
+
+#table-white-bg-1 {
+	top: 29%;
+}
+
+#table-white-bg-2 {
+	top: 38%;
+}
+
+#table-white-bg-3 {
+	top: 47%;
+}
+
+#table-white-bg-4 {
+	top: 56%;
+}
+
+#table-white-bg-5 {
+	top: 65%;
+}
+
+#table-white-bg-6 {
+	top: 74%;
+}
+
+.table-violet-bg {
+	width: 10.35%;
+	position: absolute;
+	right: 15%;
+}
+
+#table-violet-bg-1 {
+	top: 29%;
+}
+
+#table-violet-bg-2 {
+	top: 38%;
+}
+
+#table-violet-bg-3 {
+	top: 47%;
+}
+
+#table-violet-bg-4 {
+	top: 56%;
+}
+
+#table-violet-bg-5 {
+	top: 65%;
+}
+
+#table-violet-bg-6 {
+	top: 74%;
+}

@@ -64,12 +64,21 @@
 	cursor: pointer;
 }
 
+#craft-left-scroll:hover {
+	filter: brightness(1.3);
+}
+
 #craft-right-scroll {
 	width: 9%;
 	position: absolute;
 	top: 34%;
 	cursor: pointer;
 	right: -0.5%;
+}
+
+
+#craft-right-scroll:hover {
+	filter: brightness(1.3);
 }
 
 #craft-block-1-img {

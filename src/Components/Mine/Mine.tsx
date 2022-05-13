@@ -40,6 +40,7 @@ import watchImg from '../../img/mine/watch.png'
 import textDividerImg from '../../img/mine/text-divider.png'
 import timeToMineTextImg from '../../img/mine/time-to-mine.png'
 import { getRewards } from '../Craft/Craft'
+import RiskyDangerousTable from '../RiskyDangerousMineTable/RiskyDangerousTable'
 
 type MinePropsType = {
   active: boolean
@@ -159,26 +160,31 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
         changeSureWithRiskyDangerous({ isShow: false, text: '' })
       }}
     >
-      {sureWithRiskyDangerous.isShow && (
-        <div className={'modal-wrapper active'} onClick={(e) => e.stopPropagation()}>
-          <div
-            className={'modal-container active'}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {sureWithRiskyDangerous.text}
-            <img
-              src={yesImg}
-              className='mine-control-button'
-              onClick={() => {
-                dispatch(sureWithRiskyDangerous.functionToCall)
-                changeSureWithRiskyDangerous({ isShow: false, text: '' })
-              }} />
-            <img
-              src={noImg}
-              className='mine-control-button' onClick={() => changeSureWithRiskyDangerous({ isShow: false })} />
-          </div>
-        </div>
-      )}
+      <RiskyDangerousTable
+        active={sureWithRiskyDangerous.isShow}
+        closeHandler={changeSureWithRiskyDangerous}
+        submitFunction={sureWithRiskyDangerous.functionToCall}
+      />
+      {/*{sureWithRiskyDangerous.isShow && (*/}
+      {/*  <div className={'modal-wrapper active'} onClick={(e) => e.stopPropagation()}>*/}
+      {/*    <div*/}
+      {/*      className={'modal-container active'}*/}
+      {/*      onClick={(e) => e.stopPropagation()}*/}
+      {/*    >*/}
+      {/*      {sureWithRiskyDangerous.text}*/}
+      {/*      <img*/}
+      {/*        src={yesImg}*/}
+      {/*        className='mine-control-button'*/}
+      {/*        onClick={() => {*/}
+      {/*          dispatch(sureWithRiskyDangerous.functionToCall)*/}
+      {/*          changeSureWithRiskyDangerous({ isShow: false, text: '' })*/}
+      {/*        }} />*/}
+      {/*      <img*/}
+      {/*        src={noImg}*/}
+      {/*        className='mine-control-button' onClick={() => changeSureWithRiskyDangerous({ isShow: false })} />*/}
+      {/*    </div>*/}
+      {/*  </div>*/}
+      {/*)}*/}
       <div
         className={
           active

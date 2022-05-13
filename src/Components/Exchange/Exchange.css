@@ -38,7 +38,6 @@
 
 .exchange-header {
 	width: 100%;
-	margin-bottom: 5%;
 }
 
 .exchange-navbar {
@@ -145,12 +144,12 @@
 	position: absolute;
 	cursor: pointer;
 	left: 12.5%;
-	top: 9.6%;
+	top: 9.2%;
 	filter: brightness(0.8);
 }
 
 #exchange-deposit-icon.selected {
-	filter: brightness(1);
+	filter: brightness(1.4);
 }
 
 #exchange-withdraw-icon {

@@ -23,6 +23,7 @@ import IronPng from '../../img/iron.png'
 import DiamondsPng from '../../img/diamonds.png'
 import avatarPng from '../../img/avratar.png'
 import addButtonPng from '../../img/add-button.png'
+import avatarContainerPng from '../../img/avatar-border.png'
 
 type MainPropsType = {}
 
@@ -52,45 +53,65 @@ const Main: FC<MainPropsType> = () => {
   return (
     <div className='main-container'>
       <ReferralUserModal />
-      <div className='avatar-container'>
-        <div className='avatar'>
-          <img src={avatarPng} alt='avatar' />
-        </div>
-        <div style={{ marginLeft: '10px', marginTop: '5px' }}>{userData.accountName}</div>
-      </div>
-      <div className='tokens-container'>
-        <div className='token-content' id='token-sulf'>
-          <div className='token-img'>
-            <img src={SulfPng} alt='sulfur' />
-          </div>
-          <div className='token-number'>
-            {gameBalance.sulf}
-          </div>
-        </div>
+      <div className='main-header-container'>
+        <img id='main-avatar-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
+        <img id='main-avatar-img' src={avatarPng} alt='avatar' />
+        <span id='main-account-name'>
+          {userData.accountName}
+        </span>
 
-        <div className='token-content' id='token-iron'>
-          <div className='token-img'>
-            <img src={IronPng} alt='sulfur' />
-          </div>
-          <div className='token-number'>
-            {gameBalance.iron}
-          </div>
-        </div>
-
-        <div className='token-content' id='token-diamond'>
-          <div className='token-img'>
-            <img src={DiamondsPng} alt='sulfur' />
-          </div>
-          <div className='token-number'>
-            {gameBalance.diamond}
-          </div>
-        </div>
-        <div className='token-content-plus'>
-          <img onClick={() => {
-            exchangeShow()
-          }} src={addButtonPng} alt='' />
-        </div>
+        <img id='main-sulfur-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
+        <img id='main-iron-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
+        <img id='main-diamonds-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
+        <img id='main-plus-token' onClick={() => {
+          exchangeShow()
+        }} src={addButtonPng} alt='' />
+        <img id='main-token-sulfur-img' className='main-token-img' src={SulfPng} alt='sulfur' />
+        <img id='main-token-iron-img' className='main-token-img' src={IronPng} alt='sulfur' />
+        <img id='main-token-diamonds-img' className='main-token-img' src={DiamondsPng} alt='sulfur' />
+        <span id='main-token-sulfur-count' className='main-token-count'>
+          {gameBalance.sulf}
+        </span>
+        <span id='main-token-iron-count' className='main-token-count'>
+          {gameBalance.iron}
+        </span>
+        <span id='main-token-diamonds-count' className='main-token-count'>
+          {gameBalance.diamond}
+        </span>
       </div>
+      {/*<div className='tokens-container'>*/}
+      {/*  <div className='token-content' id='token-sulf'>*/}
+      {/*    <div className='token-img'>*/}
+      {/*      <img src={SulfPng} alt='sulfur' />*/}
+      {/*    </div>*/}
+      {/*    <div className='token-number'>*/}
+      {/*      {gameBalance.sulf}*/}
+      {/*    </div>*/}
+      {/*  </div>*/}
+
+      {/*  <div className='token-content' id='token-iron'>*/}
+      {/*    <div className='token-img'>*/}
+      {/*      <img src={IronPng} alt='sulfur' />*/}
+      {/*    </div>*/}
+      {/*    <div className='token-number'>*/}
+      {/*      {gameBalance.iron}*/}
+      {/*    </div>*/}
+      {/*  </div>*/}
+
+      {/*  <div className='token-content' id='token-diamond'>*/}
+      {/*    <div className='token-img'>*/}
+      {/*      <img src={DiamondsPng} alt='sulfur' />*/}
+      {/*    </div>*/}
+      {/*    <div className='token-number'>*/}
+      {/*      {gameBalance.diamond}*/}
+      {/*    </div>*/}
+      {/*  </div>*/}
+      {/*  <div className='token-content-plus'>*/}
+      {/*    <img onClick={() => {*/}
+      {/*      exchangeShow()*/}
+      {/*    }} src={addButtonPng} alt='' />*/}
+      {/*  </div>*/}
+      {/*</div>*/}
       <div className='controls-container'>
         <Exchange active={exchangeActive} setActive={setExchangeActive} />
         <Inventory active={inventoryActive} setActive={setInventoryActive} />

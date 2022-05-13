@@ -7,6 +7,13 @@ import { getStakedListThunk, getUnStakedListThunk, stakeThunk, unStakeThunk } fr
 import { InventoryItemType } from '../types'
 import stakeImg from '../../img/stake.png'
 import unstakeImg from '../../img/Unstake.png'
+import exchangeCloseImg from '../../img/exchange-close.png'
+import inventoryImg from '../../img/inventory-title.png'
+import inventoryItemsBackground from '../../img/inventory_items_bg.png'
+import toolsTextImg from '../../img/text_tools.png'
+import availableTextImg from '../../img/text_available.png'
+import membershipTextImg from '../../img/text_membership.png'
+import exchangeBackgroundImg from '../../img/exchange-background.png'
 
 
 type InventoryPropsType = {
@@ -16,6 +23,8 @@ type InventoryPropsType = {
 
 const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
   const dispatch = useDispatch()
+
+  const [inventoryType, setInventoryType] = useState('tools')
   const stakedList = useSelector((state: RootState) => state.user.stakedList)
   const unStakedList = useSelector((state: RootState) => state.user.unStakedList)
   const [selectedItem, changeSelectedItem] = useState<InventoryItemType | null>(null)
@@ -45,47 +54,52 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
       <div
         className={
           active
-            ? 'modal-inventory-container modal-container active'
-            : 'modal-inventory-container modal-container'
+            ? 'modal-inventory-container active'
+            : 'modal-inventory-container'
         }
         onClick={(e) => e.stopPropagation()}
       >
-        <div className='inventory-wrapper'>
-          <div className='inventory-container'>
-            <InventoryItemList
-              setSelected={setSelected}
-              type='staked'
-              items={stakedList}
-              selectedItem={selectedItem}
-            />
-            <InventoryItemList
-              setSelected={setSelected}
-              type='unstaked'
-              items={unStakedList}
-              selectedItem={selectedItem}
+        <div className='inventory-main-container'>
+          <img id='inventory-background' src={exchangeBackgroundImg} alt='' />
+          <img id='inventory-close' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
+          <img id='inventory-header' src={inventoryImg} alt='' />
+          <img id='inventory-items-stacked-background' src={inventoryItemsBackground} alt='' />
+          <img id='inventory-items-unstacked-background' src={inventoryItemsBackground} alt='' />
+          <img id='inventory-tools-icon' className={inventoryType === 'tools' ? 'selected' : ''} src={toolsTextImg} alt='' onClick={() => setInventoryType('tools')}/>
+          <img id='inventory-membership-icon' className={inventoryType === 'membership' ? 'selected' : ''} src={membershipTextImg} alt='' onClick={() => setInventoryType('membership')}/>
+          <img id='inventory-available-icon' src={availableTextImg} alt=''/>
+
+              <InventoryItemList
+                setSelected={setSelected}
+                type='staked'
+                items={stakedList.filter(sl => sl.mineable === (inventoryType === 'tools'))}
+                selectedItem={selectedItem}
+              />
+              <InventoryItemList
+                setSelected={setSelected}
+                type='unstaked'
+                items={unStakedList}
+                selectedItem={selectedItem}
+              />
+          <div className='unstake-button-container'>
+            <img
+              src={unstakeImg}
+              onClick={() => {
+                dispatch(unStakeThunk(selectedItem))
+                changeSelectedItem(null)
+              }}
+              className='inventory-button unstake-button'
             />
           </div>
-          <div className='button-container'>
-            <div className='unstake-button-container'>
-              <img
-                src={unstakeImg}
-                onClick={() => {
-                  dispatch(unStakeThunk(selectedItem))
-                  changeSelectedItem(null)
-                }}
-                className='inventory-button unstake-button'
-              />
-            </div>
-            <div className='stake-button-container'>
-              <img
-                src={stakeImg}
-                onClick={() => {
-                  dispatch(stakeThunk(selectedItem))
-                  changeSelectedItem(null)
-                }}
-                className='inventory-button stake-button'
-              />
-            </div>
+          <div className='stake-button-container'>
+            <img
+              src={stakeImg}
+              onClick={() => {
+                dispatch(stakeThunk(selectedItem))
+                changeSelectedItem(null)
+              }}
+              className='inventory-button stake-button'
+            />
           </div>
         </div>
       </div>

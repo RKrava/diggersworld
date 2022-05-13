@@ -1,9 +1,6 @@
 import React, { FC, useEffect, useState } from 'react'
 import { FormControl, InputGroup } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
-import submitImg from '../../img/submit.png'
-import depositImg from '../../img/deposit.png'
-import withdrawImg from '../../img/withdraw.png'
 
 import { RootState } from '../../redux/store'
 import { BalanceEnum, BalanceType, ExchangeTypeEnum } from '../../redux/types'

@@ -11,33 +11,13 @@
     margin: 1rem 0 1rem;
   }
 
-.login-select-input {
-  width: 80%;
-}
-
-  .login-choose-button {
-    border: 0.1rem solid #000;
-    box-sizing: border-box;
-    border-radius: 0.8rem;
-    display: inline-flex;
-    width: 85%;
-    height: 4.6rem;
-    align-items: center;
-    margin: 1.2rem 0;
-    cursor: pointer;
-    background-color: #fff;
-    transition: all 0.2s linear;
-  }
-
-  .login-choose-button:hover {
-    transform: scale(1.1,1.1);
-  }
 
   .login-button--img {
     width: 3.4rem;
     height: auto;
     margin: 0 2.4rem;
   }
+
   .login-button--text {
     font-style: normal;
     font-weight: 400;
@@ -50,6 +30,82 @@
     margin: 0 1.4rem 0 0;
     font-weight: bold;
   }
+
   #login-img-anchor {
     width: 3rem;
+  }
+
+  .choose-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  #choose-background {
+    width: 80%;
+  }
+
+  .modal-container-choose {
+    margin-top: 40px;
+    background-size: contain;
+    transform: scale(0.5);
+    transition: 0.4s all;
+    position: relative;
+    width: 80%;
+    height: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  .modal-container-choose.active {
+    transform: scale(1);
+  }
+
+  #choose-close {
+    width: 7%;
+    top: -8%;
+    right: 7%;
+    cursor: pointer;
+    position: absolute;
+  }
+
+  #choose-header {
+    width: 27%;
+    position: absolute;
+    top: -10%;
+    left: 36.5%;
+  }
+
+  #choose-text {
+    position: absolute;
+    width: 15%;
+    top: 20%;
+  }
+
+  #choose-second-background {
+    position: absolute;
+    width: 50%;
+    top: 30%;
+    height: 55%;
+  }
+
+  .choose-button {
+    position: absolute;
+    transition: all 0.2s linear;
+    cursor: pointer;
+    width: 40%;
+  }
+
+  .choose-button:hover {
+    transform: scale(1.1,1.1);
+  }
+
+  #wax-button {
+    top: 35%;
+  }
+
+  #anchor-button {
+    top: 57%;
   }

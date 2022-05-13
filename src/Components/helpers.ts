@@ -115,22 +115,36 @@ export const getBalanceString = (balance: BalanceType | undefined): string => {
 export const getStringFromUpperCase = (message: string) => (message?.slice(0, 1).toUpperCase() as string + message?.slice(1))
 
 export const getInventoryImg = (item: InventoryItemType) => {
-  switch (item.template_id)
-  {
-    case '403093': return inventoryBombC;
-    case '403095': return inventoryPickC;
-    case '403096': return inventoryHammerR;
-    case '403097': return inventoryHammerE;
-    case '403098': return inventoryPickE;
-    case '403099': return inventoryPickR;
-    case '403102': return inventoryBombE;
-    case '403104': return inventoryBombR;
-    case '417436': return inventoryBombL;
-    case '417437': return inventoryHammerL;
-    case '417438': return inventoryPickL;
-    case '417439': return membershipStone;
-    case '417440': return membershipGold;
-    case '417441': return membershipRuby;
+  if (!item) return ''
+  switch (item.template_id) {
+    case '403093':
+      return inventoryBombC
+    case '403095':
+      return inventoryPickC
+    case '403096':
+      return inventoryHammerR
+    case '403097':
+      return inventoryHammerE
+    case '403098':
+      return inventoryPickE
+    case '403099':
+      return inventoryPickR
+    case '403102':
+      return inventoryBombE
+    case '403104':
+      return inventoryBombR
+    case '417436':
+      return inventoryBombL
+    case '417437':
+      return inventoryHammerL
+    case '417438':
+      return inventoryPickL
+    case '417439':
+      return membershipStone
+    case '417440':
+      return membershipGold
+    case '417441':
+      return membershipRuby
 
   }
 }

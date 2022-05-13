@@ -12,7 +12,7 @@ export const setFeePercentThunk = (): AppThunk => async (dispatch) => {
     const response = await ExchangeApi.updateFeePercent()
     dispatch(setFeePercent(response.data.rows[0].fee))
   } catch (error) {
-    const errorMessage = 'Unable to load fee percent!'
+    const errorMessage = 'Unable to load fee percent. Please reload the page'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }
@@ -68,14 +68,14 @@ export const moneyDepositWithdrawThunk =
         )
           .catch((error: any) => {
             if (error.code !== 'E_CANCEL') {
-              const errorMessage = `${type === ExchangeTypeEnum.deposit ? 'Deposit' : 'Withdraw'} error`
+              const errorMessage = `${type === ExchangeTypeEnum.deposit ? 'Deposit' : 'Withdraw'} error. Please reload the page`
               dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
             }
             dispatch(setLoading(false))
           })
       } catch (e) {
         dispatch(setLoading(false))
-        const errorMessage = `${type === ExchangeTypeEnum.deposit ? 'Deposit' : 'Withdraw'} error`
+        const errorMessage = `${type === ExchangeTypeEnum.deposit ? 'Deposit' : 'Withdraw'} error. Please reload the page`
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
     }

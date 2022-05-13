@@ -40,7 +40,7 @@ export const craftThunk =
         sendTransaction(userData, action)
           .catch((error: any) => {
             if (error.code !== 'E_CANCEL') {
-              const errorMessage = 'Craft error'
+              const errorMessage = 'Craft error. Please reload the page'
               dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
             }
             dispatch(setLoading(false))
@@ -48,7 +48,7 @@ export const craftThunk =
           })
       } catch (error) {
         dispatch(setLoading(false))
-        const errorMessage = 'Craft error'
+        const errorMessage = 'Craft error. Please reload the page. Please reload the page'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
     }

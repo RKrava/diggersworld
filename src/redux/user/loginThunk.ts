@@ -50,7 +50,7 @@ export const loginThunk =
       }
 
     } catch (error) {
-      const errorMessage = 'Unable to login'
+      const errorMessage = 'Unable to login. Please reload the page'
       dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
     }
   }

@@ -81,7 +81,7 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
                 items={unStakedList}
                 selectedItem={selectedItem}
               />
-          <div className='unstake-button-container'>
+          <div className='unstake-button-container' style={window.innerHeight < 370 ? {bottom: '5%'} : {}}>
             <img
               src={unstakeImg}
               onClick={() => {
@@ -91,7 +91,7 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
               className='inventory-button unstake-button'
             />
           </div>
-          <div className='stake-button-container'>
+          <div className='stake-button-container' style={window.innerHeight < 370 ? {bottom: '5%'} : {}}>
             <img
               src={stakeImg}
               onClick={() => {

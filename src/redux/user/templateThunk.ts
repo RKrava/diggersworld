@@ -36,7 +36,7 @@ export const getTemplatesThunk =
         dispatch(setTemplates(result))
       }
     } catch (error) {
-      const errorMessage = 'Failed to load templates'
+      const errorMessage = 'Failed to load templates. Please reload the page'
       dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
     }
   }

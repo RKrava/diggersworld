@@ -34,7 +34,6 @@ export const safeMineThunk =
           if (mineAsset.next_mine * 1000 > Date.now()) {
             dispatch(getStakedListThunk())
             dispatch(updateGameBalanceThunk())
-            dispatch(setMessage({ type: MessageEnum.success, text: 'Safe mine successful' }))
             dispatch(setLoading(false))
             clearInterval(transactionHandler)
           }
@@ -43,7 +42,7 @@ export const safeMineThunk =
         sendTransaction(userData, action)
           .catch((error: any) => {
             if (error.code !== 'E_CANCEL') {
-              const errorMessage = 'Safe mine error'
+              const errorMessage = 'Safe mine error. Please reload the page'
               dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
             }
             dispatch(setLoading(false))
@@ -51,7 +50,7 @@ export const safeMineThunk =
           })
       } catch (error) {
         dispatch(setLoading(false))
-        const errorMessage = 'Safe mine error'
+        const errorMessage = 'Safe mine error . Please reload the page'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
     }
@@ -125,7 +124,7 @@ export const riskyAndDangerousMineThunk =
         })
       } catch (error) {
         dispatch(setLoading(false))
-        const errorMessage = `${type ? 'Risky' : 'Dangerous'} mine error`
+        const errorMessage = `${type ? 'Risky' : 'Dangerous'} mine error. Please reload the page`
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
     }
@@ -184,7 +183,7 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
       })
   } catch (error) {
     dispatch(setLoading(false))
-    const errorMessage = 'Reveal error'
+    const errorMessage = 'Reveal error. Please reload the page'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }
@@ -238,7 +237,7 @@ export const checkRiskyDangerousError =
         dispatch(setRiskyDangerousError(newList))
       } catch (error) {
         dispatch(setLoading(false))
-        const errorMessage = 'Failed to check uncompleted unsafe mines'
+        const errorMessage = 'Failed to check uncompleted unsafe mines. Please reload the page'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
     }
@@ -275,14 +274,14 @@ export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatc
     sendTransaction(userData, action)
       .catch((error: any) => {
         if (error.code !== 'E_CANCEL') {
-          const errorMessage = 'Repair error'
+          const errorMessage = 'Repair error. Please reload the page'
           dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
         }
         dispatch(setLoading(false))
       })
   } catch (error) {
     dispatch(setLoading(false))
-    const errorMessage = 'Repair error'
+    const errorMessage = 'Repair error. Please reload the page'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }

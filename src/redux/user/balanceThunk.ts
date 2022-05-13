@@ -28,7 +28,7 @@ export const updateUserBalanceThunk = (): AppThunk => async (dispatch, getState)
       diamond: parseUserBalance(response[2])
     }))
   } catch (error) {
-    const errorMessage = 'Unable to update user balance'
+    const errorMessage = 'Unable to update user balance. Please reload the page'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }
@@ -58,7 +58,7 @@ export const updateGameBalanceThunk = (referralInviter?: string): AppThunk => as
       diamond: parseFloat(balanceArray[0].slice(0, 6))
     }))
   } catch (error) {
-    const errorMessage = 'Unable to update game balance'
+    const errorMessage = 'Unable to update game balance. Please reload the page'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }
 }

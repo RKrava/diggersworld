@@ -13,6 +13,7 @@ import inventoryItemsBackground from '../../img/inventory_items_bg.png'
 import toolsTextImg from '../../img/text_tools.png'
 import availableTextImg from '../../img/text_available.png'
 import membershipTextImg from '../../img/text_membership.png'
+import exchangeBackgroundImg from '../../img/exchange-background.png'
 
 
 type InventoryPropsType = {
@@ -53,53 +54,56 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
       <div
         className={
           active
-            ? 'modal-inventory-container modal-container active'
-            : 'modal-inventory-container modal-container'
+            ? 'modal-inventory-container active'
+            : 'modal-inventory-container'
         }
         onClick={(e) => e.stopPropagation()}
       >
-        <img id='inventory-close' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
-        <img id='inventory-header' src={inventoryImg} alt='' />
-        <img id='inventory-items-stacked-background' src={inventoryItemsBackground} alt='' />
-        <img id='inventory-items-unstacked-background' src={inventoryItemsBackground} alt='' />
-        <img id='inventory-tools-icon' className={inventoryType === 'tools' ? 'selected' : ''} src={toolsTextImg} alt='' onClick={() => setInventoryType('tools')}/>
-        <img id='inventory-membership-icon' className={inventoryType === 'membership' ? 'selected' : ''} src={membershipTextImg} alt='' onClick={() => setInventoryType('membership')}/>
-        <img id='inventory-available-icon' src={availableTextImg} alt=''/>
-        <div className='inventory-wrapper'>
-          <div className='inventory-container'>
-            <InventoryItemList
-              setSelected={setSelected}
-              type='staked'
-              items={stakedList.filter(sl => sl.mineable === (inventoryType === 'tools'))}
-              selectedItem={selectedItem}
-            />
-            <InventoryItemList
-              setSelected={setSelected}
-              type='unstaked'
-              items={unStakedList}
-              selectedItem={selectedItem}
-            />
-          </div>
-            <div className='unstake-button-container'>
-              <img
-                src={unstakeImg}
-                onClick={() => {
-                  dispatch(unStakeThunk(selectedItem))
-                  changeSelectedItem(null)
-                }}
-                className='inventory-button unstake-button'
-              />
-            </div>
-            <div className='stake-button-container'>
-              <img
-                src={stakeImg}
-                onClick={() => {
-                  dispatch(stakeThunk(selectedItem))
-                  changeSelectedItem(null)
-                }}
-                className='inventory-button stake-button'
-              />
-            </div>
+        <div className='inventory-main-container'>
+          <img id='inventory-background' src={exchangeBackgroundImg} alt='' />
+          <img id='inventory-close' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
+          <img id='inventory-header' src={inventoryImg} alt='' />
+          <img id='inventory-items-stacked-background' src={inventoryItemsBackground} alt='' />
+          <img id='inventory-items-unstacked-background' src={inventoryItemsBackground} alt='' />
+          <img id='inventory-tools-icon' className={inventoryType === 'tools' ? 'selected' : ''} src={toolsTextImg} alt='' onClick={() => setInventoryType('tools')}/>
+          <img id='inventory-membership-icon' className={inventoryType === 'membership' ? 'selected' : ''} src={membershipTextImg} alt='' onClick={() => setInventoryType('membership')}/>
+          <img id='inventory-available-icon' src={availableTextImg} alt=''/>
+          {/*<div className='inventory-wrapper'>*/}
+          {/*  <div className='inventory-container'>*/}
+          {/*    <InventoryItemList*/}
+          {/*      setSelected={setSelected}*/}
+          {/*      type='staked'*/}
+          {/*      items={stakedList.filter(sl => sl.mineable === (inventoryType === 'tools'))}*/}
+          {/*      selectedItem={selectedItem}*/}
+          {/*    />*/}
+          {/*    <InventoryItemList*/}
+          {/*      setSelected={setSelected}*/}
+          {/*      type='unstaked'*/}
+          {/*      items={unStakedList}*/}
+          {/*      selectedItem={selectedItem}*/}
+          {/*    />*/}
+          {/*  </div>*/}
+          {/*    <div className='unstake-button-container'>*/}
+          {/*      <img*/}
+          {/*        src={unstakeImg}*/}
+          {/*        onClick={() => {*/}
+          {/*          dispatch(unStakeThunk(selectedItem))*/}
+          {/*          changeSelectedItem(null)*/}
+          {/*        }}*/}
+          {/*        className='inventory-button unstake-button'*/}
+          {/*      />*/}
+          {/*    </div>*/}
+          {/*    <div className='stake-button-container'>*/}
+          {/*      <img*/}
+          {/*        src={stakeImg}*/}
+          {/*        onClick={() => {*/}
+          {/*          dispatch(stakeThunk(selectedItem))*/}
+          {/*          changeSelectedItem(null)*/}
+          {/*        }}*/}
+          {/*        className='inventory-button stake-button'*/}
+          {/*      />*/}
+          {/*    </div>*/}
+          {/*</div>*/}
         </div>
       </div>
     </div>

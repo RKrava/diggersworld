@@ -21,19 +21,27 @@
     width: 100%;
     display: flex;
     flex-direction: column;
+    position: absolute;
 }
 
-.modal-container.modal-inventory-container {
+.modal-inventory-container {
     margin-top: 40px;
+    background-size: contain;
+    transform: scale(0.5);
     transition: 0.4s all;
     position: relative;
-    width: 80%;
-    height: 85%;
+    width: 90%;
+    height: 90%;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
 }
+
+.modal-inventory-container.active {
+    transform: scale(1);
+}
+
 
 .inventory-container {
     width: 100%;
@@ -114,9 +122,9 @@
 }
 
 #inventory-close {
-    width: 60px;
-    top: -20px;
-    right: -2%;
+    width: 7%;
+    top: -8%;
+    right: 2%;
     cursor: pointer;
     position: absolute;
 }
@@ -124,41 +132,41 @@
 #inventory-header {
     width: 27%;
     position: absolute;
-    top: -50px;
+    top: -10%;
     left: 36.5%;
 }
 
 #inventory-items-stacked-background {
-    width: 44%;
+    width: 39%;
     position: absolute;
-    top: 15%;
-    left: 5%;
-    height: 480px;
+    top: 17%;
+    left: 10%;
+    height: 33vw;
 }
 
 #inventory-items-unstacked-background {
-    width: 44%;
+    width: 39%;
     position: absolute;
-    top: 15%;
-    right: 5.7%;
-    height: 480px;
+    top: 17%;
+    right: 10%;
+    height: 33vw;
 }
 
 #inventory-tools-icon {
-    width: 15%;
+    width: 13%;
     position: absolute;
     cursor: pointer;
-    left: 5%;
-    top: 8%;
+    left: 10%;
+    top: 9%;
     filter: brightness(0.8);
 }
 
 #inventory-membership-icon {
-    width: 19.7%;
+    width: 17%;
     position: absolute;
     cursor: pointer;
-    left: 21%;
-    top: 7.8%;
+    left: 24%;
+    top: 8.8%;
     filter: brightness(0.8);
 }
 
@@ -171,9 +179,19 @@
 }
 
 #inventory-available-icon {
-    width: 15%;
+    width: 13.5%;
     position: absolute;
     cursor: pointer;
-    right: 34.75%;
-    top: 8%;
+    right: 35.5%;
+    top: 8.7%;
+}
+
+.inventory-main-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+#inventory-background {
+    width: 90%;
 }

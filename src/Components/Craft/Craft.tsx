@@ -29,6 +29,19 @@ type CraftPropsType = {
   setActive: (isActive: boolean) => void
 }
 
+export const getRewards = (balance: BalanceType | undefined) => {
+  if (balance) {
+
+    return Object.entries(balance).map(entry => {
+      if (entry[1] != 0) {
+        return entry[1]
+      }
+      return null
+    }).filter(entire => entire !== null)
+  }
+  return null
+}
+
 const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
   const dispatch = useDispatch()
   const templates = useSelector((state: RootState) => state.user.templates)
@@ -46,19 +59,6 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
   useEffect(() => {
     selectTemplate(selectedTemplate?.template_id)
   }, [templates])
-
-  const getRewards = (balance: BalanceType | undefined) => {
-    if (balance) {
-
-      return Object.entries(balance).map(entry => {
-        if (entry[1] != 0) {
-          return entry[1]
-        }
-        return null
-      }).filter(entire => entire !== null)
-    }
-    return null
-  }
 
   const getCraftCost = (balance: BalanceType | undefined, currentColumn: number) => {
     if (balance) {

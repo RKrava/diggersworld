@@ -155,7 +155,7 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
         const callFunction = () => {
           dispatch(getStakedListThunk())
           dispatch(updateGameBalanceThunk())
-          dispatch(setMessage({ type: MessageEnum.success, text: userResult }))
+          dispatch(setRevealMessage({ text: userResult }))
           dispatch(setRiskyDangerousResult({ isLoading: false, item: null }))
         }
         if (isBurnOrUpgrade) {

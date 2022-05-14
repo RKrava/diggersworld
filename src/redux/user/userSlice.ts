@@ -27,6 +27,9 @@ export interface UserState {
   userBalance: BalanceType
   gameBalance: BalanceType
   riskyDangerousData: any,
+  revealMessage: {
+    text: string | null
+  }
 }
 
 const initialState: UserState = {
@@ -63,7 +66,10 @@ const initialState: UserState = {
   stakedList: [],
   unStakedList: [],
   templates: [],
-  riskyDangerousData: {}
+  riskyDangerousData: {},
+  revealMessage: {
+    text: null
+  }
 }
 
 export const userSlice = createSlice({
@@ -101,6 +107,14 @@ export const userSlice = createSlice({
     ) => {
       state.message.type = action.payload.type
       state.message.text = action.payload.text
+    },
+    setRevealMessage: (
+      state: UserState,
+      action: PayloadAction<{
+        text: string | null
+      }>
+    ) => {
+      state.revealMessage.text = action.payload.text
     },
     setLoading: (
       state: UserState,
@@ -168,7 +182,8 @@ export const {
   setRiskyDangerousResult,
   setRiskyDangerousError,
   changeUserStatus,
-  changeUserMembership
+  changeUserMembership,
+  setRevealMessage
 } = userSlice.actions
 
 export default userSlice.reducer

@@ -12,6 +12,7 @@ import RiskyDangerousResult from '../RiskyDangerousResult/RiskyDangerousResult'
 import RiskyDangerousError from '../RiskyDangerousError/RiskyDangerousError'
 import { useLocation, useNavigate } from 'react-router-dom'
 import Toaster from '../Toaster/Toaster'
+import RevealScreen from '../RevealScreen/RevealScreen'
 
 const App = () => {
   const dispatch = useDispatch()
@@ -36,6 +37,7 @@ const App = () => {
       />
       {isLoggedIn && <Main />}
       <Toaster />
+      <RevealScreen />
       <RiskyDangerousError />
       <RiskyDangerousResult />
     </>

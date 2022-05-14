@@ -4,8 +4,10 @@ import { RootState } from '../../redux/store'
 import { MessageEnum } from '../../redux/types'
 import { setMessage } from '../../redux/user/userSlice'
 import './Toaster.css'
-import exchangeBackgroundImg from '../../img/exchange-background.png'
-import exchangeCloseImg from '../../img/exchange-close.png'
+import errorBackgroundImg from '../../img/error/error-bg.png'
+import errorHeaderImg from '../../img/error/error-header.png'
+import errorMainImg from '../../img/error/error-img.png'
+import okImg from '../../img/error/ok.png'
 
 const Toaster = () => {
   const message = useSelector((state: RootState) => state.user.message)
@@ -19,13 +21,20 @@ const Toaster = () => {
       onClick={handleClose}
     >
       <div
-        className={isModalActive ? 'modal-container-toaster active' : 'modal-container-toaster'}
+        className={isModalActive ? 'modal-container-exchange active' : 'modal-container-exchange'}
         onClick={(e) => e.stopPropagation()}
       >
-        <img id='modal-toaster-background' src={exchangeBackgroundImg} alt='' />
-        <img id='modal-toaster-close' onClick={handleClose} src={exchangeCloseImg} alt='' />
-        <div id='modal-container-toaster-content'>
-          {message.text}
+        <div className='error-container'>
+          <img id='error-background' src={errorBackgroundImg} alt='' />
+          <img id='error-header-img' src={errorHeaderImg} alt='' />
+          <img id='error-img' src={errorMainImg} alt='' />
+          <span id='error-default-message'>
+            Asserting failure with message:
+          </span>
+          <span id='error-message'>
+            {message.text}
+          </span>
+          <img onClick={handleClose} id='error-submit-btn' src={okImg} alt='' />
         </div>
       </div>
 

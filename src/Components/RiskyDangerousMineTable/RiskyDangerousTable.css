@@ -5,8 +5,8 @@
 #table-content-bg-img {
 	position: absolute;
 	top: 18%;
-	left: 12%;
-	width: 76%;
+	left: 11%;
+	width: 79%;
 }
 
 #table-header-name-text {
@@ -34,7 +34,7 @@
 
 #table-text {
 	position: absolute;
-	top: 11%;
+	top: 10%;
 	font-size: 1.5vw;
 	left: 23%;
 	color: #CD5520;
@@ -52,7 +52,8 @@
 	position: absolute;
 	top: 20%;
 	font-size: 2vw;
-	right: 17.8%;
+	width: 12%;
+	right: 15%;
 	color: #E05212;
 }
 
@@ -60,58 +61,155 @@
 	width: 60%;
 	position: absolute;
 	left: 14.5%;
+	height: 3vw;
 }
 
 #table-white-bg-1 {
-	top: 29%;
+	top: 27%;
 }
 
 #table-white-bg-2 {
-	top: 38%;
+	top: 34.5%;
 }
 
 #table-white-bg-3 {
-	top: 47%;
+	top: 42%;
 }
 
 #table-white-bg-4 {
-	top: 56%;
+	top: 49.5%;
 }
 
 #table-white-bg-5 {
-	top: 65%;
+	top: 57%;
 }
 
 #table-white-bg-6 {
-	top: 74%;
+	top: 64.5%;
+}
+
+#table-white-bg-7 {
+	top: 72%;
+}
+
+#table-white-bg-8 {
+	top: 79.5%;
 }
 
 .table-violet-bg {
 	width: 10.35%;
+	height: 3vw;
 	position: absolute;
 	right: 15%;
 }
 
 #table-violet-bg-1 {
-	top: 29%;
+	top: 27%;
 }
 
 #table-violet-bg-2 {
-	top: 38%;
+	top: 34.5%
 }
 
 #table-violet-bg-3 {
-	top: 47%;
+	top: 42%;
 }
 
 #table-violet-bg-4 {
-	top: 56%;
+	top: 49.5%;
 }
 
 #table-violet-bg-5 {
-	top: 65%;
+	top: 57%;
 }
 
 #table-violet-bg-6 {
-	top: 74%;
+	top: 64.5%;
+}
+
+#table-violet-bg-7 {
+	top: 72%;
+}
+
+#table-violet-bg-8 {
+	top: 79.5%;
+}
+
+.table-white-text {
+	position: absolute;
+	left: 16%;
+	font-size: 1.5vw;
+	color: #1a1e21;
+}
+
+#table-white-text-1 {
+	top: 28.2%;
+}
+
+#table-white-text-2 {
+	top: 35.8%;
+}
+
+#table-white-text-3 {
+	top: 43.4%;
+}
+
+#table-white-text-4 {
+	top: 50.8%;
+}
+
+#table-white-text-5 {
+	top: 58.2%;
+}
+
+#table-white-text-6 {
+	top: 65.8%;
+}
+
+#table-white-text-7 {
+	top: 73.2%;
+}
+
+#table-white-text-8 {
+	top: 80.6%;
+}
+
+.table-violet-text {
+	position: absolute;
+	left: 75%;
+	width: 10%;
+	font-size: 1.5vw;
+	color: #ffffff;
+}
+
+#table-violet-text-1 {
+	top: 28.2%;
+}
+
+#table-violet-text-2 {
+	top: 35.8%;
+}
+
+#table-violet-text-3 {
+	top: 43.4%;
+}
+
+#table-violet-text-4 {
+	top: 50.8%;
+}
+
+#table-violet-text-5 {
+	top: 58.2%;
+}
+
+#table-violet-text-6 {
+	top: 65.8%;
+}
+
+#table-violet-text-7 {
+	top: 73.2%;
+}
+
+#table-violet-text-8 {
+	top: 80.6%;
 }

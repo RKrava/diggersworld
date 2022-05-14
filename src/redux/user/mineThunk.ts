@@ -265,7 +265,6 @@ export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatc
       if (mineAsset.durability > item.durability) {
         dispatch(getStakedListThunk())
         dispatch(updateGameBalanceThunk())
-        dispatch(setMessage({ type: MessageEnum.success, text: 'Repair successful' }))
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
       }

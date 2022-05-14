@@ -17,6 +17,7 @@
     "buffer": "^6.0.3",
     "crypto-browserify": "^3.12.0",
     "crypto-js": "^4.1.1",
+    "eosjs-api": "^7.0.4",
     "path-browserify": "^1.0.1",
     "react": "^17.0.2",
     "react-app-rewired": "^2.2.1",

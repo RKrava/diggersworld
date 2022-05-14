@@ -6,6 +6,7 @@ import { MessageEnum } from '../types'
 import data from '../../data.json'
 import { updateGameBalanceThunk } from './balanceThunk'
 import { InventoryApi } from '../../api/inventory.api'
+import { getAuthData } from '../../Components/helpers'
 
 export const craftThunk =
   (template: TemplateType): AppThunk =>
@@ -16,7 +17,7 @@ export const craftThunk =
         const action = {
           account: data.game_account,
           name: data.craftActionName,
-          authorization: [userData.anchorSession.auth],
+          authorization: [getAuthData(userData)],
           data: {
             user: userData.accountName,
             template_id: template.template_id,
@@ -39,6 +40,7 @@ export const craftThunk =
 
         sendTransaction(userData, action)
           .catch((error: any) => {
+            debugger
             if (error.code !== 'E_CANCEL') {
               const errorMessage = 'Craft error. Please reload the page'
               dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
@@ -47,6 +49,7 @@ export const craftThunk =
             clearInterval(transactionHandler)
           })
       } catch (error) {
+        debugger
         dispatch(setLoading(false))
         const errorMessage = 'Craft error. Please reload the page. Please reload the page'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))

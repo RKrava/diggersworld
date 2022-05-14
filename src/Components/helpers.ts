@@ -1,4 +1,4 @@
-import { InventoryItemType, riskyAndDangerousMineEnum, TemplateType } from './types'
+import { InventoryItemType, riskyAndDangerousMineEnum, TemplateType, UserDataType } from './types'
 import { BalanceType } from '../redux/types'
 import craftBombC from '../img/craft/bomb_common.png'
 import craftBombE from '../img/craft/bomb_epic.png'
@@ -117,33 +117,33 @@ export const getStringFromUpperCase = (message: string) => (message?.slice(0, 1)
 export const getInventoryImg = (item: InventoryItemType) => {
   if (!item) return ''
   switch (item.template_id) {
-    case '403093':
+    case '513145':
       return inventoryBombC
-    case '403095':
+    case '513150':
       return inventoryPickC
-    case '403096':
+    case '513154':
       return inventoryHammerR
-    case '403097':
+    case '513155':
       return inventoryHammerE
-    case '403098':
+    case '513152':
       return inventoryPickE
-    case '403099':
+    case '513151':
       return inventoryPickR
-    case '403102':
+    case '513147':
       return inventoryBombE
-    case '403104':
+    case '513146':
       return inventoryBombR
-    case '417436':
+    case '513148':
       return inventoryBombL
-    case '417437':
+    case '513156':
       return inventoryHammerL
-    case '417438':
+    case '513153':
       return inventoryPickL
-    case '417439':
+    case '513157':
       return membershipStone
-    case '417440':
+    case '513158':
       return membershipGold
-    case '417441':
+    case '513159':
       return membershipRuby
 
   }
@@ -171,3 +171,14 @@ export const getCraftImages = (template: TemplateType) => {
   }
 }
 
+export const getAuthData = (userData : UserDataType) => {
+  if (userData.loginType === 'wax') {
+    return {
+      actor: userData.waxSession.userAccount,
+      permission: 'active',
+    }
+  }
+  else {
+    return userData.anchorSession.auth
+  }
+}

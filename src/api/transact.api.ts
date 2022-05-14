@@ -4,7 +4,9 @@ export const sendTransaction = (userData: UserDataType, action: any) => {
 	if (userData.loginType === WalletEnum.anchor) {
 		return userData.anchorSession.transact({ action });
 	} else {
-		console.log('WAX logic here');
-		return null;
+		return userData.waxSession.api.transact({actions:[action]}, {
+			blocksBehind: 3,
+			expireSeconds: 1200,
+		});
 	}
 };

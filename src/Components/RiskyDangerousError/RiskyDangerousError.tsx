@@ -37,24 +37,9 @@ const RiskyDangerousError: FC = () => {
         className={'modal-mine-container modal-container active'}
         onClick={(e) => e.stopPropagation()}
       >
-        <section className='vertical-carousel-container'>
-          {listToView?.map((item) => {
-            return (
-              <img
-                key={item.id}
-                src={item.imgLink}
-                onClick={() => changeSelectedItem(item)}
-                className={
-                  item.id === selectedItem?.id
-                    ? 'carousel__img--item active'
-                    : 'carousel__img--item'
-                }
-              />
-            )
-          })}
-        </section>
         <div className='selected-item-info'>
           <button
+            style={{ alignSelf: 'center' }}
             onClick={() => {
               dispatch(continueRiskyDangerousProcess(selectedItem as InventoryItemType & ErrorRiskyDangerousItem, !!selectedItem?.risky_m))
             }}

@@ -5,6 +5,7 @@ import { InventoryItemType, MembershipData } from '../../Components/types'
 import { sendTransaction } from '../../api/transact.api'
 import { MessageEnum } from '../types'
 import data from '../../data.json'
+import { getAuthData } from '../../Components/helpers'
 
 export const getStakedListThunk =
   (): AppThunk => async (dispatch, getState) => {
@@ -55,7 +56,7 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
     const action = {
       account: data.atomicAssetsAccountName,
       name: data.transferActionName,
-      authorization: [userData.anchorSession.auth],
+      authorization: [getAuthData(userData)],
       data: {
         from: userData.accountName,
         to: data.game_account,
@@ -123,7 +124,7 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
     const action = {
       account: data.game_account,
       name: data.unStakeActionName,
-      authorization: [userData.anchorSession.auth],
+      authorization: [getAuthData(userData)],
       data: {
         asset_owner: userData.accountName,
         asset_id: inventory.id

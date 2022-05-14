@@ -7,7 +7,7 @@ import { ErrorRiskyDangerousItem, MessageEnum } from '../types'
 import data from '../../data.json'
 import { updateGameBalanceThunk } from './balanceThunk'
 import { MineApi } from '../../api/mine.api'
-import { getUserMineResult } from '../../Components/helpers'
+import { getAuthData, getUserMineResult } from '../../Components/helpers'
 import { InventoryApi } from '../../api/inventory.api'
 import { getAxiosRequestData } from '../helpers'
 
@@ -20,7 +20,7 @@ export const safeMineThunk =
         const action = {
           account: data.game_account,
           name: data.safeMineActionName,
-          authorization: [userData.anchorSession.auth],
+          authorization: [getAuthData(userData)],
           data: {
             asset_owner: userData.accountName,
             asset_id: item.id
@@ -65,7 +65,7 @@ export const riskyAndDangerousMineThunk =
         const action = {
           account: data.game_account,
           name: data.unsafeMineActionName,
-          authorization: [userData.anchorSession.auth],
+          authorization: [getAuthData(userData)],
           data: {
             asset_owner: userData.accountName,
             asset_id: item.id,
@@ -137,7 +137,7 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
     const action = {
       account: data.game_account,
       name: 'revealresult',
-      authorization: [userData.anchorSession.auth],
+      authorization: [getAuthData(userData)],
       data: {
         asset_owner: userData.accountName,
         asset_id: item.id
@@ -249,7 +249,7 @@ export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatc
     const action = {
       account: data.game_account,
       name: data.repairActionName,
-      authorization: [userData.anchorSession.auth],
+      authorization: [getAuthData(userData)],
       data: {
         asset_owner: userData.accountName,
         asset_id: item.id

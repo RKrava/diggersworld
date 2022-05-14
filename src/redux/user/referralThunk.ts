@@ -4,6 +4,7 @@ import { changeUserStatus, setLoading, setMessage } from './userSlice'
 import { sendTransaction } from '../../api/transact.api'
 import { MessageEnum } from '../types'
 import { BalanceApi } from '../../api/balance.api'
+import { getAuthData } from '../../Components/helpers'
 
 export const confirmReferralThunk =
   (referralInviter: string): AppThunk =>
@@ -14,7 +15,7 @@ export const confirmReferralThunk =
         const action = {
           account: data.game_account,
           name: 'setreferal',
-          authorization: [userData.anchorSession.auth],
+          authorization: [getAuthData(userData)],
           data: {
             player: userData.accountName,
             referral_inviter: referralInviter

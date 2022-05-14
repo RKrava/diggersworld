@@ -290,12 +290,23 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                src={shouldBeDisabled ? dangerousMineBtnImg : dangerousMineDisabledBtnImg}
                alt=''
                style={window.innerHeight < 370 ? { top: '80%' } : {}} />
-          <img
-            srcSet={!allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id))) || []) ? repairBtnImg : repairDisabledBtnImg}
-            className='mine-buttons'
-            id='mine-btn-repair'
-            onClick={() => dispatch(repairThunk(selectedItem as InventoryItemType))}
-          />
+          {!allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id))) || []) ?
+            (
+              <img
+                srcSet={repairBtnImg}
+                className='mine-buttons'
+                id='mine-btn-repair'
+                onClick={() => dispatch(repairThunk(selectedItem as InventoryItemType))}
+              />
+            ) : (
+              <img
+                style={{ pointerEvents: 'none' }}
+                srcSet={repairDisabledBtnImg}
+                className='mine-buttons'
+                id='mine-btn-repair'
+              />
+            )}
+
         </div>
       </div>
     </div>

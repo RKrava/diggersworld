@@ -58,10 +58,6 @@ export const moneyDepositWithdrawThunk =
             setTimeout(() => {
               dispatch(updateUserBalanceThunk())
               dispatch(updateGameBalanceThunk())
-              dispatch(setMessage({
-                type: MessageEnum.success,
-                text: `${type === ExchangeTypeEnum.deposit ? 'Deposit' : 'Withdraw'} successful`
-              }))
               dispatch(setLoading(false))
             }, 5000)
           }

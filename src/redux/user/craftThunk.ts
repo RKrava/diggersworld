@@ -31,7 +31,6 @@ export const craftThunk =
           if (newUnStakedList.length - oldUnStakedList.length === 1) {
             dispatch(setUnStakedList(newUnStakedList))
             dispatch(updateGameBalanceThunk())
-            dispatch(setMessage({ type: MessageEnum.success, text: 'Craft successful' }))
             dispatch(setLoading(false))
             clearInterval(transactionHandler)
           }
@@ -48,7 +47,7 @@ export const craftThunk =
           })
       } catch (error) {
         dispatch(setLoading(false))
-        const errorMessage = 'Craft error. Please reload the page. Please reload the page'
+        const errorMessage = 'Craft error. Please reload the page'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
     }

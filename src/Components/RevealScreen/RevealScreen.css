@@ -1,0 +1,30 @@
+.reveal-container {
+	position: relative;
+	width: 100%;
+	text-align: center;
+}
+
+#reveal-screen-submit-btn {
+	width: 18%;
+	bottom: -4%;
+	left: 40%;
+	position: absolute;
+	cursor: pointer;
+}
+
+#reveal-screen-result-message {
+	position: absolute;
+	top: 15%;
+	left: 19%;
+	font-size: 1.6vw;
+	width: 60%;
+	color: #CD5520;
+}
+
+#reveal-screen-header-img {
+	position: absolute;
+	top: -13%;
+	left: 30%;
+	width: 38%;
+}
+

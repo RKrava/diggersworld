@@ -40,6 +40,7 @@ import watchImg from '../../img/mine/watch.png'
 import textDividerImg from '../../img/mine/text-divider.png'
 import timeToMineTextImg from '../../img/mine/time-to-mine.png'
 import { getRewards } from '../Craft/Craft'
+import RiskyDangerousTable from '../RiskyDangerousMineTable/RiskyDangerousTable'
 
 type MinePropsType = {
   active: boolean
@@ -49,6 +50,7 @@ type MinePropsType = {
 type VerifyType = {
   isShow: boolean,
   functionToCall?: AppThunk
+  isRisky?: boolean
   text?: string
 }
 
@@ -159,26 +161,13 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
         changeSureWithRiskyDangerous({ isShow: false, text: '' })
       }}
     >
-      {sureWithRiskyDangerous.isShow && (
-        <div className={'modal-wrapper active'} onClick={(e) => e.stopPropagation()}>
-          <div
-            className={'modal-container active'}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {sureWithRiskyDangerous.text}
-            <img
-              src={yesImg}
-              className='mine-control-button'
-              onClick={() => {
-                dispatch(sureWithRiskyDangerous.functionToCall)
-                changeSureWithRiskyDangerous({ isShow: false, text: '' })
-              }} />
-            <img
-              src={noImg}
-              className='mine-control-button' onClick={() => changeSureWithRiskyDangerous({ isShow: false })} />
-          </div>
-        </div>
-      )}
+      <RiskyDangerousTable
+        active={sureWithRiskyDangerous.isShow}
+        closeHandler={changeSureWithRiskyDangerous}
+        selectedItem={selectedItem as InventoryItemType}
+        isRisky={sureWithRiskyDangerous.isRisky as boolean}
+        submitFunction={sureWithRiskyDangerous.functionToCall}
+      />
       <div
         className={
           active
@@ -275,22 +264,24 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                  shouldBeDisabled && dispatch(safeMineThunk(selectedItem as InventoryItemType))
                }} className={shouldBeDisabled ? 'mine-buttons' : 'mine-buttons disabled'}
                srcSet={shouldBeDisabled ? safeMineBtnImg : safeMineDisabledBtnImg} alt=''
-               style={window.innerHeight < 370 ? {top: '80%'} : {}}/>
+               style={window.innerHeight < 370 ? { top: '80%' } : {}} />
           <img id='mine-btn-risky' onClick={() => {
             if (shouldBeDisabled) {
               changeSureWithRiskyDangerous({
                 isShow: true,
+                isRisky: true,
                 functionToCall: riskyAndDangerousMineThunk(selectedItem as InventoryItemType, true),
                 text: 'Are you sure want to start risky mine?!'
               })
             }
           }} className={shouldBeDisabled ? 'mine-buttons' : 'mine-buttons disabled'}
                src={shouldBeDisabled ? riskyMineBtnImg : riskyMineDisabledBtnImg} alt=''
-               style={window.innerHeight < 370 ? {top: '80%'} : {}} />
+               style={window.innerHeight < 370 ? { top: '80%' } : {}} />
           <img id='mine-btn-dangerous' onClick={() => {
             if (shouldBeDisabled) {
               changeSureWithRiskyDangerous({
                 isShow: true,
+                isRisky: false,
                 functionToCall: riskyAndDangerousMineThunk(selectedItem as InventoryItemType, false),
                 text: 'Are you sure want to start dangerous mine?!'
               })
@@ -298,7 +289,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
           }} className={shouldBeDisabled ? 'mine-buttons' : 'mine-buttons disabled'}
                src={shouldBeDisabled ? dangerousMineBtnImg : dangerousMineDisabledBtnImg}
                alt=''
-               style={window.innerHeight < 370 ? {top: '80%'} : {}}/>
+               style={window.innerHeight < 370 ? { top: '80%' } : {}} />
           <img
             srcSet={!allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id))) || []) ? repairBtnImg : repairDisabledBtnImg}
             className='mine-buttons'

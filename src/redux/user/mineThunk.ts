@@ -1,7 +1,7 @@
 import { AppThunk } from '../store'
 import { InventoryItemType, riskyAndDangerousMineType } from '../../Components/types'
 import { sendTransaction } from '../../api/transact.api'
-import { setLoading, setMessage, setRiskyDangerousError, setRiskyDangerousResult } from './userSlice'
+import { setLoading, setMessage, setRevealMessage, setRiskyDangerousError, setRiskyDangerousResult } from './userSlice'
 import { getStakedListThunk } from './inventoryThunk'
 import { ErrorRiskyDangerousItem, MessageEnum } from '../types'
 import data from '../../data.json'
@@ -155,7 +155,7 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
         const callFunction = () => {
           dispatch(getStakedListThunk())
           dispatch(updateGameBalanceThunk())
-          dispatch(setMessage({ type: MessageEnum.success, text: userResult }))
+          dispatch(setRevealMessage({ text: userResult }))
           dispatch(setRiskyDangerousResult({ isLoading: false, item: null }))
         }
         if (isBurnOrUpgrade) {
@@ -265,7 +265,6 @@ export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatc
       if (mineAsset.durability > item.durability) {
         dispatch(getStakedListThunk())
         dispatch(updateGameBalanceThunk())
-        dispatch(setMessage({ type: MessageEnum.success, text: 'Repair successful' }))
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
       }

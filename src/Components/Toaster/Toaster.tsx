@@ -25,7 +25,7 @@ const Toaster = () => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className='error-container'>
-          <img id='error-background' src={errorBackgroundImg} alt='' />
+          <img className='error-background' src={errorBackgroundImg} alt='' />
           <img id='error-header-img' src={errorHeaderImg} alt='' />
           <img id='error-img' src={errorMainImg} alt='' />
           <span id='error-default-message'>

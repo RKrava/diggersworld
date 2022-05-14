@@ -1,0 +1,215 @@
+.table-container {
+	position: relative;
+}
+
+#table-content-bg-img {
+	position: absolute;
+	top: 18%;
+	left: 11%;
+	width: 79%;
+}
+
+#table-header-name-text {
+	width: 34%;
+	top: -10%;
+	left: 34%;
+	position: absolute;
+}
+
+#table-yes-btn {
+	position: absolute;
+	width: 14%;
+	bottom: -4%;
+	left: 37%;
+	cursor: pointer;
+}
+
+#table-no-btn {
+	position: absolute;
+	width: 14%;
+	bottom: -4%;
+	left: 52%;
+	cursor: pointer;
+}
+
+#table-text {
+	position: absolute;
+	top: 10%;
+	font-size: 1.5vw;
+	left: 23%;
+	color: #CD5520;
+}
+
+#table-content-rarity-text {
+	position: absolute;
+	top: 20%;
+	font-size: 2vw;
+	left: 15%;
+	color: #E05212;
+}
+
+#table-content-epic-text {
+	position: absolute;
+	top: 20%;
+	font-size: 2vw;
+	width: 12%;
+	right: 15%;
+	color: #E05212;
+}
+
+.table-white-bg {
+	width: 60%;
+	position: absolute;
+	left: 14.5%;
+	height: 3vw;
+}
+
+#table-white-bg-1 {
+	top: 27%;
+}
+
+#table-white-bg-2 {
+	top: 34.5%;
+}
+
+#table-white-bg-3 {
+	top: 42%;
+}
+
+#table-white-bg-4 {
+	top: 49.5%;
+}
+
+#table-white-bg-5 {
+	top: 57%;
+}
+
+#table-white-bg-6 {
+	top: 64.5%;
+}
+
+#table-white-bg-7 {
+	top: 72%;
+}
+
+#table-white-bg-8 {
+	top: 79.5%;
+}
+
+.table-violet-bg {
+	width: 10.35%;
+	height: 3vw;
+	position: absolute;
+	right: 15%;
+}
+
+#table-violet-bg-1 {
+	top: 27%;
+}
+
+#table-violet-bg-2 {
+	top: 34.5%
+}
+
+#table-violet-bg-3 {
+	top: 42%;
+}
+
+#table-violet-bg-4 {
+	top: 49.5%;
+}
+
+#table-violet-bg-5 {
+	top: 57%;
+}
+
+#table-violet-bg-6 {
+	top: 64.5%;
+}
+
+#table-violet-bg-7 {
+	top: 72%;
+}
+
+#table-violet-bg-8 {
+	top: 79.5%;
+}
+
+.table-white-text {
+	position: absolute;
+	left: 16%;
+	font-size: 1.5vw;
+	color: #1a1e21;
+}
+
+#table-white-text-1 {
+	top: 28.2%;
+}
+
+#table-white-text-2 {
+	top: 35.8%;
+}
+
+#table-white-text-3 {
+	top: 43.4%;
+}
+
+#table-white-text-4 {
+	top: 50.8%;
+}
+
+#table-white-text-5 {
+	top: 58.2%;
+}
+
+#table-white-text-6 {
+	top: 65.8%;
+}
+
+#table-white-text-7 {
+	top: 73.2%;
+}
+
+#table-white-text-8 {
+	top: 80.6%;
+}
+
+.table-violet-text {
+	position: absolute;
+	left: 75%;
+	width: 10%;
+	font-size: 1.5vw;
+	color: #ffffff;
+}
+
+#table-violet-text-1 {
+	top: 28.2%;
+}
+
+#table-violet-text-2 {
+	top: 35.8%;
+}
+
+#table-violet-text-3 {
+	top: 43.4%;
+}
+
+#table-violet-text-4 {
+	top: 50.8%;
+}
+
+#table-violet-text-5 {
+	top: 58.2%;
+}
+
+#table-violet-text-6 {
+	top: 65.8%;
+}
+
+#table-violet-text-7 {
+	top: 73.2%;
+}
+
+#table-violet-text-8 {
+	top: 80.6%;
+}

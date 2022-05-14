@@ -1,0 +1,17 @@
+.modal-container-reveal {
+	margin-top: 40px;
+	background-size: contain;
+	transform: scale(0.5);
+	transition: 0.4s all;
+	position: relative;
+	width: 80%;
+	height: 80%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+}
+
+.modal-container-reveal.active {
+	transform: scale(1);
+}

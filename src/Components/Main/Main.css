@@ -275,3 +275,37 @@ h4 {
 #main-token-diamonds-count {
 	left: 77%;
 }
+
+#main-add-ref-btn-img {
+	cursor: pointer;
+	position: absolute;
+	top: 14.8%;
+	left: 20%;
+	width: 4%;
+}
+
+#main-link-copied {
+	background: #782803;
+	border-radius: 5px;
+	width: 16%;
+	font-size: 0.9vw;
+	color: #ffffff;
+	position: absolute;
+	text-align: center;
+	top: 46%;
+	left: 13.5%;
+}
+
+#main-link-copied {
+	opacity: 0;
+	animation: ani 1s forwards;
+}
+
+@keyframes ani {
+	0% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}

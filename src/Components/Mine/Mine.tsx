@@ -65,6 +65,8 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
   const [selectedItem, changeSelectedItem] = useState<InventoryItemType | null>(
     null
   )
+  const [isItemHaveFullDurability, changeItemHaveFullDurability] = useState(false)
+
   const {
     seconds,
     minutes,
@@ -152,7 +154,19 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     return Math.floor(timeToReturn)
   }
 
+  const getIsFullDurability = () => {
+    const temp = templates.find(item => item.template_id == selectedItem?.template_id)
+    return temp?.init_durability === selectedItem?.durability
+  }
+
+  useEffect(() => {
+    changeItemHaveFullDurability(getIsFullDurability())
+  }, [selectedItem])
+
+  const allAreNullBoolean = allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id))) || [])
+
   const shouldBeDisabled = (hours === 0 && minutes === 0 && seconds === 0)
+
   return (
     <div
       className={active ? 'modal-wrapper active' : 'modal-wrapper'}
@@ -185,7 +199,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
 
               return (
                 <img
-                  key={item.id}
+                  key={+item.nextMine}
                   src={getInventoryImg(item)}
                   onClick={() => setSelected(item.id)}
                   className={
@@ -262,11 +276,11 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
           <img id='mine-btn-safe'
                onClick={() => {
                  shouldBeDisabled && dispatch(safeMineThunk(selectedItem as InventoryItemType))
-               }} className={shouldBeDisabled ? 'mine-buttons' : 'mine-buttons disabled'}
-               srcSet={shouldBeDisabled ? safeMineBtnImg : safeMineDisabledBtnImg} alt=''
+               }} className={(shouldBeDisabled && selectedItem?.durability) ? 'mine-buttons' : 'mine-buttons disabled'}
+               srcSet={(shouldBeDisabled && selectedItem?.durability) ? safeMineBtnImg : safeMineDisabledBtnImg} alt=''
                style={window.innerHeight < 370 ? { top: '80%' } : {}} />
           <img id='mine-btn-risky' onClick={() => {
-            if (shouldBeDisabled) {
+            if (shouldBeDisabled && isItemHaveFullDurability) {
               changeSureWithRiskyDangerous({
                 isShow: true,
                 isRisky: true,
@@ -274,11 +288,12 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                 text: 'Are you sure want to start risky mine?!'
               })
             }
-          }} className={shouldBeDisabled ? 'mine-buttons' : 'mine-buttons disabled'}
-               src={shouldBeDisabled ? riskyMineBtnImg : riskyMineDisabledBtnImg} alt=''
+          }} className={(shouldBeDisabled && isItemHaveFullDurability) ? 'mine-buttons' : 'mine-buttons disabled'}
+               src={(shouldBeDisabled && isItemHaveFullDurability) ? riskyMineBtnImg : riskyMineDisabledBtnImg} alt=''
                style={window.innerHeight < 370 ? { top: '80%' } : {}} />
+
           <img id='mine-btn-dangerous' onClick={() => {
-            if (shouldBeDisabled) {
+            if (shouldBeDisabled && isItemHaveFullDurability) {
               changeSureWithRiskyDangerous({
                 isShow: true,
                 isRisky: false,
@@ -286,11 +301,11 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                 text: 'Are you sure want to start dangerous mine?!'
               })
             }
-          }} className={shouldBeDisabled ? 'mine-buttons' : 'mine-buttons disabled'}
-               src={shouldBeDisabled ? dangerousMineBtnImg : dangerousMineDisabledBtnImg}
+          }} className={shouldBeDisabled && isItemHaveFullDurability ? 'mine-buttons' : 'mine-buttons disabled'}
+               src={shouldBeDisabled && isItemHaveFullDurability ? dangerousMineBtnImg : dangerousMineDisabledBtnImg}
                alt=''
                style={window.innerHeight < 370 ? { top: '80%' } : {}} />
-          {!allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id))) || []) ?
+          {!allAreNullBoolean ?
             (
               <img
                 srcSet={repairBtnImg}
@@ -306,11 +321,10 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                 id='mine-btn-repair'
               />
             )}
-
         </div>
       </div>
     </div>
   )
 }
 
-export default Mine
+export default React.memo(Mine)

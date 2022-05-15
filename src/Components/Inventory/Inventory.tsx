@@ -27,7 +27,8 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
   const [inventoryType, setInventoryType] = useState('tools')
   const stakedList = useSelector((state: RootState) => state.user.stakedList)
   const unStakedList = useSelector((state: RootState) => state.user.unStakedList)
-  const [selectedItem, changeSelectedItem] = useState<InventoryItemType | null>(null)
+  const [selectedStakedItem, changeSelectedStakedItem] = useState<InventoryItemType | null>(null)
+  const [selectedUnStakedItem, changeSelectedUnStakedItem] = useState<InventoryItemType | null>(null)
 
   const updateInventory = () => {
     dispatch(getUnStakedListThunk())
@@ -36,9 +37,11 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
 
   const setSelected = (id: string, type: string) => {
     if (type === 'staked') {
-      changeSelectedItem(stakedList.find(item => item.id === id) || null)
+      const itemToSelect = stakedList.find(item => item.id === id) || null
+      changeSelectedStakedItem(itemToSelect === selectedStakedItem ? null : itemToSelect)
     } else {
-      changeSelectedItem(unStakedList.find(item => item.id === id) || null)
+      const itemToSelect = unStakedList.find(item => item.id === id) || null
+      changeSelectedUnStakedItem(itemToSelect === selectedUnStakedItem ? null : itemToSelect)
     }
   }
 
@@ -65,38 +68,42 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
           <img id='inventory-header' src={inventoryImg} alt='' />
           <img id='inventory-items-stacked-background' src={inventoryItemsBackground} alt='' />
           <img id='inventory-items-unstacked-background' src={inventoryItemsBackground} alt='' />
-          <img id='inventory-tools-icon' className={inventoryType === 'tools' ? 'selected' : ''} src={toolsTextImg} alt='' onClick={() => setInventoryType('tools')}/>
-          <img id='inventory-membership-icon' className={inventoryType === 'membership' ? 'selected' : ''} src={membershipTextImg} alt='' onClick={() => setInventoryType('membership')}/>
-          <img id='inventory-available-icon' src={availableTextImg} alt=''/>
+          <img id='inventory-tools-icon' className={inventoryType === 'tools' ? 'selected' : ''} src={toolsTextImg}
+               alt='' onClick={() => setInventoryType('tools')} />
+          <img id='inventory-membership-icon' className={inventoryType === 'membership' ? 'selected' : ''}
+               src={membershipTextImg} alt='' onClick={() => setInventoryType('membership')} />
+          <img id='inventory-available-icon' src={availableTextImg} alt='' />
 
-              <InventoryItemList
-                setSelected={setSelected}
-                type='staked'
-                items={stakedList.filter(sl => sl.mineable === (inventoryType === 'tools'))}
-                selectedItem={selectedItem}
-              />
-              <InventoryItemList
-                setSelected={setSelected}
-                type='unstaked'
-                items={unStakedList}
-                selectedItem={selectedItem}
-              />
-          <div className='unstake-button-container' style={window.innerHeight < 370 ? {bottom: '5%'} : {}}>
+          <InventoryItemList
+            setSelected={setSelected}
+            type='staked'
+            items={stakedList.filter(sl => sl.mineable === (inventoryType === 'tools'))}
+            selectedItem={selectedStakedItem}
+          />
+          <InventoryItemList
+            setSelected={setSelected}
+            type='unstaked'
+            items={unStakedList}
+            selectedItem={selectedUnStakedItem}
+          />
+          <div className='unstake-button-container' style={window.innerHeight < 370 ? { bottom: '5%' } : {}}>
             <img
               src={unstakeImg}
+              style={{ ...(!selectedStakedItem && { pointerEvents: 'none' }) }}
               onClick={() => {
-                dispatch(unStakeThunk(selectedItem))
-                changeSelectedItem(null)
+                dispatch(unStakeThunk(selectedStakedItem))
+                changeSelectedStakedItem(null)
               }}
               className='inventory-button unstake-button'
             />
           </div>
-          <div className='stake-button-container' style={window.innerHeight < 370 ? {bottom: '5%'} : {}}>
+          <div className='stake-button-container' style={window.innerHeight < 370 ? { bottom: '5%' } : {}}>
             <img
               src={stakeImg}
+              style={{ ...(!selectedUnStakedItem && { pointerEvents: 'none' }) }}
               onClick={() => {
-                dispatch(stakeThunk(selectedItem))
-                changeSelectedItem(null)
+                dispatch(stakeThunk(selectedUnStakedItem))
+                changeSelectedUnStakedItem(null)
               }}
               className='inventory-button stake-button'
             />

@@ -28,3 +28,23 @@
 	width: 38%;
 }
 
+#reveal-screen-break-img {
+	position: absolute;
+	top: 15%;
+	left: 30%;
+	width: 38%;
+}
+
+#reveal-screen-burn-img {
+	position: absolute;
+	top: 21%;
+	left: 25%;
+	width: 46%;
+}
+
+#reveal-screen-membership-img {
+	position: absolute;
+	top: -11%;
+	left: 1%;
+	width: 100%;
+}

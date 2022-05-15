@@ -23,6 +23,7 @@ export const loginThunk =
 
       dispatch(setLoading(true))
       if (type === 'wax') {
+        newUserData.waxSession.rpcEndpoint = selectedChain
         newUserData.waxSession.login('diggersworld').then((data: any) => {
           dispatch(setUserData({ ...newUserData, accountName: data }))
           dispatch(setLoading(false))

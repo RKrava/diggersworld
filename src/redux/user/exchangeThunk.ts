@@ -21,7 +21,7 @@ export const setFeePercentThunk = (): AppThunk => async (dispatch) => {
 export const moneyDepositWithdrawThunk =
   (tokens: BalanceType, type: ExchangeTypeEnum): AppThunk =>
     async (dispatch, getState) => {
-
+      try {
       const quantities = getTokenQuantities(tokens)
       const userData = getState().user.userData
       const withdrawAction = {
@@ -54,18 +54,26 @@ export const moneyDepositWithdrawThunk =
 
       dispatch(setLoading(true))
 
-      sendTransaction(userData, action).then(
-        ({ transaction }: { transaction: { id: string } }) => {
-          setTimeout(() => {
-            dispatch(updateUserBalanceThunk())
-            dispatch(updateGameBalanceThunk())
-            dispatch(setMessage({
-              type: MessageEnum.success,
-              text: `${type === ExchangeTypeEnum.deposit ? 'Deposit' : 'Withdraw'} successful`
-            }))
+        sendTransaction(userData, action).then(
+          ({ transaction }: { transaction: { id: string } }) => {
+            setTimeout(() => {
+              dispatch(updateUserBalanceThunk())
+              dispatch(updateGameBalanceThunk())
+              dispatch(setLoading(false))
+            }, 5000)
+          }
+        )
+          .catch((error: any) => {
+            if (error.code !== 'E_CANCEL') {
+              const errorMessage = `${type === ExchangeTypeEnum.deposit ? 'Deposit' : 'Withdraw'} error. Please reload the page`
+              dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+            }
             dispatch(setLoading(false))
-          }, 5000)
-        }
-      )
-    }
+          })
+      } catch (e) {
+        dispatch(setLoading(false))
+        const errorMessage = `${type === ExchangeTypeEnum.deposit ? 'Deposit' : 'Withdraw'} error. Please reload the page`
+        dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+      }
+}
 

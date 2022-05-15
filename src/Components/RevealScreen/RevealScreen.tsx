@@ -10,6 +10,8 @@ import { riskyDangerousEnumDescription } from '../helpers'
 import Break from './Break'
 import Burn from './Burn'
 import Membership, { MembershipEnum } from './Membership'
+import Promote from './Promote'
+import Nothing from './Nothing'
 
 const RevealScreen = () => {
   const dispatch = useDispatch()
@@ -23,7 +25,7 @@ const RevealScreen = () => {
     }
   }, [riskyDangerousData.result])
 
-  const resultKey = Object.keys(riskyDangerousEnumDescription).find(key => riskyDangerousEnumDescription[key] === myResultText) || 'MEMBERSHIP3'
+  const resultKey = Object.keys(riskyDangerousEnumDescription).find(key => riskyDangerousEnumDescription[key] === myResultText) || ''
   let componentToShow = <></>
 
   switch (resultKey) {
@@ -45,6 +47,14 @@ const RevealScreen = () => {
     }
     case 'MEMBERSHIP3': {
       componentToShow = <Membership type={MembershipEnum.RUBY} />
+      break
+    }
+    case 'UPGRADE': {
+      componentToShow = <Promote />
+      break
+    }
+    case 'Nothing': {
+      componentToShow = <Nothing />
       break
     }
   }

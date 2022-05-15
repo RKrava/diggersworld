@@ -25,14 +25,14 @@ import membershipRuby from '../img/member_ruby.png'
 
 export const riskyDangerousEnumDescription: { [key: string]: string } = {
   'BURN': 'Something goes wrong, tool is burned.',
-  'UPGRADE': 'The tool has been upgraded',
+  'UPGRADE': 'Hoorah, you tool reach new level!',
   'BREAK': 'Hmmm! Durability lost...',
   'BREAK_RECEIVE': 'The tool has lost all durability and you have received tokens for all durability',
   'RECEIVE_M': 'You have received tokens without durability',
   'RECEIVE_2M': 'You have received tokens*2 without durability',
   'RECEIVE_4M': 'You have received tokens*4 without durability',
   'RECEIVE_FD': 'You have received tokens for full durability',
-  'Nothing': 'Nothing happened',
+  'Nothing': 'Hmmm! Something goes.. goes...',
   'MEMBERSHIP1': 'Receive stone membership',
   'MEMBERSHIP2': 'Receive gold membership',
   'MEMBERSHIP3': 'Receive ruby membership'

@@ -48,3 +48,17 @@
 	left: 1%;
 	width: 100%;
 }
+
+#reveal-screen-promote-img {
+	position: absolute;
+	top: -13%;
+	left: -1%;
+	width: 103%;
+}
+
+#reveal-screen-nothing-img {
+	position: absolute;
+	top: 25%;
+	left: 39%;
+	width: 21%;
+}

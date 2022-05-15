@@ -4,6 +4,11 @@ import { BalanceType, ErrorRiskyDangerousItem, MessageEnum } from '../types'
 import { InventoryItemType, TemplateType, UserDataType, WalletEnum } from '../../Components/types'
 import data from '../../data.json'
 
+export enum MineEnum {
+  DANGEROUS,
+  RISKY
+}
+
 export interface UserState {
   isLoggedIn: boolean
   isLoading: boolean
@@ -30,6 +35,8 @@ export interface UserState {
   revealMessage: {
     text: string | null
   }
+  revealItem: InventoryItemType | null
+  revealType: MineEnum | null
 }
 
 const initialState: UserState = {
@@ -69,7 +76,9 @@ const initialState: UserState = {
   riskyDangerousData: {},
   revealMessage: {
     text: null
-  }
+  },
+  revealItem: null,
+  revealType: null
 }
 
 export const userSlice = createSlice({
@@ -164,6 +173,16 @@ export const userSlice = createSlice({
       } | null>
     ) => {
       state.membership = action.payload
+    },
+    setItemForReveal: (
+      state: UserState,
+      action: PayloadAction<{
+        item: InventoryItemType,
+        type: MineEnum
+      }>
+    ) => {
+      state.revealItem = action.payload.item
+      state.revealType = action.payload.type
     }
   }
 })
@@ -183,7 +202,8 @@ export const {
   setRiskyDangerousError,
   changeUserStatus,
   changeUserMembership,
-  setRevealMessage
+  setRevealMessage,
+  setItemForReveal
 } = userSlice.actions
 
 export default userSlice.reducer

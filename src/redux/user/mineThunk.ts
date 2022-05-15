@@ -1,7 +1,15 @@
 import { AppThunk } from '../store'
 import { InventoryItemType, riskyAndDangerousMineType } from '../../Components/types'
 import { sendTransaction } from '../../api/transact.api'
-import { setLoading, setMessage, setRevealMessage, setRiskyDangerousError, setRiskyDangerousResult } from './userSlice'
+import {
+  MineEnum,
+  setItemForReveal,
+  setLoading,
+  setMessage,
+  setRevealMessage,
+  setRiskyDangerousError,
+  setRiskyDangerousResult
+} from './userSlice'
 import { getStakedListThunk } from './inventoryThunk'
 import { ErrorRiskyDangerousItem, MessageEnum } from '../types'
 import data from '../../data.json'
@@ -112,7 +120,7 @@ export const riskyAndDangerousMineThunk =
             clearInterval(transactionHandler)
           }
         }, 2000)
-
+        dispatch(setItemForReveal({ item, type: type ? MineEnum.RISKY : MineEnum.DANGEROUS }))
         sendTransaction(userData, action).then(() => {
         }).catch((error: any) => {
           if (error.code !== 'E_CANCEL') {

@@ -23,6 +23,7 @@ import IronPng from '../../img/iron.png'
 import DiamondsPng from '../../img/diamonds.png'
 import avatarPng from '../../img/avratar.png'
 import addButtonPng from '../../img/add-button.png'
+import addRefBtnPng from '../../img/add-referral.png'
 import avatarContainerPng from '../../img/avatar-border.png'
 
 type MainPropsType = {}
@@ -34,7 +35,7 @@ const Main: FC<MainPropsType> = () => {
   const [craftActive, setCraftActive] = useState(false)
   const dispatch = useDispatch()
   const [searchParams, setSearchParams] = useSearchParams()
-
+  const [showCopiedLink, changeCopiedLinkShowed] = useState(false)
   const stakedList = useSelector((state: RootState) => state.user.stakedList)
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
   const userData = useSelector((state: RootState) => state.user.userData)
@@ -59,6 +60,25 @@ const Main: FC<MainPropsType> = () => {
         <span id='main-account-name'>
           {userData.accountName}
         </span>
+
+        <img
+          onClick={async () => {
+            const refString = window.location.origin + `?ref=${userData.accountName}`
+            await navigator.clipboard.writeText(refString)
+            changeCopiedLinkShowed(true)
+            setTimeout(() => {
+              changeCopiedLinkShowed(false)
+            }, 1500)
+          }}
+          id='main-add-ref-btn-img'
+          src={addRefBtnPng}
+          alt='' />
+        {showCopiedLink && (
+          <span id='main-link-copied'>
+            Link copied to the clipboard
+          </span>
+        )}
+
 
         <img id='main-sulfur-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
         <img id='main-iron-bg' className='main-block-bg' src={avatarContainerPng} alt='' />

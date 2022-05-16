@@ -12,6 +12,8 @@ import Burn from './Burn'
 import Membership, { MembershipEnum } from './Membership'
 import Promote from './Promote'
 import Nothing from './Nothing'
+import Receive from './Receive'
+import ReceiveBreak from './ReceiveBreak'
 
 const RevealScreen = () => {
   const dispatch = useDispatch()
@@ -25,9 +27,9 @@ const RevealScreen = () => {
     }
   }, [riskyDangerousData.result])
 
-  const resultKey = Object.keys(riskyDangerousEnumDescription).find(key => riskyDangerousEnumDescription[key] === myResultText) || ''
+  let resultKey = Object.keys(riskyDangerousEnumDescription).find(key => riskyDangerousEnumDescription[key] === myResultText) || ''
   let componentToShow = <></>
-
+  console.log(resultKey)
   switch (resultKey) {
     case 'BURN': {
       componentToShow = <Burn />
@@ -57,9 +59,25 @@ const RevealScreen = () => {
       componentToShow = <Nothing />
       break
     }
+    case 'RECEIVE_M': {
+      componentToShow = <Receive multiplier={1} />
+      break
+    }
+    case 'RECEIVE_2M': {
+      componentToShow = <Receive multiplier={2} />
+      break
+    }
+    case 'RECEIVE_FD': {
+      componentToShow = <Receive />
+      break
+    }
+    case 'BREAK_RECEIVE': {
+      componentToShow = <ReceiveBreak />
+      break
+    }
   }
 
-  return (
+  return revealMessage?.text ? (
     <div className={revealMessage?.text || resultKey ? 'modal-wrapper active' : 'modal-wrapper'}>
       <div
         className={revealMessage?.text || resultKey ? 'modal-container-exchange active' : 'modal-container-exchange'}
@@ -73,14 +91,16 @@ const RevealScreen = () => {
           </span>
           {componentToShow}
           <img
-            onClick={() => dispatch(setRevealMessage({ text: null }))}
+            onClick={() => {
+              dispatch(setRevealMessage({ text: null }))
+            }}
             id='reveal-screen-submit-btn'
             src={confirmButtonImg} alt=''
           />
         </div>
       </div>
     </div>
-  )
+  ) : null
 }
 
 export default RevealScreen

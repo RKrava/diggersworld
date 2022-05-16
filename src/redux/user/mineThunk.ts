@@ -15,7 +15,7 @@ import { ErrorRiskyDangerousItem, MessageEnum } from '../types'
 import data from '../../data.json'
 import { updateGameBalanceThunk } from './balanceThunk'
 import { MineApi } from '../../api/mine.api'
-import { getUserMineResult } from '../../Components/helpers'
+import { getUserMineResult, riskyDangerousEnumDescription } from '../../Components/helpers'
 import { InventoryApi } from '../../api/inventory.api'
 import { getAxiosRequestData } from '../helpers'
 
@@ -156,7 +156,7 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
       const toolsList = await InventoryApi.getToolsTable(userData.accountName)
       const mineAsset = toolsList.data.rows
         .find((row: { asset_id: string; }) => row.asset_id === item.id)
-      const isBurnOrUpgrade = userResult === 'The tool has been burned' || userResult === 'The tool has been upgraded'
+      const isBurnOrUpgrade = userResult === riskyDangerousEnumDescription['BURN'] || userResult === riskyDangerousEnumDescription['UPGRADE']
       const isSuccessTime = mineAsset?.next_mine * 1000 > Date.now()
 
       if (isSuccessTime || isBurnOrUpgrade) {
@@ -169,7 +169,7 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
         if (isBurnOrUpgrade) {
           setTimeout(() => {
             callFunction()
-          }, 5000)
+          }, 8000)
         } else {
           callFunction()
         }

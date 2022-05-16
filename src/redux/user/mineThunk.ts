@@ -230,11 +230,7 @@ export const checkRiskyDangerousError =
             newList.push({ ...item, ...foundedErrorItem })
           }
         })
-        newList.length && dispatch(setMessage({
-          type: MessageEnum.warning,
-          text: 'You have uncompleted unsafe mines'
-        }))
-        dispatch(setRiskyDangerousError(newList))
+        dispatch(continueRiskyDangerousProcess(newList[0] as InventoryItemType & ErrorRiskyDangerousItem, !!newList[0]?.risky_m))
       } catch (error) {
         dispatch(setLoading(false))
         const errorMessage = 'Failed to check uncompleted unsafe mines'

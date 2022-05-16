@@ -13,6 +13,8 @@ import chooseTextImg from '../../img/choose_text.png'
 import chooseSecondBgImg from '../../img/choose_backgorund.png'
 import waxButtonImg from '../../img/wax_btn.png'
 import anchorButtonImg from '../../img/anchor_btn.png'
+import { setMessage } from '../../redux/user/userSlice'
+import { MessageEnum } from '../../redux/types'
 
 type LoginChoosePropsType = {
   active: boolean,
@@ -48,7 +50,8 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
           <img id='choose-header' src={chooseHeaderImg} alt='' />
           <img id='choose-text' src={chooseTextImg} alt='' />
           <img id='choose-second-background' src={chooseSecondBgImg} alt='' />
-          <img className='choose-button' id='wax-button' src={waxButtonImg} alt='' onClick={() => dispatch(loginThunk(WalletEnum.wax, selectedChain))} />
+          <img className='choose-button' id='wax-button' src={waxButtonImg} alt='' onClick={() => dispatch(
+            dispatch(setMessage({ type: MessageEnum.error, text: 'Wax wallet is not available on test net' })))} />
           <img className='choose-button' id='anchor-button' src={anchorButtonImg} alt='' onClick={() => dispatch(loginThunk(WalletEnum.anchor, selectedChain))} />
         </div>
         {/*<p className='login-choose-header'>Select wallet</p>*/}

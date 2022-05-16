@@ -1,4 +1,4 @@
-import React, { FC } from 'react'
+import React, { FC, useEffect, useState } from 'react'
 import './RiskyDangerousResult.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../redux/store'
@@ -8,6 +8,7 @@ import revealBorderImg from '../../img/reveal/reveal-border.png'
 
 const RiskyDangerousResult: FC = () => {
   const riskyDangerousData = useSelector((state: RootState) => state.user.riskyDangerousData)
+
   const dispatch = useDispatch()
   return (
     <div className={riskyDangerousData?.resultItem ? 'modal-wrapper active' : 'modal-wrapper'}>

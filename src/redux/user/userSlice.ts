@@ -37,9 +37,11 @@ export interface UserState {
   }
   revealItem: InventoryItemType | null
   revealType: MineEnum | null
+  rpcEndpoint: string
 }
 
 const initialState: UserState = {
+  rpcEndpoint: '',
   message: {
     type: MessageEnum.noType,
     text: null
@@ -183,6 +185,14 @@ export const userSlice = createSlice({
     ) => {
       state.revealItem = action.payload.item
       state.revealType = action.payload.type
+    },
+    updateRpcEndpoint: (
+      state: UserState,
+      action: PayloadAction<{
+        link: string
+      }>
+    ) => {
+      state.rpcEndpoint = action.payload.link
     }
   }
 })
@@ -203,7 +213,8 @@ export const {
   changeUserStatus,
   changeUserMembership,
   setRevealMessage,
-  setItemForReveal
+  setItemForReveal,
+  updateRpcEndpoint
 } = userSlice.actions
 
 export default userSlice.reducer

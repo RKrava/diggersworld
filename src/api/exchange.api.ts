@@ -2,9 +2,10 @@ import axios from 'axios'
 import data from '../data.json'
 
 export const ExchangeApi = {
-  updateFeePercent: () => {
+  updateFeePercent: (rpcEndpoint: string) => {
+
     return axios
-      .post(data.apiGetTableRowsUrl, {
+      .post(rpcEndpoint + data.apiGetTableRowsUrl, {
         json: true,
         code: data.game_account,
         table: data.exchangeFeeTable,

@@ -2,8 +2,9 @@ import axios from 'axios'
 import data from '../data.json'
 
 export const BalanceApi = {
-  updateUserBalance: async (accountName: string) => {
-    const userBalanceUrl = data.userBalanceUrl
+  updateUserBalance: async (accountName: string, rpcEndpoint: string) => {
+    const userBalanceUrl = rpcEndpoint + data.userBalanceUrl
+    console.log(userBalanceUrl)
     const code = data.token_address
 
     return axios.all([
@@ -24,8 +25,8 @@ export const BalanceApi = {
       })
     ])
   },
-  updateGameBalance: async (accountName: string) => {
-    const gameBalanceUrl = data.apiGetTableRowsUrl
+  updateGameBalance: async (accountName: string, rpcEndpoint: string) => {
+    const gameBalanceUrl = rpcEndpoint + data.apiGetTableRowsUrl
 
     return axios.post(gameBalanceUrl, {
       code: data.game_account,

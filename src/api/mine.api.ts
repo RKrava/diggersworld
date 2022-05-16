@@ -3,8 +3,8 @@ import axios from 'axios'
 import { riskyAndDangerousMineType } from '../Components/types'
 
 export const MineApi = {
-  getRiskyAndDangerousMineData: async (inputData: riskyAndDangerousMineType) => {
-    const apiUrl = data.apiGetTableRowsUrl
+  getRiskyAndDangerousMineData: async (inputData: riskyAndDangerousMineType, rpcEndpoint: string) => {
+    const apiUrl = rpcEndpoint + data.apiGetTableRowsUrl
 
     return axios.post(apiUrl, inputData)
   }

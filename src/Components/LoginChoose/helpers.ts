@@ -1,4 +1,4 @@
-export const shuffle = (array: Array<{ chainId: string, nodeUrl: string }>) => {
+export const shuffle = (array: Array<{ chainId?: string, nodeUrl: string }>) => {
   return array.sort(() => Math.random() - 0.5)
 }
 
@@ -8,17 +8,22 @@ export const chainsData = shuffle([
     //nodeUrl: 'https://wax.greymass.com',
     chainId:
       'f16b1833c747c43682f4386fca9cbb327929334a762755ebec17f6f23c9b8a12',
-    nodeUrl: 'https://waxtestnet.greymass.com'
+    nodeUrl: 'https://testnet.wax.eosdetroit.io'
+  },
+  {
+    nodeUrl: 'https://wax.pink.gg'
+  },
+  {
+    nodeUrl: 'https://wax.cryptolions.io'
+  },
+  {
+    nodeUrl: 'https://api.waxsweden.org'
+  },
+  {
+    nodeUrl: 'https://chain.wax.io'
+  },
+  {
+    nodeUrl: 'https://wax.eosphere.io'
   }
-  // {
-  //   chainId:
-  //     'fa16b1833c747c43682f4386fca9cbb327929334a762755ebec17f6f23c9b8a12',
-  //   nodeUrl: 'test'
-  // },
-  // {
-  //   chainId:
-  //     'f16b1833c747c4g3682f4386fca9cbb327929334a762755ebec17f6f23c9b8a12',
-  //   nodeUrl: 'test2'
-  // }
 ])
 

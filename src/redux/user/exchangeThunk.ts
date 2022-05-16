@@ -1,17 +1,21 @@
 import { AppThunk } from '../store'
 import { ExchangeApi } from '../../api/exchange.api'
-import { setFeePercent, setLoading, setMessage } from './userSlice'
+import { setFeePercent, setLoading, setMessage, updateRpcEndpoint } from './userSlice'
 import { sendTransaction } from '../../api/transact.api'
 import { getTokenQuantities } from '../../Components/Exchange/helpers'
 import { BalanceType, ExchangeTypeEnum, MessageEnum } from '../types'
 import { updateGameBalanceThunk, updateUserBalanceThunk } from './balanceThunk'
 import data from '../../data.json'
+import { chainsData } from '../../Components/LoginChoose/helpers'
 
-export const setFeePercentThunk = (): AppThunk => async (dispatch) => {
+export const setFeePercentThunk = (): AppThunk => async (dispatch, getState) => {
   try {
-    const response = await ExchangeApi.updateFeePercent()
+    const rpcEndpoint = getState().user.rpcEndpoint
+    const response = await ExchangeApi.updateFeePercent(rpcEndpoint)
     dispatch(setFeePercent(response.data.rows[0].fee))
   } catch (error) {
+    const index = Math.floor(Math.random() * chainsData.length)
+    dispatch(updateRpcEndpoint({ link: chainsData[index].nodeUrl }))
     const errorMessage = 'Unable to load fee percent. Please reload the page'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
   }

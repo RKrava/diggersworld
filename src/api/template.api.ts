@@ -11,9 +11,9 @@ const api = new ExplorerApi(
 )
 
 export const TemplateApi = {
-  getItems: async () => {
+  getItems: async (rpcEndpoint: string) => {
     const templateList: Array<TemplateType> = []
-    const response = await axios.post(data.apiGetTableRowsUrl, {
+    const response = await axios.post(rpcEndpoint + data.apiGetTableRowsUrl, {
       'code': data.game_account,
       'table': data.templateToolsTable,
       'scope': data.game_account,

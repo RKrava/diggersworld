@@ -1,17 +1,25 @@
 import { InventoryApi } from '../../api/inventory.api'
 import { AppThunk } from '../store'
-import { changeUserMembership, setLoading, setMessage, setStakedList, setUnStakedList } from './userSlice'
+import {
+  changeUserMembership,
+  setLoading,
+  setMessage,
+  setStakedList,
+  setUnStakedList,
+  updateRpcEndpoint
+} from './userSlice'
 import { InventoryItemType, MembershipData } from '../../Components/types'
 import { sendTransaction } from '../../api/transact.api'
 import { MessageEnum } from '../types'
 import data from '../../data.json'
+import { chainsData } from '../../Components/LoginChoose/helpers'
 
 export const getStakedListThunk =
   (): AppThunk => async (dispatch, getState) => {
     try {
       const accountName = getState().user.userData.accountName
-
-      const stakedList = await InventoryApi.getStakedList(accountName)
+      const rpcEndpoint = getState().user.rpcEndpoint
+      const stakedList = await InventoryApi.getStakedList(accountName, rpcEndpoint)
 
       const stoneMember = !!stakedList.find(listItem => listItem.template_id === '417439') ? '417439' : ''
       const goldMember = !!stakedList.find(listItem => listItem.template_id === '417440') ? '417440' : ''
@@ -25,6 +33,8 @@ export const getStakedListThunk =
 
       dispatch(setStakedList(stakedList))
     } catch (error) {
+      const index = Math.floor(Math.random() * chainsData.length)
+      dispatch(updateRpcEndpoint({ link: chainsData[index].nodeUrl }))
       const errorMessage = 'Unable to load staked list. Please reload the page'
       dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
     }
@@ -47,7 +57,7 @@ export const getUnStakedListThunk =
 export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => async (dispatch, getState) => {
   try {
     if (!inventory) throw 'No item selected'
-
+    const rpcEndpoint = getState().user.rpcEndpoint
     const oldStakedList = getState().user.stakedList
     const oldUnStakedList = getState().user.unStakedList
     const userData = getState().user.userData
@@ -67,7 +77,7 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
 
     const transactionHandler = setInterval(async () => {
       const newUnStakedList = await InventoryApi.getUnStakedList(userData.accountName)
-      const newStakedList = await InventoryApi.getStakedList(userData.accountName)
+      const newStakedList = await InventoryApi.getStakedList(userData.accountName, rpcEndpoint)
       if (newStakedList.length - oldStakedList.length === 1 &&
         oldUnStakedList.length - newUnStakedList.length === 1) {
         newStakedList.sort((a, b) => {
@@ -103,8 +113,12 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
         }
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
+        const index = Math.floor(Math.random() * chainsData.length)
+        dispatch(updateRpcEndpoint({ link: chainsData[index].nodeUrl }))
       })
   } catch (error) {
+    const index = Math.floor(Math.random() * chainsData.length)
+    dispatch(updateRpcEndpoint({ link: chainsData[index].nodeUrl }))
     dispatch(setLoading(false))
     const errorMessage = 'Stake error. Please reload the page'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
@@ -114,7 +128,7 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
 export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => async (dispatch, getState) => {
   try {
     if (!inventory) throw 'No item selected'
-
+    const rpcEndpoint = getState().user.rpcEndpoint
     const oldStakedList = getState().user.stakedList
     const oldUnStakedList = getState().user.unStakedList
     const userData = getState().user.userData
@@ -133,7 +147,7 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
 
     const transactionHandler = setInterval(async () => {
       const newUnStakedList = await InventoryApi.getUnStakedList(userData.accountName)
-      const newStakedList = await InventoryApi.getStakedList(userData.accountName)
+      const newStakedList = await InventoryApi.getStakedList(userData.accountName, rpcEndpoint)
       if (newUnStakedList.length - oldUnStakedList.length === 1 &&
         oldStakedList.length - newStakedList.length === 1) {
         newStakedList.sort((a, b) => {
@@ -172,8 +186,12 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
         }
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
+        const index = Math.floor(Math.random() * chainsData.length)
+        dispatch(updateRpcEndpoint({ link: chainsData[index].nodeUrl }))
       })
   } catch (error) {
+    const index = Math.floor(Math.random() * chainsData.length)
+    dispatch(updateRpcEndpoint({ link: chainsData[index].nodeUrl }))
     dispatch(setLoading(false))
     const errorMessage = 'Unstake error. Please reload the page'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))

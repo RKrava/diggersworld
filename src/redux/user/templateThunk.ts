@@ -1,12 +1,14 @@
 import { AppThunk } from '../store'
-import { setMessage, setTemplates } from './userSlice'
+import { setMessage, setTemplates, updateRpcEndpoint } from './userSlice'
 import { TemplateApi } from '../../api/template.api'
 import { MessageEnum } from '../types'
+import { chainsData } from '../../Components/LoginChoose/helpers'
 
 export const getTemplatesThunk =
-  (): AppThunk => async (dispatch) => {
+  (): AppThunk => async (dispatch, getState) => {
     try {
-      const templates = await TemplateApi.getItems()
+      const rpcEndpoint = 'https://testnet.wax.eosdetroit.io'
+      const templates = await TemplateApi.getItems(rpcEndpoint)
       if (templates.length) {
         const rare: any = []
         const common: any = []
@@ -36,6 +38,8 @@ export const getTemplatesThunk =
         dispatch(setTemplates(result))
       }
     } catch (error) {
+      const index = Math.floor(Math.random() * chainsData.length)
+      dispatch(updateRpcEndpoint({ link: chainsData[index].nodeUrl }))
       const errorMessage = 'Failed to load templates. Please reload the page'
       dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
     }

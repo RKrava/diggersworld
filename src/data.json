@@ -1,6 +1,6 @@
 {
-  "userBalanceUrl": "https://testnet.wax.eosdetroit.io/v1/chain/get_currency_balance",
-  "apiGetTableRowsUrl": "https://testnet.wax.eosdetroit.io/v1/chain/get_table_rows",
+  "userBalanceUrl": "/v1/chain/get_currency_balance",
+  "apiGetTableRowsUrl": "/v1/chain/get_table_rows",
   "baseImgLink": "https://gateway.ipfs.io/ipfs/",
   "apiEndPointUrl": "https://test.wax.api.atomicassets.io",
   "rpcEndpoint": "https://wax.greymass.com",

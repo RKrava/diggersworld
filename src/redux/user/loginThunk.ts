@@ -1,5 +1,5 @@
 import { AppThunk } from '../store'
-import { setLoading, setMessage, setUserData } from './userSlice'
+import { setLoading, setMessage, setUserData, updateRpcEndpoint } from './userSlice'
 import { MessageEnum } from '../types'
 import { WalletEnum } from '../../Components/types'
 import AnchorLink from 'anchor-link'
@@ -22,6 +22,8 @@ export const loginThunk =
       newUserData.loginType = type
 
       dispatch(setLoading(true))
+      
+      dispatch(updateRpcEndpoint({ link: selectedChain.nodeUrl }))
       if (type === 'wax') {
         newUserData.waxSession.login('diggersworld').then((data: any) => {
           dispatch(setUserData({ ...newUserData, accountName: data }))

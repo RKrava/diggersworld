@@ -62,3 +62,71 @@
 	left: 39%;
 	width: 21%;
 }
+
+#reveal-screen-receive-img {
+	position: absolute;
+	top: 29%;
+	left: 41%;
+	width: 17%;
+}
+
+#reveal-screen-receive-token-img {
+	position: absolute;
+	top: 37%;
+	left: 43%;
+	width: 12%;
+}
+
+#reveal-screen-receive-token-count {
+	position: absolute;
+	top: 64%;
+	left: 44%;
+	width: 10%;
+	text-align: center;
+	color: #ffffff;
+	font-size: 4vw;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#reveal-screen-receive-break-img {
+	position: absolute;
+	top: 16%;
+	left: 13%;
+	width: 38%;
+}
+
+
+#reveal-screen-receive-break-plate-img {
+	position: absolute;
+	top: 39%;
+	left: 59%;
+	width: 14%;
+}
+
+#reveal-screen-receive-break-token-img {
+	position: absolute;
+	top: 44%;
+	left: 61%;
+	width: 10%;
+}
+
+#reveal-screen-receive-break-token-count {
+	position: absolute;
+	top: 67%;
+	left: 61%;
+	width: 10%;
+	text-align: center;
+	color: #ffffff;
+	font-size: 4vw;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+}
+
+#reveal-screen-receive-break-arrow-img {
+	position: absolute;
+	top: 49%;
+	left: 48.5%;
+	width: 7%;
+}

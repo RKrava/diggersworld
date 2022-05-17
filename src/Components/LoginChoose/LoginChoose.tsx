@@ -18,17 +18,14 @@ import { MessageEnum } from '../../redux/types'
 
 type LoginChoosePropsType = {
   active: boolean,
-  setActive: (isActive: boolean) => void
+  setActive: (isActive: boolean) => void,
+  changeSelectedChain: any,
+  selectedChain: any
 }
 
-const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
-  const chains = chainsData
-  const [selectedChain, changeSelectedChain] = useState<{ chainId: string, nodeUrl: string } | {}>(chains[0])
+const LoginChoose: FC<LoginChoosePropsType> = ({ selectedChain, changeSelectedChain, active, setActive }) => {
+
   const dispatch = useDispatch()
-  const [width] = useWindowSize()
-
-  const WIDTH_BREAKPOINT = 1050;
-
   useEffect(() => {
     return () => {
       changeSelectedChain({}) // This worked for me
@@ -50,35 +47,11 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ active, setActive }) => {
           <img id='choose-header' src={chooseHeaderImg} alt='' />
           <img id='choose-text' src={chooseTextImg} alt='' />
           <img id='choose-second-background' src={chooseSecondBgImg} alt='' />
-          <img className='choose-button' id='wax-button' src={waxButtonImg} alt='' onClick={() => dispatch(
-            dispatch(setMessage({ type: MessageEnum.error, text: 'Wax wallet is not available on test net' })))} />
-          <img className='choose-button' id='anchor-button' src={anchorButtonImg} alt='' onClick={() => dispatch(loginThunk(WalletEnum.anchor, selectedChain))} />
+          <img className='choose-button' id='wax-button' src={waxButtonImg} alt=''
+               onClick={() => dispatch(loginThunk(WalletEnum.wax, selectedChain))} />
+          <img className='choose-button' id='anchor-button' src={anchorButtonImg} alt=''
+               onClick={() => dispatch(loginThunk(WalletEnum.anchor, selectedChain))} />
         </div>
-        {/*<p className='login-choose-header'>Select wallet</p>*/}
-        {/*<button className='login-choose-button' onClick={() => dispatch(loginThunk(WalletEnum.wax, selectedChain))}>*/}
-        {/*  <img*/}
-        {/*    style={{ margin: width < WIDTH_BREAKPOINT ? '0 auto' : '0 2.4rem', width: '4.5rem' }}*/}
-        {/*    className='login-button--img'*/}
-        {/*    src={waxImg}*/}
-        {/*    alt='wax-cloud-wallet'*/}
-        {/*  />*/}
-        {/*  {width > WIDTH_BREAKPOINT && (*/}
-        {/*    <p className='login-button--text'>Wax Wallet</p>*/}
-        {/*  )}*/}
-        {/*</button>*/}
-        {/*<button className='login-choose-button' onClick={() => dispatch(loginThunk(WalletEnum.anchor, selectedChain))}>*/}
-        {/*  <img*/}
-        {/*    style={{ margin: width < WIDTH_BREAKPOINT ? '0 auto' : '0 2.4rem' }}*/}
-        {/*    className='login-button--img'*/}
-        {/*    id='login-img-anchor'*/}
-        {/*    src={anchorImg}*/}
-        {/*    alt='anchor'*/}
-        {/*  />*/}
-        {/*  {width > WIDTH_BREAKPOINT && (*/}
-        {/*    <p className='login-button--text'>Anchor</p>*/}
-        {/*  )}*/}
-        {/*</button>*/}
-
       </div>
     </div>
   )

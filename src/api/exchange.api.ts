@@ -1,10 +1,12 @@
 import axios from 'axios'
 import data from '../data.json'
+import { chainsData } from '../Components/LoginChoose/helpers'
 
 export const ExchangeApi = {
   updateFeePercent: () => {
+    const index = Math.floor(Math.random() * chainsData.length)
     return axios
-      .post(data.apiGetTableRowsUrl, {
+      .post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
         json: true,
         code: data.game_account,
         table: data.exchangeFeeTable,

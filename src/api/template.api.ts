@@ -3,6 +3,7 @@ import { ExplorerApi } from 'atomicassets'
 import { TemplateType } from '../Components/types'
 import data from '../data.json'
 import { getBalanceTypeFromArray } from '../Components/helpers'
+import { chainsData } from '../Components/LoginChoose/helpers'
 
 const api = new ExplorerApi(
   data.apiEndPointUrl,
@@ -13,7 +14,8 @@ const api = new ExplorerApi(
 export const TemplateApi = {
   getItems: async () => {
     const templateList: Array<TemplateType> = []
-    const response = await axios.post(data.apiGetTableRowsUrl, {
+    const index = Math.floor(Math.random() * chainsData.length)
+    const response = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
       'code': data.game_account,
       'table': data.templateToolsTable,
       'scope': data.game_account,

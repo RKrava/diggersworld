@@ -98,9 +98,15 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
     }, 2000)
     sendTransaction(userData, action)
       .catch((error: any) => {
-        if (error.code !== 'E_CANCEL') {
-          const message = 'Stake error'
+        if (error.message.includes("assertion failure with message")) {
+          const message = error.message.replace("assertion failure with message:", '')
           dispatch(setMessage({ type: MessageEnum.error, text: message }))
+        }
+        else {
+          if (error.code !== 'E_CANCEL') {
+            const message = 'Stake error'
+            dispatch(setMessage({ type: MessageEnum.error, text: message }))
+          }
         }
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
@@ -167,9 +173,15 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
 
     sendTransaction(userData, action)
       .catch((error: any) => {
-        if (error.code !== 'E_CANCEL') {
-          const message = 'Unstake error'
+        if (error.message.includes("assertion failure with message")) {
+          const message = error.message.replace("assertion failure with message:", '')
           dispatch(setMessage({ type: MessageEnum.error, text: message }))
+        }
+        else {
+          if (error.code !== 'E_CANCEL') {
+            const message = 'Unstake error'
+            dispatch(setMessage({ type: MessageEnum.error, text: message }))
+          }
         }
         dispatch(setLoading(false))
         clearInterval(transactionHandler)

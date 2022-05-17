@@ -3,7 +3,7 @@
   "apiGetTableRowsUrl": "/v1/chain/get_table_rows",
   "baseImgLink": "https://gateway.ipfs.io/ipfs/",
   "apiEndPointUrl": "https://wax.api.atomicassets.io",
-  "rpcEndpoint": "https://wax.greymass.com",
+  "rpcEndpoint": "https://chain.wax.io",
   "game_account": "diggerstestg",
   "token_address": "diggerstestt",
   "atomicAssetsAccountName": "atomicassets",

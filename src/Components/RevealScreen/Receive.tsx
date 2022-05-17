@@ -37,11 +37,11 @@ const Receive = ({ multiplier }: ReceiveType) => {
       <img id='reveal-screen-receive-token-img' src={set[template?.type || '']} alt='' />
       {multiplier ? (
         <span id='reveal-screen-receive-token-count'>
-        {(template as any)?.rewards[template?.type || ''] * setNum[revealType as MineEnum] * (multiplier as number)}
+        {Number((template as any)?.rewards[template?.type || '']) * Number(setNum[revealType as MineEnum]) * (multiplier as number)}
       </span>
       ) : (
         <span id='reveal-screen-receive-token-count'>
-          {(template as any)?.rewards[template?.type || ''] * (revealItem?.durability || 1)}
+          {Number((template as any)?.rewards[template?.type || '']) * (Number(revealItem?.durability) || 1)}
       </span>
       )}
 

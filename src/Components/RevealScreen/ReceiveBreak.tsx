@@ -36,7 +36,7 @@ const ReceiveBreak = () => {
       <img id='reveal-screen-receive-break-plate-img' srcSet={plateImg} alt='' />
       <img id='reveal-screen-receive-break-token-img' src={set[template?.type || '']} alt='' />
       <span id='reveal-screen-receive-break-token-count'>
-        {(template as any)?.rewards[template?.type || ''] * setNum[revealType as MineEnum]}
+        {Number((template as any)?.rewards[template?.type || '']) * Number(setNum[revealType as MineEnum])}
       </span>
 
     </>

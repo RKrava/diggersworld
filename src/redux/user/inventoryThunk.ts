@@ -98,11 +98,12 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
     }, 5000)
     sendTransaction(userData, action)
       .catch((error: any) => {
-        if (error.json.error.name === "tx_cpu_usage_exceeded") {
-          const message = error.json.error.what;
+        if (error?.json?.error?.name === 'tx_cpu_usage_exceeded' ||
+          error?.json?.error?.name === 'tx_ram_usage_exceeded' ||
+          error?.json?.error?.name === 'tx_net_usage_exceeded') {
+          const message = error.json.error.what
           dispatch(setMessage({ type: MessageEnum.error, text: message }))
-        }
-      else {
+        } else {
         if (error.message.includes("assertion failure with message")) {
           const message = error.message.replace("assertion failure with message:", '')
           dispatch(setMessage({ type: MessageEnum.error, text: message }))
@@ -178,11 +179,12 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
 
     sendTransaction(userData, action)
       .catch((error: any) => {
-        if (error.json.error.name === "tx_cpu_usage_exceeded") {
-          const message = error.json.error.what;
+        if (error?.json?.error?.name === 'tx_cpu_usage_exceeded' ||
+          error?.json?.error?.name === 'tx_ram_usage_exceeded' ||
+          error?.json?.error?.name === 'tx_net_usage_exceeded') {
+          const message = error.json.error.what
           dispatch(setMessage({ type: MessageEnum.error, text: message }))
-        }
-        else {
+        } else {
           if (error.message.includes("assertion failure with message")) {
             const message = error.message.replace("assertion failure with message:", '')
             dispatch(setMessage({ type: MessageEnum.error, text: message }))

@@ -64,7 +64,7 @@ export const TemplateApi = {
         }
       )
     )
-    console.log(templateList)
+    
     return templateList
   }
 }

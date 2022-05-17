@@ -29,7 +29,7 @@ const RevealScreen = () => {
 
   let resultKey = Object.keys(riskyDangerousEnumDescription).find(key => riskyDangerousEnumDescription[key] === myResultText) || ''
   let componentToShow = <></>
-  console.log(resultKey)
+  
   switch (resultKey) {
     case 'BURN': {
       componentToShow = <Burn />

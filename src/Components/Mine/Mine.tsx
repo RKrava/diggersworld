@@ -210,7 +210,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
 
               return (
                 <img
-                  key={+item.nextMine}
+                  key={`${item.nextMine} + ${item.id}`}
                   src={getInventoryImg(item)}
                   onClick={() => setSelected(item.id)}
                   className={
@@ -338,4 +338,4 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
   )
 }
 
-export default React.memo(Mine)
+export default Mine

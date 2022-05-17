@@ -118,33 +118,33 @@ export const getStringFromUpperCase = (message: string) => (message?.slice(0, 1)
 export const getInventoryImg = (item: InventoryItemType) => {
   if (!item) return ''
   switch (item.template_id) {
-    case '513145':
+    case '485363':
       return inventoryBombC
-    case '513150':
+    case '485369':
       return inventoryPickC
-    case '513154':
+    case '485367':
       return inventoryHammerR
-    case '513155':
+    case '485368':
       return inventoryHammerE
-    case '513152':
+    case '485371':
       return inventoryPickE
-    case '513151':
+    case '485370':
       return inventoryPickR
-    case '513147':
+    case '485365':
       return inventoryBombE
-    case '513146':
+    case '485364':
       return inventoryBombR
-    case '513148':
+    case '514086':
       return inventoryBombL
-    case '513156':
+    case '514087':
       return inventoryHammerL
-    case '513153':
+    case '514088':
       return inventoryPickL
-    case '513157':
+    case '514074':
       return membershipStone
-    case '513158':
+    case '514077':
       return membershipGold
-    case '513159':
+    case '514078':
       return membershipRuby
 
   }
@@ -153,21 +153,21 @@ export const getInventoryImg = (item: InventoryItemType) => {
 export const getCraftImages = (template: TemplateType) => {
 
   switch (`${template.template_id}`) {
-    case '403093':
+    case '485363':
       return craftBombC
-    case '403095':
+    case '485369':
       return craftPickC
-    case '403096':
+    case '485367':
       return craftHammerR
-    case '403097':
+    case '485368':
       return craftHammerE
-    case '403098':
+    case '485371':
       return craftPickE
-    case '403099':
+    case '485370':
       return craftPickR
-    case '403102':
+    case '485365':
       return craftBombE
-    case '403104':
+    case '485364':
       return craftBombR
   }
 }
@@ -176,7 +176,7 @@ export const getAuthData = (userData : UserDataType) => {
   if (userData.loginType === 'wax') {
     return {
       actor: userData.waxSession.userAccount,
-      permission: 'active',
+      permission: 'active'
     }
   }
   else {

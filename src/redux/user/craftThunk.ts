@@ -39,11 +39,12 @@ export const craftThunk =
 
         sendTransaction(userData, action)
           .catch((error: any) => {
-            if (error.json.error.name === "tx_cpu_usage_exceeded") {
-              const message = error.json.error.what;
+            if (error?.json?.error?.name === 'tx_cpu_usage_exceeded' ||
+              error?.json?.error?.name === 'tx_ram_usage_exceeded' ||
+              error?.json?.error?.name === 'tx_net_usage_exceeded') {
+              const message = error.json.error.what
               dispatch(setMessage({ type: MessageEnum.error, text: message }))
-            }
-            else {
+            } else {
               if (error.code !== 'E_CANCEL') {
                 const errorMessage = 'Craft error. Please reload the page'
                 dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))

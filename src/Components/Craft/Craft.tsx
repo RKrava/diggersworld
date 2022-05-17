@@ -69,7 +69,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
         if (entry[1] != 0) {
           currentRow += 1
           return (
-            <>
+            <React.Fragment key={entry.toLocaleString()}>
               <img
                 id={`craft-block-${currentColumn}-token-cost-craft-${currentRow}`}
                 className='craft-block-token-cost-craft'
@@ -81,7 +81,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
                 className='craft-block-craft-cost-craft-count-text'>
               {entry[1]}
              </span>
-            </>
+            </React.Fragment>
           )
         }
         return null
@@ -97,7 +97,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
         if (entry[1] != 0) {
           currentRow += 1
           return (
-            <>
+            <React.Fragment key={entry.toLocaleString()}>
               <img
                 id={`craft-block-${currentColumn}-token-cost-repair-${currentRow}`}
                 className='craft-block-token-cost-craft'
@@ -109,7 +109,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
                 className='craft-block-craft-cost-craft-count-text'>
               {entry[1]}
             </span>
-            </>
+            </React.Fragment>
           )
         }
         return null
@@ -205,14 +205,14 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
                     className='craft-block-craft-btn'
                     src={craftBtnImg}
                     alt=''
-                    style={window.innerHeight < 370 ? {top: '85%'} : {}}
+                    style={window.innerHeight < 370 ? { top: '85%' } : {}}
                   />
                 ) : (
                   <img
                     id={`craft-block-${rightIndex}-craft-btn`}
                     className='craft-block-craft-btn'
                     src={craftDisabledBtnImg}
-                    style={window.innerHeight < 370 ? {top: '85%'} : {}}
+                    style={window.innerHeight < 370 ? { top: '85%' } : {}}
                     alt='' />
                 )}
 

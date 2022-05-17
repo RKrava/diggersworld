@@ -1,0 +1,14 @@
+#rotate-bg-img {
+	width: 100%;
+	position: relative;
+}
+
+#rotate-text {
+	position: absolute;
+	font-size: 4vw;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}

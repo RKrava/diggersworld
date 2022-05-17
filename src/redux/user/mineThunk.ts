@@ -1,13 +1,21 @@
 import { AppThunk } from '../store'
 import { InventoryItemType, riskyAndDangerousMineType } from '../../Components/types'
 import { sendTransaction } from '../../api/transact.api'
-import { setLoading, setMessage, setRevealMessage, setRiskyDangerousError, setRiskyDangerousResult } from './userSlice'
+import {
+  MineEnum,
+  setItemForReveal,
+  setLoading,
+  setMessage,
+  setRevealMessage,
+  setRiskyDangerousError,
+  setRiskyDangerousResult
+} from './userSlice'
 import { getStakedListThunk } from './inventoryThunk'
 import { ErrorRiskyDangerousItem, MessageEnum } from '../types'
 import data from '../../data.json'
 import { updateGameBalanceThunk } from './balanceThunk'
 import { MineApi } from '../../api/mine.api'
-import { getAuthData, getUserMineResult } from '../../Components/helpers'
+import { getAuthData, riskyDangerousEnumDescription, getUserMineResult } from '../../Components/helpers'
 import { InventoryApi } from '../../api/inventory.api'
 import { getAxiosRequestData } from '../helpers'
 
@@ -112,7 +120,7 @@ export const riskyAndDangerousMineThunk =
             clearInterval(transactionHandler)
           }
         }, 2000)
-
+        dispatch(setItemForReveal({ item, type: type ? MineEnum.RISKY : MineEnum.DANGEROUS }))
         sendTransaction(userData, action).then(() => {
         }).catch((error: any) => {
           if (error.code !== 'E_CANCEL') {
@@ -148,7 +156,7 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
       const toolsList = await InventoryApi.getToolsTable(userData.accountName)
       const mineAsset = toolsList.data.rows
         .find((row: { asset_id: string; }) => row.asset_id === item.id)
-      const isBurnOrUpgrade = userResult === 'The tool has been burned' || userResult === 'The tool has been upgraded'
+      const isBurnOrUpgrade = userResult === riskyDangerousEnumDescription['BURN'] || userResult === riskyDangerousEnumDescription['UPGRADE']
       const isSuccessTime = mineAsset?.next_mine * 1000 > Date.now()
 
       if (isSuccessTime || isBurnOrUpgrade) {
@@ -161,7 +169,7 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
         if (isBurnOrUpgrade) {
           setTimeout(() => {
             callFunction()
-          }, 5000)
+          }, 8000)
         } else {
           callFunction()
         }

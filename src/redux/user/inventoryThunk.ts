@@ -95,19 +95,24 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
       }
-    }, 2000)
+    }, 5000)
     sendTransaction(userData, action)
       .catch((error: any) => {
+        if (error.json.error.name === "tx_cpu_usage_exceeded") {
+          const message = error.json.error.what;
+          dispatch(setMessage({ type: MessageEnum.error, text: message }))
+        }
+      else {
         if (error.message.includes("assertion failure with message")) {
           const message = error.message.replace("assertion failure with message:", '')
           dispatch(setMessage({ type: MessageEnum.error, text: message }))
-        }
-        else {
+        } else {
           if (error.code !== 'E_CANCEL') {
             const message = 'Stake error'
             dispatch(setMessage({ type: MessageEnum.error, text: message }))
           }
         }
+      }
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
       })
@@ -169,18 +174,23 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
       }
-    }, 2000)
+    }, 5000)
 
     sendTransaction(userData, action)
       .catch((error: any) => {
-        if (error.message.includes("assertion failure with message")) {
-          const message = error.message.replace("assertion failure with message:", '')
+        if (error.json.error.name === "tx_cpu_usage_exceeded") {
+          const message = error.json.error.what;
           dispatch(setMessage({ type: MessageEnum.error, text: message }))
         }
         else {
-          if (error.code !== 'E_CANCEL') {
-            const message = 'Unstake error'
+          if (error.message.includes("assertion failure with message")) {
+            const message = error.message.replace("assertion failure with message:", '')
             dispatch(setMessage({ type: MessageEnum.error, text: message }))
+          } else {
+            if (error.code !== 'E_CANCEL') {
+              const message = 'Unstake error'
+              dispatch(setMessage({ type: MessageEnum.error, text: message }))
+            }
           }
         }
         dispatch(setLoading(false))

@@ -49,9 +49,15 @@ export const safeMineThunk =
 
         sendTransaction(userData, action)
           .catch((error: any) => {
-            if (error.code !== 'E_CANCEL') {
-              const errorMessage = 'Safe mine error'
-              dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+            if (error.json.error.name === "tx_cpu_usage_exceeded") {
+              const message = error.json.error.what;
+              dispatch(setMessage({ type: MessageEnum.error, text: message }))
+            }
+            else {
+              if (error.code !== 'E_CANCEL') {
+                const errorMessage = 'Safe mine error'
+                dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+              }
             }
             dispatch(setLoading(false))
             clearInterval(transactionHandler)
@@ -123,9 +129,15 @@ export const riskyAndDangerousMineThunk =
         dispatch(setItemForReveal({ item, type: type ? MineEnum.RISKY : MineEnum.DANGEROUS }))
         sendTransaction(userData, action).then(() => {
         }).catch((error: any) => {
-          if (error.code !== 'E_CANCEL') {
-            const message = `${type ? 'Risky' : 'Dangerous'} mine error`
+          if (error.json.error.name === "tx_cpu_usage_exceeded") {
+            const message = error.json.error.what;
             dispatch(setMessage({ type: MessageEnum.error, text: message }))
+          }
+          else {
+            if (error.code !== 'E_CANCEL') {
+              const message = `${type ? 'Risky' : 'Dangerous'} mine error`
+              dispatch(setMessage({ type: MessageEnum.error, text: message }))
+            }
           }
           dispatch(setLoading(false))
           clearInterval(transactionHandler)
@@ -182,9 +194,15 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
 
     sendTransaction(userData, action)
       .catch((error: any) => {
-        if (error.code !== 'E_CANCEL') {
-          const message = 'Reveal error'
+        if (error.json.error.name === "tx_cpu_usage_exceeded") {
+          const message = error.json.error.what;
           dispatch(setMessage({ type: MessageEnum.error, text: message }))
+        }
+        else {
+          if (error.code !== 'E_CANCEL') {
+            const message = 'Reveal error'
+            dispatch(setMessage({ type: MessageEnum.error, text: message }))
+          }
         }
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
@@ -283,9 +301,15 @@ export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatc
 
     sendTransaction(userData, action)
       .catch((error: any) => {
-        if (error.code !== 'E_CANCEL') {
-          const errorMessage = 'Repair error'
-          dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+        if (error.json.error.name === "tx_cpu_usage_exceeded") {
+          const message = error.json.error.what;
+          dispatch(setMessage({ type: MessageEnum.error, text: message }))
+        }
+        else {
+          if (error.code !== 'E_CANCEL') {
+            const errorMessage = 'Repair error'
+            dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+          }
         }
         dispatch(setLoading(false))
       })

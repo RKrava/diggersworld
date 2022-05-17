@@ -64,9 +64,15 @@ export const moneyDepositWithdrawThunk =
           }
         )
           .catch((error: any) => {
-            if (error.code !== 'E_CANCEL') {
-              const errorMessage = `${type === ExchangeTypeEnum.deposit ? 'Deposit' : 'Withdraw'} error. Please reload the page`
-              dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+            if (error.json.error.name === "tx_cpu_usage_exceeded") {
+              const message = error.json.error.what;
+              dispatch(setMessage({ type: MessageEnum.error, text: message }))
+            }
+            else {
+              if (error.code !== 'E_CANCEL') {
+                const errorMessage = `${type === ExchangeTypeEnum.deposit ? 'Deposit' : 'Withdraw'} error. Please reload the page`
+                dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+              }
             }
             dispatch(setLoading(false))
           })

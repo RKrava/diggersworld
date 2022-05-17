@@ -35,20 +35,24 @@ export const craftThunk =
             dispatch(setLoading(false))
             clearInterval(transactionHandler)
           }
-        }, 2000)
+        }, 5000)
 
         sendTransaction(userData, action)
           .catch((error: any) => {
-            debugger
-            if (error.code !== 'E_CANCEL') {
-              const errorMessage = 'Craft error. Please reload the page'
-              dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+            if (error.json.error.name === "tx_cpu_usage_exceeded") {
+              const message = error.json.error.what;
+              dispatch(setMessage({ type: MessageEnum.error, text: message }))
+            }
+            else {
+              if (error.code !== 'E_CANCEL') {
+                const errorMessage = 'Craft error. Please reload the page'
+                dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+              }
             }
             dispatch(setLoading(false))
             clearInterval(transactionHandler)
           })
       } catch (error) {
-        debugger
         dispatch(setLoading(false))
         const errorMessage = 'Craft error. Please reload the page'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))

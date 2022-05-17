@@ -48,9 +48,15 @@ export const loginThunk =
           dispatch(setLoading(false))
 
         }).catch((error: any) => {
+          if (error.name === "tx_cpu_usage_exceeded") {
+          const message = error.what;
+          dispatch(setMessage({ type: MessageEnum.error, text: message }))
+        }
+        else {
           if (error.code !== 'E_CANCEL') {
             dispatch(setMessage({ type: MessageEnum.error, text: error.message }))
           }
+        }
           dispatch(setLoading(false))
         })
 

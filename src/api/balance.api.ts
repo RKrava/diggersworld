@@ -1,9 +1,11 @@
 import axios from 'axios'
 import data from '../data.json'
+import { chainsData } from '../Components/LoginChoose/helpers'
 
 export const BalanceApi = {
   updateUserBalance: async (accountName: string) => {
-    const userBalanceUrl = data.userBalanceUrl
+    const index = Math.floor(Math.random() * chainsData.length)
+    const userBalanceUrl = chainsData[index].nodeUrl + data.userBalanceUrl
     const code = data.token_address
 
     return axios.all([
@@ -25,7 +27,8 @@ export const BalanceApi = {
     ])
   },
   updateGameBalance: async (accountName: string) => {
-    const gameBalanceUrl = data.apiGetTableRowsUrl
+    const index = Math.floor(Math.random() * chainsData.length)
+    const gameBalanceUrl = chainsData[index].nodeUrl + data.apiGetTableRowsUrl
 
     return axios.post(gameBalanceUrl, {
       code: data.game_account,

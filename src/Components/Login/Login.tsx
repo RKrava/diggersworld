@@ -5,8 +5,7 @@ import startBack from '../../img/start_background.png'
 import loginButtonImg from '../../img/start_login_btn.png'
 import welcomeTextImg from '../../img/welcome_text.png'
 import rpcTextImg from '../../img/start_rpc_text.png'
-import { chainsData } from '../LoginChoose/helpers'
-
+import { loginChainsData } from '../LoginChoose/helpers'
 
 type LoginPropsType = {
   show: boolean
@@ -14,7 +13,7 @@ type LoginPropsType = {
 
 const Login: FC<LoginPropsType> = ({ show }) => {
   const [showLoginChoose, setShowLoginChoose] = useState(false)
-  const chains = chainsData
+  const chains = loginChainsData
   const [selectedChain, changeSelectedChain] = useState<{ chainId: string, nodeUrl: string } | {}>(chains[0])
 
   if (!show) {
@@ -32,11 +31,12 @@ const Login: FC<LoginPropsType> = ({ show }) => {
                  onClick={() => setShowLoginChoose(!showLoginChoose)} />
             <img className='rpc-text' src={rpcTextImg} alt='login' />
             <div className='select-container'>
-              <select className='login-select-input' defaultValue={chains[0].chainId} onChange={(e) => {
-                changeSelectedChain(chains.find(item => item.chainId === e.target.value) as any)
+              <select className='login-select-input' defaultValue={chains[0].nodeUrl} onChange={(e) => {
+                changeSelectedChain(chains.find(item => item.nodeUrl === e.target.value) as any)
               }} aria-label='Default select example'>
                 {chains.map((chain) => (
-                  <option key={chain.chainId} value={chain.chainId}>{chain.nodeUrl}</option>
+                  <option style={{ color: '#000000' }} key={chain.nodeUrl}
+                          value={chain.nodeUrl}>{chain.nodeUrl}</option>
                 ))}
               </select>
             </div>
@@ -44,6 +44,8 @@ const Login: FC<LoginPropsType> = ({ show }) => {
         </div>
       </div>
       <LoginChoose
+        selectedChain={selectedChain}
+        changeSelectedChain={changeSelectedChain}
         active={showLoginChoose}
         setActive={setShowLoginChoose}
       />

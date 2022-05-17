@@ -2,6 +2,7 @@ import axios from 'axios'
 import { ExplorerApi } from 'atomicassets'
 import { InventoryItemType } from '../Components/types'
 import data from '../data.json'
+import { chainsData } from '../Components/LoginChoose/helpers'
 
 const api = new ExplorerApi(
   data.apiEndPointUrl,
@@ -11,7 +12,8 @@ const api = new ExplorerApi(
 
 export const InventoryApi = {
   getToolsTable: async (accountName: string) => {
-    return await axios.post(data.apiGetTableRowsUrl, {
+    const index = Math.floor(Math.random() * chainsData.length)
+    return await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
       json: true,
       code: data.game_account,
       table: data.inventoryToolsTable,
@@ -28,7 +30,8 @@ export const InventoryApi = {
   },
   getStakedList: async (accountName: string) => {
     const stakedList: Array<InventoryItemType> = []
-    const response = await axios.post(data.apiGetTableRowsUrl, {
+    const index = Math.floor(Math.random() * chainsData.length)
+    const response = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
       json: true,
       code: data.game_account,
       table: data.inventoryToolsTable,
@@ -63,7 +66,7 @@ export const InventoryApi = {
       )
     )
 
-    const memberResponse = await axios.post(data.apiGetTableRowsUrl, {
+    const memberResponse = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
       json: true,
       code: data.game_account,
       table: data.inventoryMembershipTable,
@@ -79,7 +82,7 @@ export const InventoryApi = {
     })
     await Promise.all(
       memberResponse.data.rows.map(
-        (row: { asset_id: string;}) => {
+        (row: { asset_id: string; }) => {
           return new Promise(async (resolve: any) => {
             return api.getAsset(row.asset_id).then((asset) => {
               stakedList.push({
@@ -126,7 +129,7 @@ export const InventoryApi = {
       }
     })
 
-    memberships.map((membership)=> {
+    memberships.map((membership) => {
       unstakedList.push({
         id: membership.asset_id,
         imgLink: data.baseImgLink + membership.data.img,

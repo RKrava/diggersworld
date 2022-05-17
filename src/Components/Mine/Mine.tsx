@@ -18,7 +18,7 @@ import './Mine.css'
 import SulfPng from '../../img/sulf.png'
 import IronPng from '../../img/iron.png'
 import DiamondsPng from '../../img/diamonds.png'
-import { BalanceType } from '../../redux/types'
+import { BalanceEnum, BalanceType } from '../../redux/types'
 import exchangeBackgroundImg from '../../img/exchange-background.png'
 import exchangeCloseImg from '../../img/exchange-close.png'
 import mineTitlePng from '../../img/mine/mine-title.png'
@@ -57,6 +57,7 @@ type VerifyType = {
 const Mine: FC<MinePropsType> = ({ active, setActive }) => {
   const stakedList = useSelector((state: RootState) => state.user.stakedList)
   const templates = useSelector((state: RootState) => state.user.templates)
+  const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
   const userMembership = useSelector((state: RootState) => state.user.membership)
   const [sureWithRiskyDangerous, changeSureWithRiskyDangerous] = useState<VerifyType>({
     isShow: false,
@@ -166,6 +167,16 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
   const allAreNullBoolean = allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id))) || [])
 
   const shouldBeDisabled = (hours === 0 && minutes === 0 && seconds === 0)
+
+  const isUserHaveTokens = (balance: BalanceType) => {
+    let counter = 0
+    Object.keys(balance).forEach((key) => {
+      if ((gameBalance[key as BalanceEnum] >= balance[key as BalanceEnum]) && balance[key as BalanceEnum]) {
+        counter += 1
+      }
+    })
+    return counter === 2
+  }
 
   return (
     <div
@@ -305,7 +316,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                src={shouldBeDisabled && isItemHaveFullDurability ? dangerousMineBtnImg : dangerousMineDisabledBtnImg}
                alt=''
                style={window.innerHeight < 370 ? { top: '80%' } : {}} />
-          {!allAreNullBoolean ?
+          {!allAreNullBoolean && isUserHaveTokens(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id)) as BalanceType) ?
             (
               <img
                 srcSet={repairBtnImg}

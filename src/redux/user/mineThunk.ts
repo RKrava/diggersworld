@@ -49,11 +49,13 @@ export const safeMineThunk =
 
         sendTransaction(userData, action)
           .catch((error: any) => {
-            if (error.json.error.name === "tx_cpu_usage_exceeded") {
-              const message = error.json.error.what;
+            if (error?.json?.error?.name === 'tx_cpu_usage_exceeded' ||
+              error?.json?.error?.name === 'tx_ram_usage_exceeded' ||
+              error?.json?.error?.name === 'tx_net_usage_exceeded') {
+
+              const message = error.json.error.what
               dispatch(setMessage({ type: MessageEnum.error, text: message }))
-            }
-            else {
+            } else {
               if (error.code !== 'E_CANCEL') {
                 const errorMessage = 'Safe mine error'
                 dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
@@ -129,11 +131,12 @@ export const riskyAndDangerousMineThunk =
         dispatch(setItemForReveal({ item, type: type ? MineEnum.RISKY : MineEnum.DANGEROUS }))
         sendTransaction(userData, action).then(() => {
         }).catch((error: any) => {
-          if (error.json.error.name === "tx_cpu_usage_exceeded") {
-            const message = error.json.error.what;
+          if (error?.json?.error?.name === 'tx_cpu_usage_exceeded' ||
+            error?.json?.error?.name === 'tx_ram_usage_exceeded' ||
+            error?.json?.error?.name === 'tx_net_usage_exceeded') {
+            const message = error.json.error.what
             dispatch(setMessage({ type: MessageEnum.error, text: message }))
-          }
-          else {
+          } else {
             if (error.code !== 'E_CANCEL') {
               const message = `${type ? 'Risky' : 'Dangerous'} mine error`
               dispatch(setMessage({ type: MessageEnum.error, text: message }))
@@ -194,11 +197,12 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
 
     sendTransaction(userData, action)
       .catch((error: any) => {
-        if (error.json.error.name === "tx_cpu_usage_exceeded") {
-          const message = error.json.error.what;
+        if (error?.json?.error?.name === 'tx_cpu_usage_exceeded' ||
+          error?.json?.error?.name === 'tx_ram_usage_exceeded' ||
+          error?.json?.error?.name === 'tx_net_usage_exceeded') {
+          const message = error.json.error.what
           dispatch(setMessage({ type: MessageEnum.error, text: message }))
-        }
-        else {
+        } else {
           if (error.code !== 'E_CANCEL') {
             const message = 'Reveal error'
             dispatch(setMessage({ type: MessageEnum.error, text: message }))
@@ -301,11 +305,12 @@ export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatc
 
     sendTransaction(userData, action)
       .catch((error: any) => {
-        if (error.json.error.name === "tx_cpu_usage_exceeded") {
-          const message = error.json.error.what;
+        if (error?.json?.error?.name === 'tx_cpu_usage_exceeded' ||
+          error?.json?.error?.name === 'tx_ram_usage_exceeded' ||
+          error?.json?.error?.name === 'tx_net_usage_exceeded') {
+          const message = error.json.error.what
           dispatch(setMessage({ type: MessageEnum.error, text: message }))
-        }
-        else {
+        } else {
           if (error.code !== 'E_CANCEL') {
             const errorMessage = 'Repair error'
             dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))

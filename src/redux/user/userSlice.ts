@@ -1,5 +1,4 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-import * as waxjs from '@waxio/waxjs/dist'
 import { BalanceType, ErrorRiskyDangerousItem, MessageEnum } from '../types'
 import { InventoryItemType, TemplateType, UserDataType, WalletEnum } from '../../Components/types'
 import data from '../../data.json'
@@ -56,9 +55,7 @@ const initialState: UserState = {
     loginType: WalletEnum.wax,
     accountName: '',
     anchorSession: {},
-    waxSession: new waxjs.WaxJS({
-      rpcEndpoint: data.rpcEndpoint
-    })
+    waxSession: {}
   },
   userBalance: {
     iron: 0,

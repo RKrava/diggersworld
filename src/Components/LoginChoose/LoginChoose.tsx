@@ -23,7 +23,7 @@ type LoginChoosePropsType = {
   selectedChain: any
 }
 
-const LoginChoose: FC<LoginChoosePropsType> = ({ selectedChain, changeSelectedChain, active, setActive }) => {
+const LoginChoose = ({ selectedChain, changeSelectedChain, active, setActive } : LoginChoosePropsType) => {
 
   const dispatch = useDispatch()
   useEffect(() => {
@@ -31,7 +31,6 @@ const LoginChoose: FC<LoginChoosePropsType> = ({ selectedChain, changeSelectedCh
       changeSelectedChain({}) // This worked for me
     }
   }, [])
-
   return (
     <div
       className={active ? 'modal-wrapper active' : 'modal-wrapper'}

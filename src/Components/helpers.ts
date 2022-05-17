@@ -23,19 +23,19 @@ import membershipStone from '../img/member_stone.png'
 import membershipGold from '../img/member_gold.png'
 import membershipRuby from '../img/member_ruby.png'
 
-const riskyDangerousEnumDescription: { [key: string]: string } = {
-  'BURN': 'The tool has been burned',
-  'UPGRADE': 'The tool has been upgraded',
-  'BREAK': 'The tool has lost all durability',
-  'BREAK_RECEIVE': 'The tool has lost all durability and you have received tokens for all durability',
-  'RECEIVE_M': 'You have received tokens without durability',
-  'RECEIVE_2M': 'You have received tokens*2 without durability',
-  'RECEIVE_4M': 'You have received tokens*4 without durability',
-  'RECEIVE_FD': 'You have received tokens for full durability',
-  'Nothing': 'Nothing happened',
-  'MEMBERSHIP1': '',
-  'MEMBERSHIP2': '',
-  'MEMBERSHIP3': ''
+export const riskyDangerousEnumDescription: { [key: string]: string } = {
+  'BURN': 'Something goes wrong, tool is burned.',
+  'UPGRADE': 'Hoorah, you tool reach new level!',
+  'BREAK': 'Hmmm! Durability lost...',
+  'BREAK_RECEIVE': 'Hmmm! Durability lost but you take resources.',
+  'RECEIVE_M': 'You received some resources!',
+  'RECEIVE_2M': 'You receive some resources!',
+  'RECEIVE_4M': 'You have received tokens*4 without durability', // Skip this!!!
+  'RECEIVE_FD': 'You received resources for full durability',
+  'Nothing': 'Hmmm! Something goes.. goes...',
+  'MEMBERSHIP1': 'Receive stone membership',
+  'MEMBERSHIP2': 'Receive gold membership',
+  'MEMBERSHIP3': 'Receive ruby membership'
 }
 
 export const getBalanceTypeFromArray = (tokensNumber: Array<string>): BalanceType => {
@@ -97,6 +97,7 @@ export const getUserMineResult = (
 
   return riskyDangerousEnumDescription[resultEnum]
 }
+
 export const getBalanceString = (balance: BalanceType | undefined): string => {
   let resultString = ''
   if (balance?.sulf != 0) {

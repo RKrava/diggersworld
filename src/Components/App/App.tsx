@@ -13,6 +13,8 @@ import RiskyDangerousError from '../RiskyDangerousError/RiskyDangerousError'
 import { useLocation, useNavigate } from 'react-router-dom'
 import Toaster from '../Toaster/Toaster'
 import RevealScreen from '../RevealScreen/RevealScreen'
+import RotateScreen from '../RotateScreen/RotateScreen'
+import { useWindowSize } from '../hooks/useWindowSize'
 
 const App = () => {
   const dispatch = useDispatch()
@@ -20,6 +22,7 @@ const App = () => {
   const isLoading = useSelector((state: RootState) => state.user.isLoading)
   const location = useLocation()
   const navigate = useNavigate()
+  const [width, height] = useWindowSize()
 
   useEffect(() => {
     if (location.pathname !== '/') navigate('/', { replace: true })
@@ -38,6 +41,7 @@ const App = () => {
       {isLoggedIn && <Main />}
       <Toaster />
       <RevealScreen />
+      <RotateScreen isActive={width < height} />
       <RiskyDangerousError />
       <RiskyDangerousResult />
     </>

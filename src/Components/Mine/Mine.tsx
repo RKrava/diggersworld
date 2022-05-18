@@ -39,6 +39,8 @@ import timerBgImg from '../../img/mine/timer-bg.png'
 import watchImg from '../../img/mine/watch.png'
 import textDividerImg from '../../img/mine/text-divider.png'
 import timeToMineTextImg from '../../img/mine/time-to-mine.png'
+import memberCounterBgImg from '../../img/mine/member-counter-bg.png'
+import memberCounterIconImg from '../../img/mine/member-counter-icon.png'
 import { getRewards } from '../Craft/Craft'
 import RiskyDangerousTable from '../RiskyDangerousMineTable/RiskyDangerousTable'
 
@@ -235,14 +237,19 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
             className='mine-item-name-text'>
             {getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.template_name as string)}
             {/*&nbsp;*/}
-            {/*{userMembership?.isMember && (*/}
-            {/*  <span>*/}
-            {/*    {getHoursCount(selectedItem as InventoryItemType, userMembership.count + 1)}/{userMembership.count + 1}*/}
-            {/*  </span>*/}
-            {/*)}*/}
+
           </span>
           <img id='mine-timer-bg-img' src={timerBgImg} alt='' />
           <img id='mine-time-to-mine-img' src={timeToMineTextImg} alt='' />
+          {userMembership?.isMember ? (
+            <>
+              <img id='mine-member-counter-bg-img' src={memberCounterBgImg} alt='' />
+              <img id='mine-member-counter-icon-img' src={memberCounterIconImg} alt='' />
+              <span id='mine-member-counter-text'>
+                {getHoursCount(selectedItem as InventoryItemType, userMembership.count + 1)}/{userMembership.count + 1}
+              </span>
+            </>
+          ) : null}
           <span id='mine-timer-text'>
             {formatTime(hours)}:{formatTime(minutes)}:{formatTime(seconds)}
           </span>

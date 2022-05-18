@@ -23,6 +23,7 @@ export interface UserState {
   membership: {
     isMember: boolean,
     count: number
+    tempId: string
   } | null
   userData: UserDataType
   stakedList: Array<InventoryItemType>
@@ -166,7 +167,8 @@ export const userSlice = createSlice({
       state: UserState,
       action: PayloadAction<{
         isMember: boolean,
-        count: number
+        count: number,
+        tempId: string
       } | null>
     ) => {
       state.membership = action.payload

@@ -1,4 +1,5 @@
 import { BalanceType } from '../redux/types'
+import data from '../data.json'
 
 export enum WalletEnum {
   wax = 'wax',
@@ -67,7 +68,7 @@ export enum riskyAndDangerousMineEnum {
 }
 
 export const MembershipData = {
-  '417439': 2,
-  '417440': 4,
-  '417441': 12
+  [data.membershipStone]: 2,
+  [data.membershipGold]: 4,
+  [data.membershipRuby]: 12
 }

@@ -9,7 +9,6 @@ import './Exchange.css'
 import SulfPng from '../../img/sulf.png'
 import IronPng from '../../img/iron.png'
 import DiamondsPng from '../../img/diamonds.png'
-import { useWindowSize } from '../hooks/useWindowSize'
 import exchangeBackgroundImg from '../../img/exchange-background.png'
 import exchangeSecondBackgroundImg from '../../img/exchange-second-background.png'
 import exchangeImg from '../../img/exchange-title.png'
@@ -22,6 +21,7 @@ import exchangeBackForTokenImg from '../../img/exchange-back-for-token.png'
 import feeBgImg from '../../img/exchange/fee-bg.png'
 import feeTextImg from '../../img/exchange/fee.png'
 import ropeImg from '../../img/exchange/rope.png'
+import data from '../../data.json'
 
 type ExchangePropsType = {
   active: boolean
@@ -38,10 +38,15 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
   const dispatch = useDispatch()
 
   const userBalance = useSelector((state: RootState) => state.user.userBalance)
+  const membership = useSelector((state: RootState) => state.user.membership)
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
   const feePercent = useSelector((state: RootState) => state.user.feePercent)
-  const [width] = useWindowSize()
-  const WIDTH_BREAKPOINT = 1300
+  const userMemberships = {
+    [data.membershipStone]: 0.5,
+    [data.membershipGold]: 1,
+    [data.membershipRuby]: 2,
+    'none': 0
+  }
 
   useEffect(() => {
     if (!active) {
@@ -198,7 +203,7 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
               <img id='exchange-fee-text' src={feeTextImg} alt='' />
               <img id='exchange-withdraw-rope' src={ropeImg} alt='' />
               <span id='exchange-withdraw-fee'>
-                {feePercent}%
+                {feePercent - +userMemberships[membership?.tempId as string || 'none']}%
               </span>
             </>
           )}

@@ -22,6 +22,7 @@ import inventoryHammerL from '../img/inventory/hammer_leg.png'
 import membershipStone from '../img/member_stone.png'
 import membershipGold from '../img/member_gold.png'
 import membershipRuby from '../img/member_ruby.png'
+import data from '../data.json'
 
 export const riskyDangerousEnumDescription: { [key: string]: string } = {
   'BURN': 'Something goes wrong, tool is burned.',
@@ -118,33 +119,33 @@ export const getStringFromUpperCase = (message: string) => (message?.slice(0, 1)
 export const getInventoryImg = (item: InventoryItemType) => {
   if (!item) return ''
   switch (item.template_id) {
-    case '485363':
+    case data.inventoryBombC:
       return inventoryBombC
-    case '485369':
+    case data.inventoryPickC:
       return inventoryPickC
-    case '485367':
+    case data.inventoryHammerR:
       return inventoryHammerR
-    case '485368':
+    case data.inventoryHammerE:
       return inventoryHammerE
-    case '485371':
+    case data.inventoryPickE:
       return inventoryPickE
-    case '485370':
+    case data.inventoryPickR:
       return inventoryPickR
-    case '485365':
+    case data.inventoryBombE:
       return inventoryBombE
-    case '485364':
+    case data.inventoryBombR:
       return inventoryBombR
-    case '514086':
+    case data.inventoryBombL:
       return inventoryBombL
-    case '514087':
+    case data.inventoryHammerL:
       return inventoryHammerL
-    case '514088':
+    case data.inventoryPickL:
       return inventoryPickL
-    case '514074':
+    case data.membershipStone:
       return membershipStone
-    case '514077':
+    case data.membershipGold:
       return membershipGold
-    case '514078':
+    case data.membershipRuby:
       return membershipRuby
 
   }
@@ -153,33 +154,32 @@ export const getInventoryImg = (item: InventoryItemType) => {
 export const getCraftImages = (template: TemplateType) => {
 
   switch (`${template.template_id}`) {
-    case '485363':
+    case data.craftBombC:
       return craftBombC
-    case '485369':
+    case data.craftPickC:
       return craftPickC
-    case '485367':
+    case data.craftHammerR:
       return craftHammerR
-    case '485368':
+    case data.craftHammerE:
       return craftHammerE
-    case '485371':
+    case data.craftPickE:
       return craftPickE
-    case '485370':
+    case data.craftPickR:
       return craftPickR
-    case '485365':
+    case data.craftBombE:
       return craftBombE
-    case '485364':
+    case data.craftBombR:
       return craftBombR
   }
 }
 
-export const getAuthData = (userData : UserDataType) => {
+export const getAuthData = (userData: UserDataType) => {
   if (userData.loginType === 'wax') {
     return {
       actor: userData.waxSession.userAccount,
       permission: 'active'
     }
-  }
-  else {
+  } else {
     return userData.anchorSession.auth
   }
 }

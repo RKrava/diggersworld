@@ -5,6 +5,7 @@ import { WalletEnum } from '../../Components/types'
 import AnchorLink from 'anchor-link'
 import AnchorLinkBrowserTransport from 'anchor-link-browser-transport'
 import * as waxjs from '@waxio/waxjs/dist'
+import mainData from '../../data.json'
 
 export const loginThunk =
   (type: WalletEnum, selectedChain: any): AppThunk => async (dispatch, getState) => {
@@ -36,8 +37,8 @@ export const loginThunk =
         const anchorLink = new AnchorLink({
           transport,
           chains: [{
-            chainId: '1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4',
-            nodeUrl: 'https://wax.greymass.com'
+            chainId: mainData.anchorChainId,
+            nodeUrl: mainData.anchorEndpoint
           }]
         })
         anchorLink.login('diggersworld').then((identity) => {
@@ -54,10 +55,10 @@ export const loginThunk =
             const message = error.json.error.what
             dispatch(setMessage({ type: MessageEnum.error, text: message }))
           } else {
-          if (error.code !== 'E_CANCEL') {
-            dispatch(setMessage({ type: MessageEnum.error, text: error.message }))
+            if (error.code !== 'E_CANCEL') {
+              dispatch(setMessage({ type: MessageEnum.error, text: error.message }))
+            }
           }
-        }
           dispatch(setLoading(false))
         })
 

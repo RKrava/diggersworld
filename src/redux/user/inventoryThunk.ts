@@ -14,14 +14,14 @@ export const getStakedListThunk =
 
       const stakedList = await InventoryApi.getStakedList(accountName)
 
-      const stoneMember = !!stakedList.find(listItem => listItem.template_id === '417439') ? '417439' : ''
-      const goldMember = !!stakedList.find(listItem => listItem.template_id === '417440') ? '417440' : ''
-      const rubyMember = !!stakedList.find(listItem => listItem.template_id === '417441') ? '417441' : ''
+      const stoneMember = !!stakedList.find(listItem => listItem.template_id === data.membershipStone) ? data.membershipStone : ''
+      const goldMember = !!stakedList.find(listItem => listItem.template_id === data.membershipGold) ? data.membershipGold : ''
+      const rubyMember = !!stakedList.find(listItem => listItem.template_id === data.membershipRuby) ? data.membershipRuby : ''
 
       if (stoneMember || goldMember || rubyMember) {
-        const membershipType = (stoneMember || goldMember || rubyMember) || '417439'
+        const membershipType = (stoneMember || goldMember || rubyMember) || data.membershipStone
         const count = MembershipData[membershipType]
-        dispatch(changeUserMembership({ isMember: true, count }))
+        dispatch(changeUserMembership({ isMember: true, count, tempId: membershipType }))
       }
 
       dispatch(setStakedList(stakedList))
@@ -87,7 +87,7 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
         if (stoneMember || goldMember || rubyMember) {
           const membershipType = (stoneMember || goldMember || rubyMember) || '417439'
           const count = MembershipData[membershipType]
-          dispatch(changeUserMembership({ isMember: true, count }))
+          dispatch(changeUserMembership({ isMember: true, count, tempId: membershipType }))
         }
 
         dispatch(setStakedList(newStakedList))
@@ -104,16 +104,16 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
           const message = error.json.error.what
           dispatch(setMessage({ type: MessageEnum.error, text: message }))
         } else {
-        if (error.message.includes("assertion failure with message")) {
-          const message = error.message.replace("assertion failure with message:", '')
-          dispatch(setMessage({ type: MessageEnum.error, text: message }))
-        } else {
-          if (error.code !== 'E_CANCEL') {
-            const message = 'Stake error'
+          if (error.message.includes('assertion failure with message')) {
+            const message = error.message.replace('assertion failure with message:', '')
             dispatch(setMessage({ type: MessageEnum.error, text: message }))
+          } else {
+            if (error.code !== 'E_CANCEL') {
+              const message = 'Stake error'
+              dispatch(setMessage({ type: MessageEnum.error, text: message }))
+            }
           }
         }
-      }
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
       })
@@ -165,7 +165,7 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
         if (stoneMember || goldMember || rubyMember) {
           const membershipType = (stoneMember || goldMember || rubyMember) || '417439'
           const count = MembershipData[membershipType]
-          dispatch(changeUserMembership({ isMember: true, count }))
+          dispatch(changeUserMembership({ isMember: true, count, tempId: membershipType }))
         } else if (membership?.isMember && !(stoneMember || goldMember || rubyMember)) {
           dispatch(changeUserMembership(null))
         }
@@ -185,8 +185,8 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
           const message = error.json.error.what
           dispatch(setMessage({ type: MessageEnum.error, text: message }))
         } else {
-          if (error.message.includes("assertion failure with message")) {
-            const message = error.message.replace("assertion failure with message:", '')
+          if (error.message.includes('assertion failure with message')) {
+            const message = error.message.replace('assertion failure with message:', '')
             dispatch(setMessage({ type: MessageEnum.error, text: message }))
           } else {
             if (error.code !== 'E_CANCEL') {

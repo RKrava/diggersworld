@@ -1,3 +1,5 @@
+import data from '../../data.json'
+
 export const shuffle = (array: Array<{ chainId?: string, nodeUrl: string }>) => {
   return array.sort(() => Math.random() - 0.5)
 }
@@ -20,15 +22,15 @@ export const loginChainsData = shuffle([
 
 export const chainsData = shuffle([
   {
-    nodeUrl: 'https://wax.pink.gg'
+    nodeUrl: data['responseEndpoint-1']
   },
   {
-    nodeUrl: 'https://wax.cryptolions.io'
+    nodeUrl: data['responseEndpoint-2']
   },
   {
-    nodeUrl: 'https://chain.wax.io'
+    nodeUrl: data['responseEndpoint-3']
   },
   {
-    nodeUrl: 'https://wax.eosphere.io'
+    nodeUrl: data['responseEndpoint-4']
   }
 ])

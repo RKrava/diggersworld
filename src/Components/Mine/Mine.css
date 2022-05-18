@@ -327,3 +327,26 @@
 	top: 60.3%;
 	left: 51%;
 }
+
+#mine-member-counter-bg-img {
+	position: absolute;
+	width: 13%;
+	top: 6%;
+	right: 10%;
+}
+
+#mine-member-counter-icon-img {
+	position: absolute;
+	width: 3.2%;
+	top: 7%;
+	right: 17.5%;
+}
+
+#mine-member-counter-text {
+	position: absolute;
+	top: 7.5%;
+	right: 13%;
+	font-size: 1.5vw;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+}

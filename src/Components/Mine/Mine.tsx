@@ -153,8 +153,8 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     const timeToReturn = (currentTime - itemTime) / 3600000
     if (Math.floor(timeToReturn) < 0) return 0
     if (timeToReturn > 0 && timeToReturn < 1) return 1
-    if (Math.floor(timeToReturn) > userCount) return userCount
-    return Math.floor(timeToReturn)
+    if (Math.ceil(timeToReturn) > userCount) return userCount
+    return Math.ceil(timeToReturn)
   }
 
   const getIsFullDurability = () => {

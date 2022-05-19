@@ -30,7 +30,7 @@ export const InventoryApi = {
   },
   getStakedList: async (accountName: string) => {
     const stakedList: Array<InventoryItemType> = []
-    const index = Math.floor(Math.random() * chainsData.length)
+    let index = Math.floor(Math.random() * chainsData.length)
     const response = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
       json: true,
       code: data.game_account,
@@ -101,6 +101,43 @@ export const InventoryApi = {
       )
     )
 
+    index = Math.floor(Math.random() * chainsData.length)
+
+    const passesResponse = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
+      json: true,
+      code: data.game_account,
+      table: 'passes',
+      scope: data.game_account,
+      index_position: '1',
+      key_type: 'name',
+      encode_type: '',
+      lower_bound: accountName,
+      upper_bound: accountName,
+      limit: 100,
+      reverse: false,
+      show_payer: false
+    })
+    await Promise.all(
+      passesResponse.data.rows.map(
+        (row: { asset_id: string; }) => {
+          return new Promise(async (resolve: any) => {
+            return api.getAsset(row.asset_id).then((asset) => {
+              stakedList.push({
+                id: asset.asset_id,
+                imgLink: data.baseImgLink + asset.data.img,
+                selected: false,
+                durability: 0,
+                nextMine: new Date(),
+                template_id: asset.template?.template_id as string,
+                mineable: false
+              })
+              resolve()
+            })
+          })
+        }
+      )
+    )
+
     stakedList.sort((a, b) => {
       return a.template_id === b.template_id ? 0 :
         a.template_id > b.template_id ? 1 : -1
@@ -120,6 +157,12 @@ export const InventoryApi = {
       schema_name: 'membership'
     })
 
+    const passes = await api.getAssets({
+      owner: owner,
+      collection_name: data.collection_name,
+      schema_name: 'pass'
+    })
+
     let unstakedList = assets.map((asset) => {
       return {
         id: asset.asset_id,
@@ -135,6 +178,15 @@ export const InventoryApi = {
         imgLink: data.baseImgLink + membership.data.img,
         selected: false,
         template_id: membership.template?.template_id as string
+      })
+    })
+
+    passes.map((pass) => {
+      unstakedList.push({
+        id: pass.asset_id,
+        imgLink: data.baseImgLink + pass.data.img,
+        selected: false,
+        template_id: pass.template?.template_id as string
       })
     })
 

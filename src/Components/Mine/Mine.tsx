@@ -7,7 +7,13 @@ import { repairThunk, riskyAndDangerousMineThunk, safeMineThunk } from '../../re
 
 import { InventoryItemType, TemplateType } from '../types'
 
-import { formatTime, getInventoryImg, getStringFromUpperCase } from '../helpers'
+import {
+  formatTime,
+  getAvailableListToMine,
+  getAvailableToRepair,
+  getInventoryImg,
+  getStringFromUpperCase
+} from '../helpers'
 
 
 import riskyImg from '../../img/risky.png'
@@ -41,8 +47,14 @@ import textDividerImg from '../../img/mine/text-divider.png'
 import timeToMineTextImg from '../../img/mine/time-to-mine.png'
 import memberCounterBgImg from '../../img/mine/member-counter-bg.png'
 import memberCounterIconImg from '../../img/mine/member-counter-icon.png'
+import mineAllImg from '../../img/mine/MineALLON.png'
+import mineAllDisabledImg from '../../img/mine/MineALLOFF.png'
+import repairAllImg from '../../img/mine/RepairALLON.png'
+import repairAllDisabledImg from '../../img/mine/RepairALLOFF.png'
 import { getRewards } from '../Craft/Craft'
 import RiskyDangerousTable from '../RiskyDangerousMineTable/RiskyDangerousTable'
+import { mineAllThunk, repairAllThunk } from '../../redux/user/mineAllThunk'
+import data from '../../data.json'
 
 type MinePropsType = {
   active: boolean
@@ -54,6 +66,29 @@ type VerifyType = {
   functionToCall?: AppThunk
   isRisky?: boolean
   text?: string
+}
+
+export const calculateRepairCost = (template: TemplateType | undefined, selectedItem: any) => {
+  if (!template || !selectedItem) {
+    return
+  }
+  let newRepairCost: BalanceType =
+    {
+      sulf: (template.repair_cost.sulf / template.init_durability) * (template.init_durability - selectedItem.durability),
+      iron: (template.repair_cost.iron / template.init_durability) * (template.init_durability - selectedItem.durability),
+      diamond: (template.repair_cost.diamond / template.init_durability) * (template.init_durability - selectedItem.durability)
+    }
+  return newRepairCost
+}
+
+export const isUserHaveTokens = (balance: BalanceType, gameBalance: BalanceType) => {
+  let counter = 0
+  Object.keys(balance).forEach((key) => {
+    if ((gameBalance[key as BalanceEnum] >= balance[key as BalanceEnum]) && balance[key as BalanceEnum]) {
+      counter += 1
+    }
+  })
+  return counter === 2
 }
 
 const Mine: FC<MinePropsType> = ({ active, setActive }) => {
@@ -69,7 +104,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     null
   )
   const [isItemHaveFullDurability, changeItemHaveFullDurability] = useState(false)
-
+  const [isUserPassHolder, updateUserPassHolder] = useState(false)
   const {
     seconds,
     minutes,
@@ -78,6 +113,10 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
   } = useTimer({
     expiryTimestamp: selectedItem?.nextMine || new Date()
   })
+
+  useEffect(() => {
+    updateUserPassHolder(!!stakedList.find(sl => sl.template_id == data.pass))
+  }, [stakedList.length])
 
   const selectStakedItemAndRestartItsTimer = (selectedId?: string): void => {
     const selected =
@@ -96,19 +135,6 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     if (stakedList.length) {
       selectStakedItemAndRestartItsTimer(id)
     }
-  }
-
-  const calculateRepairCost = (template: TemplateType | undefined) => {
-    if (!template || !selectedItem) {
-      return
-    }
-    let newRepairCost: BalanceType =
-      {
-        sulf: (template.repair_cost.sulf / template.init_durability) * (template.init_durability - selectedItem.durability),
-        iron: (template.repair_cost.iron / template.init_durability) * (template.init_durability - selectedItem.durability),
-        diamond: (template.repair_cost.diamond / template.init_durability) * (template.init_durability - selectedItem.durability)
-      }
-    return newRepairCost
   }
 
   const createStringWithImg = (balance: BalanceType | undefined) => {
@@ -153,8 +179,8 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     const timeToReturn = (currentTime - itemTime) / 3600000
     if (Math.floor(timeToReturn) < 0) return 0
     if (timeToReturn > 0 && timeToReturn < 1) return 1
-    if (Math.floor(timeToReturn) > userCount) return userCount
-    return Math.floor(timeToReturn)
+    if (Math.ceil(timeToReturn) > userCount) return userCount
+    return Math.ceil(timeToReturn)
   }
 
   const getIsFullDurability = () => {
@@ -166,19 +192,9 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     changeItemHaveFullDurability(getIsFullDurability())
   }, [selectedItem])
 
-  const allAreNullBoolean = allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id))) || [])
+  const allAreNullBoolean = allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id), selectedItem)) || [])
 
   const shouldBeDisabled = (hours === 0 && minutes === 0 && seconds === 0)
-
-  const isUserHaveTokens = (balance: BalanceType) => {
-    let counter = 0
-    Object.keys(balance).forEach((key) => {
-      if ((gameBalance[key as BalanceEnum] >= balance[key as BalanceEnum]) && balance[key as BalanceEnum]) {
-        counter += 1
-      }
-    })
-    return counter === 2
-  }
 
   return (
     <div
@@ -224,6 +240,24 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
               )
             })}
           </section>
+          {isUserPassHolder ? (
+            <>
+              <img onClick={() => {
+                dispatch(mineAllThunk())
+              }} id='mine-mine-all-btn'
+                   style={{ ...(!getAvailableListToMine(stakedList).length && { pointerEvents: 'none' }) }}
+                   srcSet={getAvailableListToMine(stakedList).length ? mineAllImg : mineAllDisabledImg}
+                   alt='' />
+              <img onClick={() => {
+                dispatch(repairAllThunk())
+              }} id='mine-repair-all-btn'
+                   style={{ ...(!getAvailableToRepair(stakedList, templates, gameBalance).length && { pointerEvents: 'none' }) }}
+                   srcSet={getAvailableToRepair(stakedList, templates, gameBalance).length ? repairAllImg : repairAllDisabledImg}
+                   alt='' />
+            </>
+          ) : null}
+
+
           <img className='exchange-background' src={exchangeBackgroundImg} alt='' />
           <img id='mine-header' src={mineTitlePng} alt='' />
           <img className='exchange-close' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
@@ -232,7 +266,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
           <img id='mine-item-bg' src={mineItemBgImg} alt='' />
           <img id='mine-select-title-text' src={selectTitleTextImg} alt='' />
           <img id='mine-selected-item' src={getInventoryImg(selectedItem as InventoryItemType)} alt='' />
-          {createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id)))}
+          {createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id), selectedItem))}
           <span
             className='mine-item-name-text'>
             {getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.template_name as string)}
@@ -323,7 +357,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                src={shouldBeDisabled && isItemHaveFullDurability ? dangerousMineBtnImg : dangerousMineDisabledBtnImg}
                alt=''
                style={window.innerHeight < 370 ? { top: '80%' } : {}} />
-          {!allAreNullBoolean && isUserHaveTokens(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id)) as BalanceType) ?
+          {!allAreNullBoolean && isUserHaveTokens(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id), selectedItem) as BalanceType, gameBalance) ?
             (
               <img
                 srcSet={repairBtnImg}

@@ -350,3 +350,21 @@
 	color: #ffffff;
 	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
 }
+
+#mine-mine-all-btn {
+	position: absolute;
+	width: 12%;
+	bottom: -4%;
+	left: 7.5%;
+	cursor: pointer;
+	z-index: 1;
+}
+
+#mine-repair-all-btn {
+	cursor: pointer;
+	position: absolute;
+	width: 12%;
+	bottom: -4%;
+	left: 19.5%;
+	z-index: 1;
+}

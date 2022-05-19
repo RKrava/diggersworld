@@ -3,7 +3,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import './Craft.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../redux/store'
-import { TemplateType } from '../types'
+import { InventoryItemType, TemplateType } from '../types'
 import { craftThunk } from '../../redux/user/craftThunk'
 import craftImg from '../../img/craft-old.png'
 import { getCraftImages, getStringFromUpperCase } from '../helpers'
@@ -24,6 +24,7 @@ import durabilityImg from '../../img/craft/durability.png'
 import craftCostBgImg from '../../img/craft/craft-cost-bg.png'
 import craftBtnImg from '../../img/craft/craft-btn.png'
 import craftDisabledBtnImg from '../../img/craft/craft-off-btn.png'
+import data from '../../data.json'
 
 type CraftPropsType = {
   active: boolean,
@@ -47,9 +48,11 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
   const dispatch = useDispatch()
   const templates = useSelector((state: RootState) => state.user.templates)
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
+  const stakedList = useSelector((state: RootState) => state.user.stakedList)
   const [selectedTemplate, changeSelectedTemplate] = useState<TemplateType | null>(
     null
   )
+  const [isUserPassHolder, updateUserPassHolder] = useState(false)
   const [currentStep, updateCurrentStep] = useState(0)
 
   const selectTemplate = (selectedId?: string): void => {
@@ -59,12 +62,18 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
   }
 
   useEffect(() => {
+    updateUserPassHolder(!!stakedList.find(sl => sl.template_id == data.pass))
+  }, [stakedList.length])
+
+  useEffect(() => {
     selectTemplate(selectedTemplate?.template_id)
   }, [templates])
 
   const getCraftCost = (balance: BalanceType | undefined, currentColumn: number) => {
     if (balance) {
       let currentRow = 0
+      let craftDiscount = isUserPassHolder ? 0.95 : 1
+
       return Object.entries(balance).map(entry => {
         if (entry[1] != 0) {
           currentRow += 1
@@ -79,7 +88,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
               <span
                 id={`craft-block-${currentColumn}-craft-cost-craft-count-${currentRow}`}
                 className='craft-block-craft-cost-craft-count-text'>
-              {entry[1]}
+              {entry[1] * craftDiscount}
              </span>
             </React.Fragment>
           )

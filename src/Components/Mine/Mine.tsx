@@ -151,8 +151,8 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     const itemTime = new Date(item?.nextMine).getTime()
     const currentTime = Date.now()
     const timeToReturn = (currentTime - itemTime) / 3600000
-    // debugger
     if (Math.floor(timeToReturn) < 0) return 0
+    if (timeToReturn > 0 && timeToReturn < 1) return 1
     if (Math.floor(timeToReturn) > userCount) return userCount
     return Math.floor(timeToReturn)
   }

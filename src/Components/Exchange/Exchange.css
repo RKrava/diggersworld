@@ -105,6 +105,41 @@
 	flex-direction: column;
 }
 
+@media (max-height: 360px) {
+	.modal-container-exchange {
+		margin-top: 40px;
+		/*background: url("../../img/exchange-background.png") no-repeat;*/
+		background-size: contain;
+		transform: scale(0.5);
+		transition: 0.4s all;
+		position: relative;
+		width: 67%;
+		height: 80%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-direction: column;
+	}
+
+	.exchange-token-name {
+		position: absolute;
+		font-size: 2vw;
+		color: #F9D306;
+		text-shadow: #402110 1px 1px 0, #402110 -1px -1px 0, #402110 -1px 1px 0, #402110 1px -1px 0;
+	}
+
+	#mine-timer-text {
+		color: #FFD800;
+		width: 16%;
+		text-align: center;
+		position: absolute;
+		top: 28%;
+		font-size: 1.5vw;
+		left: 66%;
+		text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	}
+}
+
 .modal-container-exchange.active {
 	transform: scale(1);
 }

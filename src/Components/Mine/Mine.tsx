@@ -329,8 +329,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                onClick={() => {
                  shouldBeDisabled && dispatch(safeMineThunk(selectedItem as InventoryItemType))
                }} className={(shouldBeDisabled && selectedItem?.durability) ? 'mine-buttons' : 'mine-buttons disabled'}
-               srcSet={(shouldBeDisabled && selectedItem?.durability) ? safeMineBtnImg : safeMineDisabledBtnImg} alt=''
-               style={window.innerHeight < 370 ? { top: '80%' } : {}} />
+               srcSet={(shouldBeDisabled && selectedItem?.durability) ? safeMineBtnImg : safeMineDisabledBtnImg} alt='' />
           <img id='mine-btn-risky' onClick={() => {
             if (shouldBeDisabled && isItemHaveFullDurability) {
               changeSureWithRiskyDangerous({
@@ -341,8 +340,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
               })
             }
           }} className={(shouldBeDisabled && isItemHaveFullDurability) ? 'mine-buttons' : 'mine-buttons disabled'}
-               src={(shouldBeDisabled && isItemHaveFullDurability) ? riskyMineBtnImg : riskyMineDisabledBtnImg} alt=''
-               style={window.innerHeight < 370 ? { top: '80%' } : {}} />
+               src={(shouldBeDisabled && isItemHaveFullDurability) ? riskyMineBtnImg : riskyMineDisabledBtnImg} alt='' />
 
           <img id='mine-btn-dangerous' onClick={() => {
             if (shouldBeDisabled && isItemHaveFullDurability) {
@@ -355,8 +353,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
             }
           }} className={shouldBeDisabled && isItemHaveFullDurability ? 'mine-buttons' : 'mine-buttons disabled'}
                src={shouldBeDisabled && isItemHaveFullDurability ? dangerousMineBtnImg : dangerousMineDisabledBtnImg}
-               alt=''
-               style={window.innerHeight < 370 ? { top: '80%' } : {}} />
+               alt='' />
           {!allAreNullBoolean && isUserHaveTokens(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id), selectedItem) as BalanceType, gameBalance) ?
             (
               <img

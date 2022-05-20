@@ -19,10 +19,12 @@ import inventoryPickL from '../img/inventory/pick_leg.png'
 import inventoryHammerR from '../img/inventory/hammer_rare.png'
 import inventoryHammerE from '../img/inventory/hammer_epic.png'
 import inventoryHammerL from '../img/inventory/hammer_leg.png'
+import passImg from '../img/inventory/pass.png'
 import membershipStone from '../img/member_stone.png'
 import membershipGold from '../img/member_gold.png'
 import membershipRuby from '../img/member_ruby.png'
 import data from '../data.json'
+import { calculateRepairCost, isUserHaveTokens } from './Mine/Mine'
 
 export const riskyDangerousEnumDescription: { [key: string]: string } = {
   'BURN': 'Something goes wrong, tool is burned.',
@@ -147,7 +149,8 @@ export const getInventoryImg = (item: InventoryItemType) => {
       return membershipGold
     case data.membershipRuby:
       return membershipRuby
-
+    case data.pass:
+      return passImg
   }
 }
 
@@ -182,4 +185,42 @@ export const getAuthData = (userData: UserDataType) => {
   } else {
     return userData.anchorSession.auth
   }
+}
+
+export const getAvailableListToMine = (stakedList: any) => {
+  return stakedList.filter((item: any) => {
+    const itemTime = +item?.nextMine
+    const currentTime = Date.now()
+    return (currentTime - itemTime) > 0 && item.mineable && item.durability
+  }).map((item: any) => item.id)
+}
+
+export const getAvailableToRepair = (stakedList: Array<InventoryItemType>,
+                                     templates: Array<TemplateType>,
+                                     gameBalance: BalanceType) => {
+  let userWillSpend = {
+    'sulf': 0,
+    'iron': 0,
+    'diamond': 0
+  }
+
+  return stakedList.filter((item: any) => {
+    const template = templates.find(temp => temp.template_id == item.template_id)
+    const currentItemRepairCost = calculateRepairCost(template, item)
+    if (!currentItemRepairCost) return false
+    const testGameBalance: BalanceType = {
+      ['sulf']: gameBalance.sulf - currentItemRepairCost.sulf,
+      ['iron']: gameBalance.iron - currentItemRepairCost.iron,
+      ['diamond']: gameBalance.diamond - currentItemRepairCost.diamond
+    }
+    const isUserHaveEnoughTokens = isUserHaveTokens(currentItemRepairCost, testGameBalance)
+    if (isUserHaveEnoughTokens) {
+      userWillSpend = {
+        ['sulf']: userWillSpend.sulf + currentItemRepairCost.sulf,
+        ['iron']: userWillSpend.iron + currentItemRepairCost.iron,
+        ['diamond']: userWillSpend.diamond + currentItemRepairCost.diamond
+      }
+    }
+    return item.durability < (template?.init_durability || 0) && isUserHaveEnoughTokens
+  })
 }

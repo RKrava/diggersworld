@@ -107,7 +107,6 @@
 
 @media (max-height: 360px) {
 	.modal-container-exchange {
-		margin-top: 40px;
 		/*background: url("../../img/exchange-background.png") no-repeat;*/
 		background-size: contain;
 		transform: scale(0.5);
@@ -119,6 +118,7 @@
 		justify-content: center;
 		align-items: center;
 		flex-direction: column;
+		margin: 0;
 	}
 
 	.exchange-token-name {

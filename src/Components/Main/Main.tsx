@@ -25,6 +25,15 @@ import avatarPng from '../../img/avratar.png'
 import addButtonPng from '../../img/add-button.png'
 import addRefBtnPng from '../../img/add-referral.png'
 import avatarContainerPng from '../../img/avatar-border.png'
+import menuBgPng from '../../img/menu-border.png'
+import blendIconPng from '../../img/main/BlendIcon.png'
+import expIconPng from '../../img/main/ExpIcom.png'
+import newsIconPng from '../../img/main/NewsIcon.png'
+import contactIconPng from '../../img/main/ContactIcon.png'
+import blendTextPng from '../../img/main/BlendText.png'
+import expTextPng from '../../img/main/ExpText.png'
+import newsTextPng from '../../img/main/NewsText.png'
+import contactTextPng from '../../img/main/ContactText.png'
 
 type MainPropsType = {}
 
@@ -99,87 +108,78 @@ const Main: FC<MainPropsType> = () => {
           {gameBalance.diamond}
         </span>
       </div>
-      {/*<div className='tokens-container'>*/}
-      {/*  <div className='token-content' id='token-sulf'>*/}
-      {/*    <div className='token-img'>*/}
-      {/*      <img src={SulfPng} alt='sulfur' />*/}
-      {/*    </div>*/}
-      {/*    <div className='token-number'>*/}
-      {/*      {gameBalance.sulf}*/}
-      {/*    </div>*/}
-      {/*  </div>*/}
 
-      {/*  <div className='token-content' id='token-iron'>*/}
-      {/*    <div className='token-img'>*/}
-      {/*      <img src={IronPng} alt='sulfur' />*/}
-      {/*    </div>*/}
-      {/*    <div className='token-number'>*/}
-      {/*      {gameBalance.iron}*/}
-      {/*    </div>*/}
-      {/*  </div>*/}
-
-      {/*  <div className='token-content' id='token-diamond'>*/}
-      {/*    <div className='token-img'>*/}
-      {/*      <img src={DiamondsPng} alt='sulfur' />*/}
-      {/*    </div>*/}
-      {/*    <div className='token-number'>*/}
-      {/*      {gameBalance.diamond}*/}
-      {/*    </div>*/}
-      {/*  </div>*/}
-      {/*  <div className='token-content-plus'>*/}
-      {/*    <img onClick={() => {*/}
-      {/*      exchangeShow()*/}
-      {/*    }} src={addButtonPng} alt='' />*/}
-      {/*  </div>*/}
-      {/*</div>*/}
-      <div className='controls-container'>
+      <div className='main-controls-container'>
         <Exchange active={exchangeActive} setActive={setExchangeActive} />
         <Inventory active={inventoryActive} setActive={setInventoryActive} />
         <Craft active={craftActive} setActive={setCraftActive} />
         <Mine active={mineActive} setActive={setMineActive} />
-        <div className='main-control-panel'>
-          <div className={`main-control-panel-item ${stakedList.length < 1 && 'disabled-button'}`}>
-            <img
-              src={mineImg}
-              className='control-button control-button-mine'
-              onClick={() => setMineActive(true)}
-            />
-            <img src={mineImgText}
-                 className='control-button-text-mine'
-                 onClick={() => setMineActive(true)} />
-          </div>
-          <div>
-            <img
-              src={inventoryImg}
-              className='control-button control-button-inventory'
-              onClick={() => setInventoryActive(true)}
-            />
-            <img src={inventoryImgText}
-                 className='control-button-text-inventory'
-                 onClick={() => setInventoryActive(true)} />
-          </div>
-          <div>
-            <img
-              src={craftImg}
-              className='control-button control-button-craft'
-              onClick={() => setCraftActive(true)}
-            />
-            <img src={craftImgText}
-                 className='control-button-text-craft'
-                 onClick={() => setCraftActive(true)} />
-          </div>
-          <div>
-            <img
-              src={exchangeImg}
-              className='control-button control-button-exchange'
-              onClick={() => exchangeShow()}
-            />
-            <img src={exchangeImgText}
-                 className='control-button-text-exchange'
-                 onClick={() => exchangeShow()} />
-          </div>
-        </div>
+        <img id='controls-container' src={menuBgPng} alt='' />
+        <img
+          style={{ ...(stakedList.length < 1 && { pointerEvents: 'none', opacity: '0.7' }) }}
+          src={mineImg}
+          id='controls-container-button-mine'
+          onClick={() => setMineActive(true)}
+        />
+        <img src={mineImgText}
+             id='controls-container-button-text-mine'
+             onClick={() => setMineActive(true)} />
+        <img
+          src={inventoryImg}
+          id='controls-container-button-inventory'
+          onClick={() => setInventoryActive(true)}
+        />
+        <img src={inventoryImgText}
+             id='controls-container-button-text-inventory'
+             onClick={() => setInventoryActive(true)} />
+        <img
+          src={craftImg}
+          id='controls-container-button-craft'
+          onClick={() => setCraftActive(true)}
+        />
+        <img src={craftImgText}
+             id='controls-container-button-text-craft'
+             onClick={() => setCraftActive(true)} />
+        <img
+          src={exchangeImg}
+          id='controls-container-button-exchange'
+          onClick={() => exchangeShow()}
+        />
+        <img src={exchangeImgText}
+             id='controls-container-button-text-exchange'
+             onClick={() => exchangeShow()} />
+        <img
+          style={{ pointerEvents: 'none', opacity: '0.7' }}
+          src={blendIconPng}
+          id='controls-container-button-blend'
+        />
+        <img
+          src={blendTextPng}
+          id='controls-container-button-text-blend'
+          alt='' />
+        <img
+          style={{ pointerEvents: 'none', opacity: '0.7' }}
+          src={expIconPng}
+          id='controls-container-button-expedition'
+        />
+        <img
+          src={expTextPng}
+          id='controls-container-button-text-expedition'
+          alt='' />
+        <img
+          style={{ pointerEvents: 'none', opacity: '0.7' }}
+          src={newsIconPng}
+          id='controls-container-button-news'
+        />
+        <img
+          src={newsTextPng}
+          id='controls-container-button-text-news'
+          alt='' />
 
+        <a target='_blank' href='https://discord.gg/8wcPMU6rQN' rel='noreferrer'>
+          <img id='main-contact-img' src={contactIconPng} alt='' />
+          <img id='main-contact-text-img' src={contactTextPng} alt='' />
+        </a>
 
       </div>
     </div>

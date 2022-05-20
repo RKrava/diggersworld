@@ -143,10 +143,14 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
           <img id='sulfur-background-icon' src={exchangeBackForTokenImg} alt='' />
 
           <div id='sulfur-block'>
-            <img id='sulfur-image' className='exchange-token-img' src={SulfPng} alt='' />
-            <span id='sulfur-name' className='exchange-token-name'>
+            <a target='_blank' href='https://wax.alcor.exchange/trade/DWS-diggerstoken_WAX-eosio.token'
+               rel='noreferrer'>
+              <img id='sulfur-image' className='exchange-token-img' src={SulfPng} alt='' />
+              <span id='sulfur-name' className='exchange-token-name'>
               Sulfur:
             </span>
+            </a>
+
             <span id='sulfur-token-count' className='exchange-token-count'>
               {exchangeFormToken(ExchangeTypeEnum.deposit, BalanceEnum.sulf)}
             </span>
@@ -162,10 +166,14 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
 
           <img id='iron-background-icon' src={exchangeBackForTokenImg} alt='' />
           <div>
-            <img id='iron-image' className='exchange-token-img' src={IronPng} alt='' />
-            <span id='iron-name' className='exchange-token-name'>
+            <a target='_blank' href='https://wax.alcor.exchange/trade/DWI-diggerstoken_WAX-eosio.token'
+               rel='noreferrer'>
+              <img id='iron-image' className='exchange-token-img' src={IronPng} alt='' />
+              <span id='iron-name' className='exchange-token-name'>
               Iron:
             </span>
+            </a>
+
             <span id='iron-token-count' className='exchange-token-count'>
               {exchangeFormToken(ExchangeTypeEnum.deposit, BalanceEnum.iron)}
             </span>
@@ -181,10 +189,14 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
 
           <img id='diamonds-background-icon' src={exchangeBackForTokenImg} alt='' />
           <div>
-            <img id='diamonds-image' className='exchange-token-img' src={DiamondsPng} alt='' />
-            <span id='diamonds-name' className='exchange-token-name'>
+            <a target='_blank' href='https://wax.alcor.exchange/trade/DWD-diggerstoken_WAX-eosio.token'
+               rel='noreferrer'>
+              <img id='diamonds-image' className='exchange-token-img' src={DiamondsPng} alt='' />
+              <span id='diamonds-name' className='exchange-token-name'>
               Diamonds:
             </span>
+            </a>
+
             <span id='diamonds-token-count' className='exchange-token-count'>
               {exchangeFormToken(ExchangeTypeEnum.deposit, BalanceEnum.diamond)}
             </span>

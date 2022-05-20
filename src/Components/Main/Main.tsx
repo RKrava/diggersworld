@@ -118,6 +118,7 @@ const Main: FC<MainPropsType> = () => {
         <img
           style={{ ...(stakedList.length < 1 && { pointerEvents: 'none', opacity: '0.7' }) }}
           src={mineImg}
+          className='controls-container-button'
           id='controls-container-button-mine'
           onClick={() => setMineActive(true)}
         />
@@ -126,6 +127,7 @@ const Main: FC<MainPropsType> = () => {
              onClick={() => setMineActive(true)} />
         <img
           src={inventoryImg}
+          className='controls-container-button'
           id='controls-container-button-inventory'
           onClick={() => setInventoryActive(true)}
         />
@@ -134,6 +136,7 @@ const Main: FC<MainPropsType> = () => {
              onClick={() => setInventoryActive(true)} />
         <img
           src={craftImg}
+          className='controls-container-button'
           id='controls-container-button-craft'
           onClick={() => setCraftActive(true)}
         />
@@ -142,6 +145,7 @@ const Main: FC<MainPropsType> = () => {
              onClick={() => setCraftActive(true)} />
         <img
           src={exchangeImg}
+          className='controls-container-button'
           id='controls-container-button-exchange'
           onClick={() => exchangeShow()}
         />
@@ -177,7 +181,8 @@ const Main: FC<MainPropsType> = () => {
           alt='' />
 
         <a target='_blank' href='https://discord.gg/8wcPMU6rQN' rel='noreferrer'>
-          <img id='main-contact-img' src={contactIconPng} alt='' />
+          <img id='main-contact-img'
+               className='controls-container-button' src={contactIconPng} alt='' />
           <img id='main-contact-text-img' src={contactTextPng} alt='' />
         </a>
 

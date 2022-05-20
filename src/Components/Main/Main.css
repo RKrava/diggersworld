@@ -76,6 +76,13 @@
 	width: 50%;
 }
 
+.controls-container-button {
+	transition: 0.4s all;
+}
+
+.controls-container-button:hover {
+	transform: scale(1.1);
+}
 
 #controls-container-button-mine {
 	width: 8%;
@@ -212,6 +219,7 @@
 	top: 11%;
 	left: 11%;
 }
+
 
 
 .control-button-text-mine {

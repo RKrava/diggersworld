@@ -138,6 +138,39 @@
 		left: 66%;
 		text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
 	}
+
+	.mine-text-default{
+		font-size: 1.5vw;
+		position: absolute;
+		text-shadow: #000 1px 1px 0, #000 -1px -1px 0, #000 -1px 1px 0, #000 1px -1px 0;
+	}
+
+	#mine-text-rarity {
+		right: 35%;
+		top: 42%;
+	}
+
+	#mine-text-durability {
+		right: 30.5%;
+		top: 53%;
+	}
+
+	#mine-text-type {
+		right: 36.5%;
+		top: 63%;
+	}
+
+	.exchange-token-name {
+		position: absolute;
+		font-size: 2vw !important;
+		color: #F9D306;
+		text-shadow: #402110 1px 1px 0, #402110 -1px -1px 0, #402110 -1px 1px 0, #402110 1px -1px 0;
+	}
+
+	#diamonds-name {
+		top: 65.5% !important;
+		left: 25%;
+	}
 }
 
 .modal-container-exchange.active {

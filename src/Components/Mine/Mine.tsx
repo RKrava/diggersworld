@@ -11,7 +11,7 @@ import {
   formatTime,
   getAvailableListToMine,
   getAvailableToRepair,
-  getInventoryImg,
+  getInventoryImg, getIsShowRepairAll,
   getStringFromUpperCase
 } from '../helpers'
 
@@ -188,7 +188,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
   }, [seconds, selectedItem, stakedList])
 
   const allAreNullBoolean = allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id), selectedItem)) || [])
-
+  
   return (
     <div
       className={active ? 'modal-wrapper active' : 'modal-wrapper'}
@@ -244,8 +244,8 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
               <img onClick={() => {
                 dispatch(repairAllThunk())
               }} id='mine-repair-all-btn'
-                   style={{ ...(!getAvailableToRepair(stakedList, templates, gameBalance).length && { pointerEvents: 'none' }) }}
-                   srcSet={getAvailableToRepair(stakedList, templates, gameBalance).length ? repairAllImg : repairAllDisabledImg}
+                   style={{ ...(!getIsShowRepairAll(stakedList, templates, gameBalance).length && { pointerEvents: 'none' }) }}
+                   srcSet={getIsShowRepairAll(stakedList, templates, gameBalance).length ? repairAllImg : repairAllDisabledImg}
                    alt='' />
             </>
           ) : null}

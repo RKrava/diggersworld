@@ -224,3 +224,18 @@ export const getAvailableToRepair = (stakedList: Array<InventoryItemType>,
     return item.durability < (template?.init_durability || 0) && isUserHaveEnoughTokens
   })
 }
+
+export const getIsShowRepairAll = (stakedList: Array<InventoryItemType>,
+                                   templates: Array<TemplateType>,
+                                   gameBalance: BalanceType) => {
+
+  return stakedList.filter((item: any) => {
+    const template = templates.find(temp => temp.template_id == item.template_id)
+    const currentItemRepairCost = calculateRepairCost(template, item)
+    if (!currentItemRepairCost) return false
+
+    const isUserHaveEnoughTokens = isUserHaveTokens(currentItemRepairCost, gameBalance)
+
+    return item.durability < (template?.init_durability || 0) && isUserHaveEnoughTokens
+  })
+}

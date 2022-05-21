@@ -59,7 +59,7 @@ const Main: FC<MainPropsType> = () => {
     dispatch(updateGameBalanceThunk(searchParams.get('ref') as string ?? null))
     dispatch(checkRiskyDangerousError())
   }, [userData])
-
+  
   return (
     <div className='main-container'>
       <ReferralUserModal />
@@ -116,7 +116,12 @@ const Main: FC<MainPropsType> = () => {
         <Mine active={mineActive} setActive={setMineActive} />
         <img id='controls-container' src={menuBgPng} alt='' />
         <img
-          style={{ ...(stakedList.length < 1 && { pointerEvents: 'none', opacity: '0.7' }) }}
+          style={{
+            ...((!stakedList.filter(item => item.mineable === true).length) && {
+              pointerEvents: 'none',
+              opacity: '0.7'
+            })
+          }}
           src={mineImg}
           className='controls-container-button'
           id='controls-container-button-mine'

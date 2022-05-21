@@ -55,6 +55,7 @@ import { getRewards } from '../Craft/Craft'
 import RiskyDangerousTable from '../RiskyDangerousMineTable/RiskyDangerousTable'
 import { mineAllThunk, repairAllThunk } from '../../redux/user/mineAllThunk'
 import data from '../../data.json'
+import { allAreNull, createStringWithImg, getHoursCount } from './helpers'
 
 type MinePropsType = {
   active: boolean
@@ -103,6 +104,8 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
   const [selectedItem, changeSelectedItem] = useState<InventoryItemType | null>(
     null
   )
+  const [memberHoursCount, changeMemberHoursCount] = useState(0)
+  const [shouldNotBeDisabled, changeShouldNotBeDisabled] = useState(true)
   const [isItemHaveFullDurability, changeItemHaveFullDurability] = useState(false)
   const [isUserPassHolder, updateUserPassHolder] = useState(false)
   const {
@@ -117,6 +120,23 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
   useEffect(() => {
     updateUserPassHolder(!!stakedList.find(sl => sl.template_id == data.pass))
   }, [stakedList.length])
+
+  useEffect(() => {
+    if (seconds === 0 && minutes === 0 && hours === 0) {
+      if (selectedItem && userMembership) {
+        setTimeout(() => {
+          const memberShipHoursCount = getHoursCount(selectedItem, userMembership.count + 1)
+          changeMemberHoursCount(memberShipHoursCount)
+          if (memberShipHoursCount && memberShipHoursCount !== userMembership.count + 1) {
+            const oneHour = 3600000
+            const itemTime = new Date(selectedItem.nextMine).getTime()
+            const nextTime = new Date(itemTime + oneHour * memberShipHoursCount)
+            restart(nextTime)
+          }
+        }, 250)
+      }
+    }
+  }, [selectedItem, minutes, seconds])
 
   const selectStakedItemAndRestartItsTimer = (selectedId?: string): void => {
     const selected =
@@ -137,51 +157,11 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     }
   }
 
-  const createStringWithImg = (balance: BalanceType | undefined) => {
-    if (balance) {
-      let currentRow = 0
-      return Object.entries(balance).map(entry => {
-        if (entry[1] != 0) {
-          currentRow += 1
-          return (
-            <>
-              <img
-                id={`mine-repair-cost-token-${currentRow}`}
-                src={entry[0] === 'sulf' ? SulfPng :
-                  entry[0] === 'iron' ? IronPng : DiamondsPng}
-                alt='' />
-              <span
-                id={`mine-repair-cost-token-count-${currentRow}`}>
-              {entry[1]}
-             </span>
-            </>
-          )
-        }
-        return null
-      })
-    }
-    return null
-  }
-
   useEffect(() => {
     if (!stakedList.filter(listItem => listItem.mineable)?.length) {
       setActive(false)
     }
   }, [stakedList])
-
-  const allAreNull = (arr: any) => {
-    return arr.every((element: any) => element === null)
-  }
-
-  const getHoursCount = (item: InventoryItemType, userCount: number) => {
-    const itemTime = new Date(item?.nextMine).getTime()
-    const currentTime = Date.now()
-    const timeToReturn = (currentTime - itemTime) / 3600000
-    if (Math.floor(timeToReturn) < 0) return 0
-    if (timeToReturn > 0 && timeToReturn < 1) return 1
-    if (Math.ceil(timeToReturn) > userCount) return userCount
-    return Math.ceil(timeToReturn)
-  }
 
   const getIsFullDurability = () => {
     const temp = templates.find(item => item.template_id == selectedItem?.template_id)
@@ -192,9 +172,22 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
     changeItemHaveFullDurability(getIsFullDurability())
   }, [selectedItem])
 
-  const allAreNullBoolean = allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id), selectedItem)) || [])
+  useEffect(() => {
+    if (selectedItem && userMembership) {
+      const memberShipHoursCount = getHoursCount(selectedItem, userMembership.count + 1)
+      changeMemberHoursCount(memberShipHoursCount)
+    }
+  }, [stakedList, selectedItem])
 
-  const shouldBeDisabled = (hours === 0 && minutes === 0 && seconds === 0)
+  useEffect(() => {
+    if (seconds === 0) {
+      const itemTime = new Date(selectedItem?.nextMine as Date).getTime()
+      const currentTime = Date.now()
+      changeShouldNotBeDisabled(currentTime > itemTime)
+    }
+  }, [seconds, selectedItem, stakedList])
+
+  const allAreNullBoolean = allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id), selectedItem)) || [])
 
   return (
     <div
@@ -270,20 +263,18 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
           <span
             className='mine-item-name-text'>
             {getStringFromUpperCase(templates.find(t => t.template_id == selectedItem?.template_id)?.template_name as string)}
-            {/*&nbsp;*/}
-
           </span>
-          <img id='mine-timer-bg-img' src={timerBgImg} alt='' />
-          <img id='mine-time-to-mine-img' src={timeToMineTextImg} alt='' />
           {userMembership?.isMember ? (
             <>
               <img id='mine-member-counter-bg-img' src={memberCounterBgImg} alt='' />
               <img id='mine-member-counter-icon-img' src={memberCounterIconImg} alt='' />
               <span id='mine-member-counter-text'>
-                {getHoursCount(selectedItem as InventoryItemType, userMembership.count + 1)}/{userMembership.count + 1}
+                {memberHoursCount} /{userMembership.count + 1}
               </span>
             </>
           ) : null}
+          <img id='mine-timer-bg-img' src={timerBgImg} alt='' />
+          <img id='mine-time-to-mine-img' src={timeToMineTextImg} alt='' />
           <span id='mine-timer-text'>
             {formatTime(hours)}:{formatTime(minutes)}:{formatTime(seconds)}
           </span>
@@ -327,11 +318,13 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
 
           <img id='mine-btn-safe'
                onClick={() => {
-                 shouldBeDisabled && dispatch(safeMineThunk(selectedItem as InventoryItemType))
-               }} className={(shouldBeDisabled && selectedItem?.durability) ? 'mine-buttons' : 'mine-buttons disabled'}
-               srcSet={(shouldBeDisabled && selectedItem?.durability) ? safeMineBtnImg : safeMineDisabledBtnImg} alt='' />
+                 shouldNotBeDisabled && dispatch(safeMineThunk(selectedItem as InventoryItemType))
+               }}
+               className={(shouldNotBeDisabled && selectedItem?.durability) ? 'mine-buttons' : 'mine-buttons disabled'}
+               srcSet={(shouldNotBeDisabled && selectedItem?.durability) ? safeMineBtnImg : safeMineDisabledBtnImg}
+               alt='' />
           <img id='mine-btn-risky' onClick={() => {
-            if (shouldBeDisabled && isItemHaveFullDurability) {
+            if (shouldNotBeDisabled && isItemHaveFullDurability) {
               changeSureWithRiskyDangerous({
                 isShow: true,
                 isRisky: true,
@@ -339,11 +332,12 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                 text: 'Are you sure want to start risky mine?!'
               })
             }
-          }} className={(shouldBeDisabled && isItemHaveFullDurability) ? 'mine-buttons' : 'mine-buttons disabled'}
-               src={(shouldBeDisabled && isItemHaveFullDurability) ? riskyMineBtnImg : riskyMineDisabledBtnImg} alt='' />
+          }} className={(shouldNotBeDisabled && isItemHaveFullDurability) ? 'mine-buttons' : 'mine-buttons disabled'}
+               src={(shouldNotBeDisabled && isItemHaveFullDurability) ? riskyMineBtnImg : riskyMineDisabledBtnImg}
+               alt='' />
 
           <img id='mine-btn-dangerous' onClick={() => {
-            if (shouldBeDisabled && isItemHaveFullDurability) {
+            if (shouldNotBeDisabled && isItemHaveFullDurability) {
               changeSureWithRiskyDangerous({
                 isShow: true,
                 isRisky: false,
@@ -351,8 +345,8 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                 text: 'Are you sure want to start dangerous mine?!'
               })
             }
-          }} className={shouldBeDisabled && isItemHaveFullDurability ? 'mine-buttons' : 'mine-buttons disabled'}
-               src={shouldBeDisabled && isItemHaveFullDurability ? dangerousMineBtnImg : dangerousMineDisabledBtnImg}
+          }} className={shouldNotBeDisabled && isItemHaveFullDurability ? 'mine-buttons' : 'mine-buttons disabled'}
+               src={shouldNotBeDisabled && isItemHaveFullDurability ? dangerousMineBtnImg : dangerousMineDisabledBtnImg}
                alt='' />
           {!allAreNullBoolean && isUserHaveTokens(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id), selectedItem) as BalanceType, gameBalance) ?
             (

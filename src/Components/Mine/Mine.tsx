@@ -10,15 +10,10 @@ import { InventoryItemType, TemplateType } from '../types'
 import {
   formatTime,
   getAvailableListToMine,
-  getAvailableToRepair,
   getInventoryImg, getIsShowRepairAll,
   getStringFromUpperCase
 } from '../helpers'
 
-
-import riskyImg from '../../img/risky.png'
-import yesImg from '../../img/yes.png'
-import noImg from '../../img/no.png'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './Mine.css'
 import SulfPng from '../../img/sulf.png'
@@ -180,15 +175,13 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
   }, [stakedList, selectedItem])
 
   useEffect(() => {
-    if (seconds === 0) {
-      const itemTime = new Date(selectedItem?.nextMine as Date).getTime()
-      const currentTime = Date.now()
-      changeShouldNotBeDisabled(currentTime > itemTime)
-    }
+    const itemTime = new Date(selectedItem?.nextMine as Date).getTime()
+    const currentTime = Date.now()
+    changeShouldNotBeDisabled(currentTime > itemTime)
   }, [seconds, selectedItem, stakedList])
 
   const allAreNullBoolean = allAreNull(createStringWithImg(calculateRepairCost(templates.find(t => t.template_id == selectedItem?.template_id), selectedItem)) || [])
-  
+
   return (
     <div
       className={active ? 'modal-wrapper active' : 'modal-wrapper'}

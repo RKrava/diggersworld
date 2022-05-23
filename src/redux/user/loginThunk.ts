@@ -6,6 +6,7 @@ import AnchorLink from 'anchor-link'
 import AnchorLinkBrowserTransport from 'anchor-link-browser-transport'
 import * as waxjs from '@waxio/waxjs/dist'
 import mainData from '../../data.json'
+import { StatisticApi } from '../../api/statistic.api'
 
 export const loginThunk =
   (type: WalletEnum, selectedChain: any): AppThunk => async (dispatch, getState) => {
@@ -30,6 +31,7 @@ export const loginThunk =
         })
         newUserData.waxSession.login('diggersworld').then((data: any) => {
           dispatch(setUserData({ ...newUserData, accountName: data }))
+          StatisticApi.addUserToTable(data)
           dispatch(setLoading(false))
         })
         // Maybe need catch, test when integrating wax wallet
@@ -44,7 +46,9 @@ export const loginThunk =
         anchorLink.login('diggersworld').then((identity) => {
           const { session } = identity
           newUserData.anchorSession = session
-          newUserData.accountName = session.auth.toString().split('@')[0]
+          const accountName = session.auth.toString().split('@')[0]
+          newUserData.accountName = accountName
+          StatisticApi.addUserToTable(accountName)
           dispatch(setUserData(newUserData))
           dispatch(setLoading(false))
 

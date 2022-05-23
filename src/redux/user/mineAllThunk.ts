@@ -45,7 +45,7 @@ export const mineAllThunk =
             dispatch(setLoading(false))
             clearInterval(transactionHandler)
           }
-        }, 2000)
+        }, 1000)
 
         sendTransaction(userData, action)
           .catch((error: any) => {
@@ -114,7 +114,7 @@ export const repairAllThunk =
           dispatch(setLoading(false))
           clearInterval(transactionHandler)
         }
-      }, 2000)
+      }, 1000)
 
       sendTransaction(userData, action)
         .catch((error: any) => {
@@ -122,6 +122,9 @@ export const repairAllThunk =
             error?.json?.error?.name === 'tx_ram_usage_exceeded' ||
             error?.json?.error?.name === 'tx_net_usage_exceeded') {
             const message = error.json.error.what
+            dispatch(setMessage({ type: MessageEnum.error, text: message }))
+          }  if (error.message.includes('assertion failure with message')) {
+            const message = error.message.replace('assertion failure with message:', '')
             dispatch(setMessage({ type: MessageEnum.error, text: message }))
           } else {
             if (error.code !== 'E_CANCEL') {

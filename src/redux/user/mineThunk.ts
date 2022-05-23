@@ -47,7 +47,7 @@ export const safeMineThunk =
             dispatch(setLoading(false))
             clearInterval(transactionHandler)
           }
-        }, 2000)
+        }, 1000)
 
         sendTransaction(userData, action)
           .catch((error: any) => {
@@ -129,7 +129,7 @@ export const riskyAndDangerousMineThunk =
             }))
             clearInterval(transactionHandler)
           }
-        }, 2000)
+        }, 1000)
         dispatch(setItemForReveal({ item, type: type ? MineEnum.RISKY : MineEnum.DANGEROUS }))
         sendTransaction(userData, action).then(() => {
         }).catch((error: any) => {
@@ -186,7 +186,7 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
         if (isBurnOrUpgrade) {
           setTimeout(() => {
             callFunction()
-          }, 8000)
+          }, 4000)
         } else {
           callFunction()
         }
@@ -195,7 +195,7 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
         }
         clearInterval(transactionHandler)
       }
-    }, 2000)
+    }, 1000)
 
     sendTransaction(userData, action)
       .catch((error: any) => {
@@ -304,7 +304,7 @@ export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatc
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
       }
-    }, 2000)
+    }, 1000)
 
     sendTransaction(userData, action)
       .catch((error: any) => {

@@ -35,7 +35,7 @@ export const craftThunk =
             dispatch(setLoading(false))
             clearInterval(transactionHandler)
           }
-        }, 5000)
+        }, 1000)
 
         sendTransaction(userData, action)
           .catch((error: any) => {

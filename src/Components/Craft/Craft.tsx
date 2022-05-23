@@ -129,8 +129,10 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
 
   const isUserHaveTokens = (balance: BalanceType) => {
     let counter = 0
+    let craftDiscount = isUserPassHolder ? 0.95 : 1
+
     Object.keys(balance).forEach((key) => {
-      if ((gameBalance[key as BalanceEnum] >= balance[key as BalanceEnum]) && balance[key as BalanceEnum]) {
+      if ((gameBalance[key as BalanceEnum] >= (balance[key as BalanceEnum] * craftDiscount)) && balance[key as BalanceEnum]) {
         counter += 1
       }
     })

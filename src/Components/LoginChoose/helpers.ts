@@ -5,18 +5,25 @@ export const shuffle = (array: Array<{ chainId?: string, nodeUrl: string }>) => 
 }
 
 export const loginChainsData = shuffle([
+  // {
+  //   nodeUrl: 'https://wax.pink.gg'
+  // },
+  // {
+  //   nodeUrl: 'https://wax.cryptolions.io'
+  // },
+  // {
+  //   nodeUrl: 'https://chain.wax.io'
+  // },
+  // {
+  //   nodeUrl: 'https://wax.eosphere.io'
+  // },
+  // {
+  //   nodeUrl: 'https://wax.greymass.com'
+  // }
   {
-    nodeUrl: 'https://wax.pink.gg'
-  },
-  {
-    nodeUrl: 'https://wax.cryptolions.io'
-  },
-  {
-    nodeUrl: 'https://chain.wax.io'
-  },
-  {
-    nodeUrl: 'https://wax.eosphere.io'
+    nodeUrl: 'https://diggersworld-wax-rpc.global.binfra.one'
   }
+
 ])
 
 

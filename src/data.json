@@ -46,8 +46,8 @@
   "pass": "494331",
   "anchorEndpoint": "https://wax.greymass.com",
   "anchorChainId": "1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4",
-  "responseEndpoint-1": "https://wax.pink.gg",
-  "responseEndpoint-2": "https://wax.cryptolions.io",
-  "responseEndpoint-3": "https://chain.wax.io",
-  "responseEndpoint-4": "https://wax.eosphere.io"
+  "responseEndpoint-1": "https://diggersworld-wax-rpc.global.binfra.one",
+  "responseEndpoint-2": "https://diggersworld-wax-rpc.global.binfra.one",
+  "responseEndpoint-3": "https://diggersworld-wax-rpc.global.binfra.one",
+  "responseEndpoint-4": "https://diggersworld-wax-rpc.global.binfra.one"
 }

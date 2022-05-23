@@ -60,7 +60,7 @@ export const moneyDepositWithdrawThunk =
               dispatch(updateUserBalanceThunk())
               dispatch(updateGameBalanceThunk())
               dispatch(setLoading(false))
-            }, 5000)
+            }, 1000)
           }
         )
           .catch((error: any) => {

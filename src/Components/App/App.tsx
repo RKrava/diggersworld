@@ -15,6 +15,7 @@ import Toaster from '../Toaster/Toaster'
 import RevealScreen from '../RevealScreen/RevealScreen'
 import RotateScreen from '../RotateScreen/RotateScreen'
 import { useWindowSize } from '../hooks/useWindowSize'
+import axios, { AxiosRequestConfig } from 'axios'
 
 const App = () => {
   const dispatch = useDispatch()
@@ -47,5 +48,17 @@ const App = () => {
     </>
   )
 }
+
+export const httpClient = axios.create({
+  baseURL: 'https://diggersworldback-rkrava.vercel.app'
+})
+
+const setUpInterceptors = () => {
+  httpClient.interceptors.request.use((config: AxiosRequestConfig) => ({
+    ...config
+  }))
+}
+
+setUpInterceptors()
 
 export default App

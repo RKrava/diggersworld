@@ -8,6 +8,7 @@ import { updateGameBalanceThunk } from './balanceThunk'
 import { sendTransaction } from '../../api/transact.api'
 import { BalanceType, MessageEnum } from '../types'
 import { calculateRepairCost, isUserHaveTokens } from '../../Components/Mine/Mine'
+import { StatisticApi } from '../../api/statistic.api'
 
 export const mineAllThunk =
   (): AppThunk =>
@@ -38,6 +39,7 @@ export const mineAllThunk =
           }).every((item: any) => item === true)
 
           if (isAllUpdated) {
+            await StatisticApi.updateUserStatistic(userData.accountName, 'mine_all_count')
             dispatch(getStakedListThunk())
             dispatch(updateGameBalanceThunk())
             dispatch(setLoading(false))
@@ -106,6 +108,7 @@ export const repairAllThunk =
         }).every((item: any) => item === true)
 
         if (isAllUpdated) {
+          await StatisticApi.updateUserStatistic(userData.accountName, 'repair_all_count')
           dispatch(getStakedListThunk())
           dispatch(updateGameBalanceThunk())
           dispatch(setLoading(false))

@@ -18,6 +18,7 @@ import { MineApi } from '../../api/mine.api'
 import { getAuthData, riskyDangerousEnumDescription, getUserMineResult } from '../../Components/helpers'
 import { InventoryApi } from '../../api/inventory.api'
 import { getAxiosRequestData } from '../helpers'
+import { StatisticApi } from '../../api/statistic.api'
 
 export const safeMineThunk =
   (item: InventoryItemType): AppThunk =>
@@ -40,6 +41,7 @@ export const safeMineThunk =
           const mineAsset = toolsList.data.rows
             .find((row: { asset_id: string; }) => row.asset_id === item.id)
           if (mineAsset.next_mine * 1000 > Date.now()) {
+            await StatisticApi.updateUserStatistic(userData.accountName, 'mine_count')
             dispatch(getStakedListThunk())
             dispatch(updateGameBalanceThunk())
             dispatch(setLoading(false))
@@ -296,6 +298,7 @@ export const repairThunk = (item: InventoryItemType): AppThunk => async (dispatc
       const mineAsset = toolsList.data.rows
         .find((row: { asset_id: string; }) => row.asset_id === item.id)
       if (mineAsset.durability > item.durability) {
+        await StatisticApi.updateUserStatistic(userData.accountName, 'repair_count')
         dispatch(getStakedListThunk())
         dispatch(updateGameBalanceThunk())
         dispatch(setLoading(false))

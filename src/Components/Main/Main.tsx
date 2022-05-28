@@ -34,6 +34,7 @@ import blendTextPng from '../../img/main/BlendText.png'
 import expTextPng from '../../img/main/ExpText.png'
 import newsTextPng from '../../img/main/NewsText.png'
 import contactTextPng from '../../img/main/ContactText.png'
+import shopPng from '../../img/main/Shop.png'
 
 type MainPropsType = {}
 
@@ -59,7 +60,7 @@ const Main: FC<MainPropsType> = () => {
     dispatch(updateGameBalanceThunk(searchParams.get('ref') as string ?? null))
     dispatch(checkRiskyDangerousError())
   }, [userData])
-  
+
   return (
     <div className='main-container'>
       <ReferralUserModal />
@@ -115,6 +116,7 @@ const Main: FC<MainPropsType> = () => {
         <Craft active={craftActive} setActive={setCraftActive} />
         <Mine active={mineActive} setActive={setMineActive} />
         <img id='controls-container' src={menuBgPng} alt='' />
+        <img id='controls-container-button-shop' src={shopPng} alt='' />
         <img
           style={{
             ...((!stakedList.filter(item => item.mineable === true).length) && {

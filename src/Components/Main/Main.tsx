@@ -35,6 +35,7 @@ import expTextPng from '../../img/main/ExpText.png'
 import newsTextPng from '../../img/main/NewsText.png'
 import contactTextPng from '../../img/main/ContactText.png'
 import shopPng from '../../img/main/Shop.png'
+import shopTextPng from '../../img/main/Shop-text.png'
 
 type MainPropsType = {}
 
@@ -117,6 +118,7 @@ const Main: FC<MainPropsType> = () => {
         <Mine active={mineActive} setActive={setMineActive} />
         <img id='controls-container' src={menuBgPng} alt='' />
         <img id='controls-container-button-shop' src={shopPng} alt='' />
+        <img id='controls-container-button-text-shop' src={shopTextPng} alt='' />
         <img
           style={{
             ...((!stakedList.filter(item => item.mineable === true).length) && {

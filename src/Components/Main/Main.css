@@ -148,6 +148,13 @@
 	cursor: pointer;
 }
 
+#controls-container-button-text-shop {
+	width: 6.5%;
+	position: absolute;
+	left: 6.2%;
+	bottom: 253%;
+}
+
 #controls-container-button-text-mine {
 	width: 6%;
 	position: absolute;

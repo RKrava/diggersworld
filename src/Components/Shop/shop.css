@@ -1,0 +1,244 @@
+#shop-header {
+	width: 28%;
+	position: absolute;
+	top: -10%;
+	left: 36%;
+}
+
+#shop-details-background {
+	position: absolute;
+	width: 55%;
+	left: 38%;
+	top: 15%;
+}
+
+#shop-details-name {
+	position: absolute;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	font-size: 2.5vw;
+	top: 18%;
+	left: 42%;
+}
+
+#shop-details-token {
+	position: absolute;
+	width: 5%;
+	top: 19%;
+	left: 78%;
+}
+
+#shop-details-tokens-count {
+	position: absolute;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	font-size: 2vw;
+	top: 20%;
+	left: 83.5%;
+}
+
+#shop-details-table {
+	position: absolute;
+	width: 52%;
+	left: 39.6%;
+	top: 59.6%;
+}
+
+#shop-details-but-btn {
+	position: absolute;
+	width: 16%;
+	left: 58.6%;
+	top: 89.6%;
+	cursor: pointer;
+}
+
+#shop-details-info-bg {
+	position: absolute;
+	width: 31%;
+	left: 58.5%;
+	top: 31.6%;
+	z-index: 1;
+}
+
+.shop-details-chest-img {
+	position: absolute;
+	width: 20.5%;
+	left: 42%;
+	top: 24.6%;
+	z-index: 2;
+}
+
+.shop-details-chest-img#promo {
+}
+
+.shop-details-chest-img#starter {
+	width: 17%;
+	top: 36%;
+}
+
+.shop-details-chest-img#base {
+	width: 19%;
+	left: 40.4%;
+	top: 35%;
+}
+
+#shop-details-info-icon-img {
+	position: absolute;
+	width: 6%;
+	left: 81.5%;
+	top: 31.4%;
+	z-index: 2;
+}
+
+#shop-details-chances-text {
+	position: absolute;
+	color: #9AB2FF;
+	font-size: 1.7vw;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	left: 63.5%;
+	top: 36%;
+	z-index: 2;
+}
+
+#shop-details-type-text-1 {
+	position: absolute;
+	color: #ffffff;
+	font-size: 1.6vw;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	left: 63.5%;
+	top: 47%;
+	z-index: 2;
+}
+
+#shop-details-type-text-2 {
+	position: absolute;
+	color: #ffffff;
+	font-size: 1.6vw;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	left: 63.5%;
+	top: 53%;
+	z-index: 2;
+}
+
+#shop-details-type-text-3 {
+	position: absolute;
+	color: #ffffff;
+	font-size: 1.6vw;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	left: 63.5%;
+	top: 59%;
+	z-index: 2;
+}
+
+#shop-details-type-percent-1 {
+	color: #FFD800;
+	position: absolute;
+	font-size: 2vw;
+	left: 80%;
+	top: 46%;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	z-index: 2;
+}
+
+#shop-details-type-percent-2 {
+	color: #FFD800;
+	position: absolute;
+	font-size: 2vw;
+	left: 80%;
+	top: 52%;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	z-index: 2;
+}
+
+#shop-details-type-percent-3 {
+	color: #FFD800;
+	position: absolute;
+	font-size: 2vw;
+	left: 80%;
+	top: 58%;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	z-index: 2;
+}
+
+#shop-carousel {
+	width: 28%;
+	padding-right: 1%;
+	left: 9%;
+}
+
+.shop-carousel-item-idle {
+	width: 100%;
+}
+
+.shop-carousel-item-img {
+	position: absolute;
+	width: 40%;
+	top: 7%;
+	left: 15%;
+}
+
+.shop-carousel-item-img#promo {
+	width: 54%;
+	top: -22%;
+	left: 16%;
+}
+
+.shop-carousel-item-img#base {
+	width: 45%;
+	top: 5%;
+	left: 15%;
+}
+
+.shop-carousel-item-img#starter {
+	width: 40%;
+	top: 7%;
+	left: 19%;
+}
+
+.shop-carousel-item-img#locket {
+	width: 40%;
+	top: 7%;
+	left: 15%;
+}
+
+.shop-carousel-item {
+	width: 100%;
+	position: relative;
+	cursor: pointer;
+}
+
+.shop-carousel-item-price-bar {
+	position: absolute;
+	top: 11%;
+	left: 43%;
+	width: 53%;
+}
+
+.shop-carousel-item-price-bar-name {
+	position: absolute;
+	line-height: 1.5vw;
+	top: 28%;
+	left: 47%;
+	width: 30%;
+	color: #ffffff;
+	font-size: 1.3vw;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+}
+
+.shop-carousel-item-price-bar-token {
+	width: 12%;
+	position: absolute;
+	top: 26%;
+	left: 77%;
+}
+
+.shop-carousel-item-price-bar-token-count {
+	position: absolute;
+	top: 45%;
+	left: 69%;
+	width: 30%;
+	color: #ffffff;
+	font-size: 1.1vw;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+
+}

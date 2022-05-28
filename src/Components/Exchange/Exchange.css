@@ -91,7 +91,6 @@
 /* MODAL STYLES */
 
 .modal-container-exchange {
-	margin-top: 40px;
 	/*background: url("../../img/exchange-background.png") no-repeat;*/
 	background-size: contain;
 	transform: scale(0.5);
@@ -139,7 +138,7 @@
 		text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
 	}
 
-	.mine-text-default{
+	.mine-text-default {
 		font-size: 1.5vw;
 		position: absolute;
 		text-shadow: #000 1px 1px 0, #000 -1px -1px 0, #000 -1px 1px 0, #000 1px -1px 0;

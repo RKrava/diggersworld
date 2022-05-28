@@ -1,0 +1,126 @@
+import React, { FC, useState } from 'react'
+import exchangeBackgroundImg from '../../img/exchange-background.png'
+import exchangeCloseImg from '../../img/exchange-close.png'
+import shopHeaderImg from '../../img/shop/Sh.png'
+import infoBgImg from '../../img/shop/info-bg.png'
+import dataBgImg from '../../img/shop/data-bg.png'
+import tableImg from '../../img/shop/table.png'
+import buyImg from '../../img/shop/buy.png'
+import priceBarImg from '../../img/shop/price-bar.png'
+import infoIconImg from '../../img/shop/info-icon.png'
+import idleImg from '../../img/shop/idle.png'
+import selectedIdleImg from '../../img/shop/highlighted.png'
+
+import './shop.css'
+import DiamondsPng from '../../img/diamonds.png'
+import { ShopData } from './helpers'
+import { useDispatch, useSelector } from 'react-redux'
+import { shopThunk } from '../../redux/user/shopThunk'
+import locketChestImg from '../../img/shop/locket-chest.png'
+import { RootState } from '../../redux/store'
+
+type ShopPropsType = {
+  active: boolean
+  setActive: (isActive: boolean) => void
+}
+
+const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
+  const [selectedChest, changeSelectedChest] = useState(0)
+  const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
+  const dispatch = useDispatch()
+  const isUserHaveTokens = (price: string | number) => {
+    return gameBalance.diamond > +price
+  }
+  return (
+    <div
+      className={active ? 'modal-wrapper active' : 'modal-wrapper'}
+      onClick={() => setActive(false)}
+    >
+      <div
+        className={active ? 'modal-container-exchange active' : 'modal-container-exchange'}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className='exchange-header'>
+          <img className='exchange-background' src={exchangeBackgroundImg} alt='' />
+          <img id='shop-header' src={shopHeaderImg} alt='' />
+          <img className='exchange-close' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
+
+          <section id='shop-carousel' className='vertical-carousel-container'>
+            {ShopData.map((item, index) => {
+              return (
+                <React.Fragment key={item.templateId}>
+                  <div
+                    style={{
+                      ...(index !== 0 ? {
+                        marginTop: '-7%',
+                        zIndex: `${ShopData.length - index}`
+                      } : { zIndex: `${ShopData.length}` })
+                    }}
+                    onClick={() => changeSelectedChest(index)}
+                    className='shop-carousel-item'>
+                    <img
+                      className='shop-carousel-item-idle'
+                      srcSet={selectedChest === index ? selectedIdleImg : idleImg}
+                    />
+                    <img className='shop-carousel-item-img' src={locketChestImg} alt='' />
+                    <img className='shop-carousel-item-price-bar' src={priceBarImg} alt='' />
+                    <span className='shop-carousel-item-price-bar-name'>
+                      {item.name}
+                    </span>
+                    <img className='shop-carousel-item-price-bar-token' src={DiamondsPng} alt='' />
+                    <span className='shop-carousel-item-price-bar-token-count'>
+                      {item.price}
+                    </span>
+                  </div>
+                </React.Fragment>
+              )
+            })}
+          </section>
+
+          <img id='shop-details-background' src={infoBgImg} alt='' />
+          <span id='shop-details-name'>
+            {ShopData[selectedChest].name}
+          </span>
+          <img id='shop-details-token' src={DiamondsPng} alt='' />
+          <span id='shop-details-tokens-count'>
+            {ShopData[selectedChest].price}
+          </span>
+          <img className='shop-details-chest-img' id={ShopData[selectedChest].cssId} src={ShopData[selectedChest].img}
+               alt='' />
+          <img id='shop-details-info-bg' src={dataBgImg} alt='' />
+          <img id='shop-details-info-icon-img' src={infoIconImg} alt='' />
+          <span id='shop-details-chances-text'>
+            Chances:
+          </span>
+
+          {ShopData[selectedChest].rarityTool.map((item, index) => {
+            return (
+              <>
+                <span id={'shop-details-type-text-' + (index + 1)}>
+                  {item.type}
+                </span>
+
+                <span id={'shop-details-type-percent-' + (index + 1)}>
+                  {item.percent} %
+                </span>
+              </>
+            )
+          })}
+
+          <img id='shop-details-table' src={tableImg} alt='' />
+          <img
+            onClick={() => {
+              dispatch(shopThunk(ShopData[selectedChest]))
+            }}
+            id='shop-details-but-btn'
+            className='controls-container-button'
+            srcSet={isUserHaveTokens(ShopData[selectedChest].price) ? buyImg : buyImg}
+            alt=''
+          />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default Shop

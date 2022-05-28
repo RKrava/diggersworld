@@ -87,15 +87,15 @@
 #controls-container-button-shop {
 	width: 9%;
 	position: absolute;
-	left: 4.5%;
-	bottom: 503%;
+	left: 47%;
+	bottom: 485%;
 	cursor: pointer;
 }
 
 #controls-container-button-mine {
 	width: 8%;
 	position: absolute;
-	left: 15.5%;
+	left: 4.5%;
 	bottom: 503%;
 	cursor: pointer;
 }
@@ -103,24 +103,24 @@
 #controls-container-button-inventory {
 	width: 9.5%;
 	position: absolute;
-	left: 25.5%;
-	bottom: 481%;
+	left: 15.5%;
+	bottom: 503%;
 	cursor: pointer;
 }
 
 #controls-container-button-craft {
 	width: 8%;
 	position: absolute;
-	left: 37%;
-	bottom: 490%;
+	left: 25.5%;
+	bottom: 481%;
 	cursor: pointer;
 }
 
 #controls-container-button-exchange {
 	width: 8.5%;
 	position: absolute;
-	left: 47%;
-	bottom: 485%;
+	left: 37%;
+	bottom: 490%;
 	cursor: pointer;
 }
 
@@ -151,36 +151,37 @@
 #controls-container-button-text-shop {
 	width: 6.5%;
 	position: absolute;
-	left: 6.2%;
-	bottom: 253%;
+	left: 48.5%;
+	bottom: 245%;
 }
 
 #controls-container-button-text-mine {
 	width: 6%;
+
 	position: absolute;
-	left: 16.2%;
-	bottom: 286%;
+	left: 6.2%;
+	bottom: 253%;
 }
 
 #controls-container-button-text-inventory {
 	width: 11%;
 	position: absolute;
-	left: 24.2%;
-	bottom: 264%;
+	left: 13.5%;
+	bottom: 231%;
 }
 
 #controls-container-button-text-craft {
 	width: 6.3%;
 	position: absolute;
-	left: 37.8%;
-	bottom: 280%;
+	left: 27.2%;
+	bottom: 257%;
 }
 
 #controls-container-button-text-exchange {
 	width: 10.3%;
 	position: absolute;
-	left: 46%;
-	bottom: 267%;
+	left: 35.8%;
+	bottom: 252%;
 }
 
 #controls-container-button-text-blend {

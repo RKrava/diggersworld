@@ -36,6 +36,7 @@ import newsTextPng from '../../img/main/NewsText.png'
 import contactTextPng from '../../img/main/ContactText.png'
 import shopPng from '../../img/main/Shop.png'
 import shopTextPng from '../../img/main/Shop-text.png'
+import Shop from '../Shop/Shop'
 
 type MainPropsType = {}
 
@@ -44,6 +45,7 @@ const Main: FC<MainPropsType> = () => {
   const [inventoryActive, setInventoryActive] = useState(false)
   const [mineActive, setMineActive] = useState(false)
   const [craftActive, setCraftActive] = useState(false)
+  const [shopActive, setShopActive] = useState(false)
   const dispatch = useDispatch()
   const [searchParams, setSearchParams] = useSearchParams()
   const [showCopiedLink, changeCopiedLinkShowed] = useState(false)
@@ -116,9 +118,21 @@ const Main: FC<MainPropsType> = () => {
         <Inventory active={inventoryActive} setActive={setInventoryActive} />
         <Craft active={craftActive} setActive={setCraftActive} />
         <Mine active={mineActive} setActive={setMineActive} />
+        <Shop active={shopActive} setActive={setShopActive} />
         <img id='controls-container' src={menuBgPng} alt='' />
-        <img id='controls-container-button-shop' src={shopPng} alt='' />
-        <img id='controls-container-button-text-shop' src={shopTextPng} alt='' />
+        <img
+          className='controls-container-button'
+          onClick={() => setShopActive(true)}
+          id='controls-container-button-shop'
+          src={shopPng}
+          alt=''
+        />
+        <img
+          onClick={() => setShopActive(true)}
+          id='controls-container-button-text-shop'
+          src={shopTextPng}
+          alt=''
+        />
         <img
           style={{
             ...((!stakedList.filter(item => item.mineable === true).length) && {

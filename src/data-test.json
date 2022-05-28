@@ -49,5 +49,8 @@
   "responseEndpoint-1": "https://testnet.wax.eosdetroit.io",
   "responseEndpoint-2": "https://testnet.wax.eosdetroit.io",
   "responseEndpoint-3": "https://testnet.wax.eosdetroit.io",
-  "responseEndpoint-4": "https://testnet.wax.eosdetroit.io"
+  "responseEndpoint-4": "https://testnet.wax.eosdetroit.io",
+  "buy-template-id-base": "447414",
+  "buy-template-id-starter": "433802",
+  "buy-template-id-promo": "418443"
 }

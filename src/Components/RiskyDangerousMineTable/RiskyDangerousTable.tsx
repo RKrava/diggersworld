@@ -59,7 +59,7 @@ const RiskyDangerousTable: React.FC<RiskyDangerousTableType> = ({
       rarityData = dangerousMineRarityTableData
     }
   }
-  // console.log('rarityData', rarityData)
+  
   return (
     <div
       className={active ? 'modal-wrapper active' : 'modal-wrapper'}
@@ -111,39 +111,11 @@ const RiskyDangerousTable: React.FC<RiskyDangerousTableType> = ({
             })
           }
 
-          {/*<img id='table-white-bg-1' className='table-white-bg' src={whiteBgImg} alt='' />*/}
-          {/*<span id='table-white-text-1' className='table-white-text'>Receive tokens for full durability</span>*/}
-          {/*<img id='table-white-bg-2' className='table-white-bg' src={whiteBgImg} alt='' />*/}
-          {/*<span id='table-white-text-2' className='table-white-text'>Receive tokens for full durability</span>*/}
-          {/*<img id='table-white-bg-3' className='table-white-bg' src={whiteBgImg} alt='' />*/}
-          {/*<span id='table-white-text-3' className='table-white-text'>Receive tokens for full durability</span>*/}
-          {/*<img id='table-white-bg-4' className='table-white-bg' src={whiteBgImg} alt='' />*/}
-          {/*<span id='table-white-text-4' className='table-white-text'>Receive tokens for full durability</span>*/}
-          {/*<img id='table-white-bg-5' className='table-white-bg' src={whiteBgImg} alt='' />*/}
-          {/*<span id='table-white-text-5' className='table-white-text'>Receive tokens for full durability</span>*/}
-          {/*<img id='table-white-bg-6' className='table-white-bg' src={whiteBgImg} alt='' />*/}
-          {/*<span id='table-white-text-6' className='table-white-text'>Receive tokens for full durability</span>*/}
-          {/*<img id='table-white-bg-7' className='table-white-bg' src={whiteBgImg} alt='' />*/}
-          {/*<span id='table-white-text-7' className='table-white-text'>Receive tokens for full durability</span>*/}
-          {/*<img id='table-white-bg-8' className='table-white-bg' src={whiteBgImg} alt='' />*/}
-          {/*<span id='table-white-text-8' className='table-white-text'>Receive tokens for full durability</span>*/}
+          {/*<img id='table-white-bg-9' className='table-white-bg' src={whiteBgImg} alt='' />*/}
+          {/*<span id='table-white-text-9' className='table-white-text'>Receive tokens for full durability</span>*/}
 
-          {/*<img id='table-violet-bg-1' className='table-violet-bg' src={violetBgImg} alt='' />*/}
-          {/*<span id='table-violet-text-1' className='table-violet-text'>50%</span>*/}
-          {/*<img id='table-violet-bg-2' className='table-violet-bg' src={violetBgImg} alt='' />*/}
-          {/*<span id='table-violet-text-2' className='table-violet-text'>50%</span>*/}
-          {/*<img id='table-violet-bg-3' className='table-violet-bg' src={violetBgImg} alt='' />*/}
-          {/*<span id='table-violet-text-3' className='table-violet-text'>50%</span>*/}
-          {/*<img id='table-violet-bg-4' className='table-violet-bg' src={violetBgImg} alt='' />*/}
-          {/*<span id='table-violet-text-4' className='table-violet-text'>50%</span>*/}
-          {/*<img id='table-violet-bg-5' className='table-violet-bg' src={violetBgImg} alt='' />*/}
-          {/*<span id='table-violet-text-5' className='table-violet-text'>50%</span>*/}
-          {/*<img id='table-violet-bg-6' className='table-violet-bg' src={violetBgImg} alt='' />*/}
-          {/*<span id='table-violet-text-6' className='table-violet-text'>50%</span>*/}
-          {/*<img id='table-violet-bg-7' className='table-violet-bg' src={violetBgImg} alt='' />*/}
-          {/*<span id='table-violet-text-7' className='table-violet-text'>50%</span>*/}
-          {/*<img id='table-violet-bg-8' className='table-violet-bg' src={violetBgImg} alt='' />*/}
-          {/*<span id='table-violet-text-8' className='table-violet-text'>50%</span>*/}
+          {/*<img id='table-violet-bg-9' className='table-violet-bg' src={violetBgImg} alt='' />*/}
+          {/*<span id='table-violet-text-9' className='table-violet-text'>50%</span>*/}
           <img
             id='table-yes-btn'
             onClick={() => {

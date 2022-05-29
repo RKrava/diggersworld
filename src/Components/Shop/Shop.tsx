@@ -10,6 +10,8 @@ import priceBarImg from '../../img/shop/price-bar.png'
 import infoIconImg from '../../img/shop/info-icon.png'
 import idleImg from '../../img/shop/idle.png'
 import selectedIdleImg from '../../img/shop/highlighted.png'
+import buyBtnDisabledImg from '../../img/shop/buy-disabled.png'
+import priceBarDisabledImg from '../../img/shop/price-bar-disabled.png'
 
 import './shop.css'
 import DiamondsPng from '../../img/diamonds.png'
@@ -63,7 +65,9 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
                       srcSet={selectedChest === index ? selectedIdleImg : idleImg}
                     />
                     <img className='shop-carousel-item-img' src={locketChestImg} alt='' />
-                    <img className='shop-carousel-item-price-bar' src={priceBarImg} alt='' />
+                    <img className='shop-carousel-item-price-bar'
+                         srcSet={isUserHaveTokens(item.price) ? priceBarImg : priceBarDisabledImg}
+                         alt='' />
                     <span className='shop-carousel-item-price-bar-name'>
                       {item.name}
                     </span>
@@ -112,9 +116,10 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
             onClick={() => {
               dispatch(shopThunk(ShopData[selectedChest]))
             }}
+            style={{ ...(!isUserHaveTokens(ShopData[selectedChest].price) && { pointerEvents: 'none' }) }}
             id='shop-details-but-btn'
             className='controls-container-button'
-            srcSet={isUserHaveTokens(ShopData[selectedChest].price) ? buyImg : buyImg}
+            srcSet={isUserHaveTokens(ShopData[selectedChest].price) ? buyImg : buyBtnDisabledImg}
             alt=''
           />
         </div>

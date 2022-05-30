@@ -201,7 +201,7 @@ export const InventoryApi = {
       'scope': owner,
       'json': true,
       'index_position': '1',
-      'key_type': 'name',
+      'key_type': '',
       'encode_type': '',
       'lower_bound': '',
       'upper_bound': '',
@@ -209,8 +209,25 @@ export const InventoryApi = {
       'reverse': false,
       'show_payer': false
     })
-
-    const rpcData = rpcResponse.data.rows.filter((item: any) => item['collection_name'] === data.collection_name)
+    let rpcResponse2 = { data: { rows: [] } }
+    if (rpcResponse.data['next_key']) {
+      rpcResponse2 = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+        'code': 'atomicassets',
+        'table': 'assets',
+        'scope': owner,
+        'json': true,
+        'index_position': '1',
+        'key_type': '',
+        'encode_type': '',
+        'lower_bound': rpcResponse.data['next_key'],
+        'upper_bound': '',
+        'limit': 10000,
+        'reverse': false,
+        'show_payer': false
+      })
+    }
+    const mainArray = [...rpcResponse.data.rows, ...rpcResponse2.data.rows]
+    const rpcData = mainArray.filter((item: any) => item['collection_name'] === data.collection_name)
 
     const assets = rpcData.filter((item: any) => item['schema_name'] === 'tools')
 

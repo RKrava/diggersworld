@@ -20,6 +20,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { shopThunk } from '../../redux/user/shopThunk'
 import locketChestImg from '../../img/shop/locket-chest.png'
 import { RootState } from '../../redux/store'
+import { chainsData } from '../LoginChoose/helpers'
 
 type ShopPropsType = {
   active: boolean
@@ -49,8 +50,9 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
 
           <section id='shop-carousel' className='vertical-carousel-container'>
             {ShopData.map((item, index) => {
+              const key = Math.floor(Math.random() * 10000000)
               return (
-                <React.Fragment key={item.templateId}>
+                <React.Fragment key={item.templateId + item.name + key}>
                   <div
                     style={{
                       ...(index !== 0 ? {
@@ -99,7 +101,7 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
 
           {ShopData[selectedChest].rarityTool.map((item, index) => {
             return (
-              <>
+              <React.Fragment key={item.type + index}>
                 <span id={'shop-details-type-text-' + (index + 1)}>
                   {item.type}
                 </span>
@@ -107,7 +109,7 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
                 <span id={'shop-details-type-percent-' + (index + 1)}>
                   {item.percent} %
                 </span>
-              </>
+              </React.Fragment>
             )
           })}
 

@@ -21,7 +21,6 @@ const RevealScreen = () => {
   const revealMessage = useSelector((state: RootState) => state.user.revealMessage)
   const riskyDangerousData = useSelector((state: RootState) => state.user.riskyDangerousData)
   const [myResultText, changeResultText] = useState('')
-  console.log(revealMessage)
   useEffect(() => {
     if (riskyDangerousData.result) {
       changeResultText(riskyDangerousData.result)

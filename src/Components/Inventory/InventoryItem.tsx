@@ -11,6 +11,7 @@ type InventoryItemPropsType = {
 }
 
 const InventoryItem: FC<InventoryItemPropsType> = ({ item, setSelected, type, selectedItem }) => {
+	debugger;
 	return (
 
 	 <div

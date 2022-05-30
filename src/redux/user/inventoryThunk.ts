@@ -95,7 +95,7 @@ export const stakeThunk = (inventory: InventoryItemType | null): AppThunk => asy
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
       }
-    }, 5000)
+    }, 2000)
     sendTransaction(userData, action)
       .catch((error: any) => {
         if (error?.json?.error?.name === 'tx_cpu_usage_exceeded' ||
@@ -175,7 +175,7 @@ export const unStakeThunk = (inventory: InventoryItemType | null): AppThunk => a
         dispatch(setLoading(false))
         clearInterval(transactionHandler)
       }
-    }, 5000)
+    }, 2000)
 
     sendTransaction(userData, action)
       .catch((error: any) => {

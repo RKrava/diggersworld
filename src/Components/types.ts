@@ -65,6 +65,8 @@ export enum riskyAndDangerousMineEnum {
   MEMBERSHIP1 = 101,
   MEMBERSHIP2 = 102,
   MEMBERSHIP3 = 103,
+
+  BOUNTY_WAX = 150
 }
 
 export const MembershipData = {

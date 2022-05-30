@@ -125,7 +125,7 @@ export const riskyAndDangerousMineThunk =
             userValue && dispatch(setRiskyDangerousResult({
               isLoading: false,
               item: item,
-              result: getUserMineResult(enumArray, valuesForEnum, userValue)
+              result: await getUserMineResult(enumArray, valuesForEnum, userValue)
             }))
             clearInterval(transactionHandler)
           }
@@ -168,6 +168,7 @@ export const submitRiskyDangerousResult = (item: InventoryItemType): AppThunk =>
         asset_id: item.id
       }
     }
+
     dispatch(setLoading(true))
     const transactionHandler = setInterval(async () => {
       const toolsList = await InventoryApi.getToolsTable(userData.accountName)
@@ -235,7 +236,7 @@ export const continueRiskyDangerousProcess =
         dispatch(setRiskyDangerousResult({
           isLoading: false,
           item: item,
-          result: getUserMineResult(enumArray, valuesForEnum, item.random_number)
+          result: await getUserMineResult(enumArray, valuesForEnum, item.random_number)
         }))
 
       } catch (error) {

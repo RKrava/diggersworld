@@ -145,56 +145,111 @@ export const InventoryApi = {
     return stakedList
   },
   getUnStakedList: async (owner: string) => {
-    const assets = await api.getAssets({
-      owner: owner,
-      collection_name: data.collection_name,
-      schema_name: 'tools'
+    // const assets = await api.getAssets({
+    //   owner: owner,
+    //   collection_name: data.collection_name,
+    //   schema_name: 'tools'
+    // })
+    //
+    // const memberships = await api.getAssets({
+    //   owner: owner,
+    //   collection_name: data.collection_name,
+    //   schema_name: 'membership'
+    // })
+    //
+    // const passes = await api.getAssets({
+    //   owner: owner,
+    //   collection_name: data.collection_name,
+    //   schema_name: 'pass'
+    // })
+    //
+    // let unstakedList = assets.map((asset) => {
+    //   return {
+    //     id: asset.asset_id,
+    //     imgLink: data.baseImgLink + asset.data.img,
+    //     selected: false,
+    //     template_id: asset.template?.template_id as string
+    //   }
+    // })
+    //
+    // memberships.map((membership) => {
+    //   unstakedList.push({
+    //     id: membership.asset_id,
+    //     imgLink: data.baseImgLink + membership.data.img,
+    //     selected: false,
+    //     template_id: membership.template?.template_id as string
+    //   })
+    // })
+    //
+    // passes.map((pass) => {
+    //   unstakedList.push({
+    //     id: pass.asset_id,
+    //     imgLink: data.baseImgLink + pass.data.img,
+    //     selected: false,
+    //     template_id: pass.template?.template_id as string
+    //   })
+    // })
+    //
+    // unstakedList.sort((a, b) => {
+    //   return a.template_id === b.template_id ? 0 :
+    //     a.template_id > b.template_id ? 1 : -1
+    // })
+
+    const rpcResponse = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+      'code': 'atomicassets',
+      'table': 'assets',
+      'scope': owner,
+      'json': true,
+      'index_position': '1',
+      'key_type': 'name',
+      'encode_type': '',
+      'lower_bound': '',
+      'upper_bound': '',
+      'limit': 10000,
+      'reverse': false,
+      'show_payer': false
     })
 
-    const memberships = await api.getAssets({
-      owner: owner,
-      collection_name: data.collection_name,
-      schema_name: 'membership'
-    })
+    const rpcData = rpcResponse.data.rows.filter((item: any) => item['collection_name'] === data.collection_name)
 
-    const passes = await api.getAssets({
-      owner: owner,
-      collection_name: data.collection_name,
-      schema_name: 'pass'
-    })
+    const assets = rpcData.filter((item: any) => item['schema_name'] === 'tools')
 
-    let unstakedList = assets.map((asset) => {
+    const memberships = rpcData.filter((item: any) => item['schema_name'] === 'membership')
+
+    const passes = rpcData.filter((item: any) => item['schema_name'] === 'pass')
+
+    let unstakedList = assets.map((asset: any) => {
       return {
         id: asset.asset_id,
-        imgLink: data.baseImgLink + asset.data.img,
+        imgLink: '',
         selected: false,
-        template_id: asset.template?.template_id as string
+        template_id: asset.template_id as string
       }
     })
 
-    memberships.map((membership) => {
+    memberships.map((membership: any) => {
       unstakedList.push({
         id: membership.asset_id,
-        imgLink: data.baseImgLink + membership.data.img,
+        imgLink: '',
         selected: false,
-        template_id: membership.template?.template_id as string
+        template_id: membership.template_id as string
       })
     })
 
-    passes.map((pass) => {
+    passes.map((pass: any) => {
       unstakedList.push({
         id: pass.asset_id,
-        imgLink: data.baseImgLink + pass.data.img,
+        imgLink: '',
         selected: false,
-        template_id: pass.template?.template_id as string
+        template_id: pass.template_id as string
       })
     })
 
-    unstakedList.sort((a, b) => {
+    unstakedList.sort((a: any, b: any) => {
       return a.template_id === b.template_id ? 0 :
         a.template_id > b.template_id ? 1 : -1
     })
 
-    return unstakedList
+    return unstakedList as Array<{ id: string, imgLink: string, selected: boolean, template_id: string }>
   }
 }

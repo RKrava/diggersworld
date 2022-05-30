@@ -8,7 +8,7 @@ export const ShopData = [
   {
     img: promoChestImg,
     name: 'Promo Chest',
-    price: 5000,
+    price: 2100,
     cssId: 'promo',
     rarityTool: [
       { type: 'Common tool', percent: 70 },
@@ -20,18 +20,19 @@ export const ShopData = [
   {
     img: baseChestImg,
     name: 'Base Chest',
-    price: 10000,
+    price: 4000,
     cssId: 'base',
     rarityTool: [
-      { type: 'Common tool', percent: 80 },
-      { type: 'Rare tool', percent: 30 }
+      { type: 'Common tool', percent: 40 },
+      { type: 'Rare tool', percent: 40 },
+      { type: 'Epic tool', percent: 20 }
     ],
     templateId: data['buy-template-id-base']
   },
   {
     img: starterChestImg,
     name: 'Starter Chest',
-    price: 10000,
+    price: 1400,
     cssId: 'starter',
     rarityTool: [
       { type: 'Common tool', percent: 80 },

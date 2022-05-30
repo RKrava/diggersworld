@@ -196,7 +196,7 @@ export const InventoryApi = {
     // })
 
     const rpcResponse = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
-      code: data.game_account,
+      'code': 'atomicassets',
       'table': 'assets',
       'scope': owner,
       'json': true,
@@ -221,27 +221,27 @@ export const InventoryApi = {
     let unstakedList = assets.map((asset: any) => {
       return {
         id: asset.asset_id,
-        imgLink: data.baseImgLink + asset.data.img,
+        imgLink: '',
         selected: false,
-        template_id: asset.template?.template_id as string
+        template_id: asset.template_id as string
       }
     })
 
     memberships.map((membership: any) => {
       unstakedList.push({
         id: membership.asset_id,
-        imgLink: data.baseImgLink + membership.data.img,
+        imgLink: '',
         selected: false,
-        template_id: membership.template?.template_id as string
+        template_id: membership.template_id as string
       })
     })
 
     passes.map((pass: any) => {
       unstakedList.push({
         id: pass.asset_id,
-        imgLink: data.baseImgLink + pass.data.img,
+        imgLink: '',
         selected: false,
-        template_id: pass.template?.template_id as string
+        template_id: pass.template_id as string
       })
     })
 

@@ -41,7 +41,7 @@ export const riskyDangerousEnumDescription: { [key: string]: string } = {
   'MEMBERSHIP1': 'Receive stone membership',
   'MEMBERSHIP2': 'Receive gold membership',
   'MEMBERSHIP3': 'Receive ruby membership',
-  'BOUNTY_WAX': 'You receive some rewards!'
+  'BOUNTY_WAX': 'Congratulation, you\'re the winner!'
 }
 
 export const getBalanceTypeFromArray = (tokensNumber: Array<string>): BalanceType => {
@@ -131,7 +131,7 @@ const checkIsUserCanGetBountyWax = async () => {
   })
   const checkerData = response.data.rows
 
-  return +checkerData[0]['max_numb_win'] < +checkerData[0]['winners_name'].length
+  return +checkerData[0]['winners_name'].length < +checkerData[0]['max_numb_win']
 }
 
 export const getBalanceString = (balance: BalanceType | undefined): string => {
@@ -152,8 +152,9 @@ export const getBalanceString = (balance: BalanceType | undefined): string => {
 export const getStringFromUpperCase = (message: string) => (message?.slice(0, 1).toUpperCase() as string + message?.slice(1))
 
 export const getInventoryImg = (item: InventoryItemType) => {
+  debugger;
   if (!item) return ''
-  switch (item.template_id) {
+  switch (String(item.template_id)) {
     case data.inventoryBombC:
       return inventoryBombC
     case data.inventoryPickC:

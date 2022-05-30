@@ -88,7 +88,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
               <span
                 id={`craft-block-${currentColumn}-craft-cost-craft-count-${currentRow}`}
                 className='craft-block-craft-cost-craft-count-text'>
-              {entry[1] * craftDiscount}
+              {Number(entry[1] * craftDiscount).toFixed(1)}
              </span>
             </React.Fragment>
           )

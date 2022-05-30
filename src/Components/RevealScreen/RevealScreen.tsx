@@ -14,13 +14,14 @@ import Promote from './Promote'
 import Nothing from './Nothing'
 import Receive from './Receive'
 import ReceiveBreak from './ReceiveBreak'
+import BountyRewards from './Bounty'
 
 const RevealScreen = () => {
   const dispatch = useDispatch()
   const revealMessage = useSelector((state: RootState) => state.user.revealMessage)
   const riskyDangerousData = useSelector((state: RootState) => state.user.riskyDangerousData)
   const [myResultText, changeResultText] = useState('')
-
+  console.log(revealMessage)
   useEffect(() => {
     if (riskyDangerousData.result) {
       changeResultText(riskyDangerousData.result)
@@ -29,7 +30,7 @@ const RevealScreen = () => {
 
   let resultKey = Object.keys(riskyDangerousEnumDescription).find(key => riskyDangerousEnumDescription[key] === myResultText) || ''
   let componentToShow = <></>
-  
+
   switch (resultKey) {
     case 'BURN': {
       componentToShow = <Burn />
@@ -57,6 +58,10 @@ const RevealScreen = () => {
     }
     case 'Nothing': {
       componentToShow = <Nothing />
+      break
+    }
+    case 'BOUNTY_WAX': {
+      componentToShow = <BountyRewards />
       break
     }
     case 'RECEIVE_M': {

@@ -35,6 +35,7 @@ export interface UserState {
   revealMessage: {
     text: string | null
   }
+  isUserBot: boolean
   revealItem: InventoryItemType | null
   revealType: MineEnum | null
 }
@@ -44,6 +45,7 @@ const initialState: UserState = {
     type: MessageEnum.noType,
     text: null
   },
+  isUserBot: false,
   isNewUser: {
     isNew: false,
     referralInviter: null
@@ -182,6 +184,12 @@ export const userSlice = createSlice({
     ) => {
       state.revealItem = action.payload.item
       state.revealType = action.payload.type
+    },
+    updateUserBot: (
+      state: UserState,
+      action: PayloadAction<boolean>
+    ) => {
+      state.isUserBot = action.payload
     }
   }
 })
@@ -202,7 +210,8 @@ export const {
   changeUserStatus,
   changeUserMembership,
   setRevealMessage,
-  setItemForReveal
+  setItemForReveal,
+  updateUserBot
 } = userSlice.actions
 
 export default userSlice.reducer

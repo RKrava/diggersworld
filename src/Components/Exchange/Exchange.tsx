@@ -107,10 +107,6 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
     dispatch(moneyDepositWithdrawThunk(tokens, ExchangeTypeEnum.withdraw))
   }
 
-  useEffect(() => {
-    dispatch(setFeePercentThunk())
-  }, [])
-
   return (
     <div
       className={active ? 'modal-wrapper active' : 'modal-wrapper'}

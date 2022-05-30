@@ -25,6 +25,8 @@ import membershipGold from '../img/member_gold.png'
 import membershipRuby from '../img/member_ruby.png'
 import data from '../data.json'
 import { calculateRepairCost, isUserHaveTokens } from './Mine/Mine'
+import axios from 'axios'
+import { chainsData } from './LoginChoose/helpers'
 
 export const riskyDangerousEnumDescription: { [key: string]: string } = {
   'BURN': 'Something goes wrong, tool is burned.',
@@ -38,7 +40,8 @@ export const riskyDangerousEnumDescription: { [key: string]: string } = {
   'Nothing': 'Hmmm! Something goes.. goes...',
   'MEMBERSHIP1': 'Receive stone membership',
   'MEMBERSHIP2': 'Receive gold membership',
-  'MEMBERSHIP3': 'Receive ruby membership'
+  'MEMBERSHIP3': 'Receive ruby membership',
+  'BOUNTY_WAX': 'Congratulation, you\'re the winner!'
 }
 
 export const getBalanceTypeFromArray = (tokensNumber: Array<string>): BalanceType => {
@@ -85,7 +88,7 @@ export const formatTime = (time: number) => {
   return String(time).padStart(2, '0')
 }
 
-export const getUserMineResult = (
+export const getUserMineResult = async (
   enumArray: Array<number>,
   valuesForEnum: Array<number>,
   userValue: number) => {
@@ -98,7 +101,37 @@ export const getUserMineResult = (
   )[0])
   const resultEnum = riskyAndDangerousMineEnum[enumArray[myIndex]] as string
 
+  if (resultEnum == 'BOUNTY_WAX') {
+    return await checkIsUserCanGetBountyWax().then(isUserCanGetBountyWax => {
+      if (isUserCanGetBountyWax) {
+        return riskyDangerousEnumDescription[resultEnum]
+      } else {
+        return riskyDangerousEnumDescription['Nothing']
+      }
+    })
+  }
   return riskyDangerousEnumDescription[resultEnum]
+}
+
+const checkIsUserCanGetBountyWax = async () => {
+  const index = Math.floor(Math.random() * chainsData.length)
+  const response = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
+    'code': 'diggerswgame',
+    'table': 'events',
+    'scope': 'diggerswgame',
+    'json': true,
+    'index_position': '1',
+    'key_type': 'name',
+    'encode_type': '',
+    'lower_bound': '',
+    'upper_bound': '',
+    'limit': 100,
+    'reverse': false,
+    'show_payer': false
+  })
+  const checkerData = response.data.rows
+
+  return +checkerData[0]['winners_name'].length < +checkerData[0]['max_numb_win']
 }
 
 export const getBalanceString = (balance: BalanceType | undefined): string => {
@@ -120,7 +153,7 @@ export const getStringFromUpperCase = (message: string) => (message?.slice(0, 1)
 
 export const getInventoryImg = (item: InventoryItemType) => {
   if (!item) return ''
-  switch (item.template_id) {
+  switch (String(item.template_id)) {
     case data.inventoryBombC:
       return inventoryBombC
     case data.inventoryPickC:

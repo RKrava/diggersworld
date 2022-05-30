@@ -17,3 +17,6 @@ export const getAxiosRequestData = (tableName: string) => {
   }
 }
 
+export const checkIsUserBot = (list: Array<{ account: string, withdrawal_fee: string | number }>, accountName: string) => {
+  return list.find(item => item.account === accountName)
+}

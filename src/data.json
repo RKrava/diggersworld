@@ -49,5 +49,8 @@
   "responseEndpoint-1": "https://diggersworld-wax-rpc.global.binfra.one",
   "responseEndpoint-2": "https://diggersworld-wax-rpc.global.binfra.one",
   "responseEndpoint-3": "https://diggersworld-wax-rpc.global.binfra.one",
-  "responseEndpoint-4": "https://diggersworld-wax-rpc.global.binfra.one"
+  "responseEndpoint-4": "https://diggersworld-wax-rpc.global.binfra.one",
+  "buy-template-id-base": "527006",
+  "buy-template-id-starter": "515172",
+  "buy-template-id-promo": "500447"
 }

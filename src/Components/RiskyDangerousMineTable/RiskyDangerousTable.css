@@ -4,9 +4,10 @@
 
 #table-content-bg-img {
 	position: absolute;
-	top: 18%;
+	top: 13.5%;
 	left: 11%;
 	width: 79%;
+	height: 29.5vw;
 }
 
 #table-header-name-text {
@@ -19,7 +20,7 @@
 #table-yes-btn {
 	position: absolute;
 	width: 14%;
-	bottom: -4%;
+	bottom: -5%;
 	left: 37%;
 	cursor: pointer;
 }
@@ -27,14 +28,14 @@
 #table-no-btn {
 	position: absolute;
 	width: 14%;
-	bottom: -4%;
+	bottom: -5%;
 	left: 52%;
 	cursor: pointer;
 }
 
 #table-text {
 	position: absolute;
-	top: 10%;
+	top: 7%;
 	font-size: 1.5vw;
 	left: 23%;
 	color: #CD5520;
@@ -42,7 +43,7 @@
 
 #table-content-rarity-text {
 	position: absolute;
-	top: 20%;
+	top: 14%;
 	font-size: 2vw;
 	left: 15%;
 	color: #E05212;
@@ -50,7 +51,7 @@
 
 #table-content-epic-text {
 	position: absolute;
-	top: 20%;
+	top: 14%;
 	font-size: 2vw;
 	width: 12%;
 	right: 15%;
@@ -65,35 +66,39 @@
 }
 
 #table-white-bg-1 {
-	top: 27%;
+	top: 21%;
 }
 
 #table-white-bg-2 {
-	top: 34.5%;
+	top: 28.5%;
 }
 
 #table-white-bg-3 {
-	top: 42%;
+	top: 36%;
 }
 
 #table-white-bg-4 {
-	top: 49.5%;
+	top: 43.5%;
 }
 
 #table-white-bg-5 {
-	top: 57%;
+	top: 51%;
 }
 
 #table-white-bg-6 {
-	top: 64.5%;
+	top: 58.5%;
 }
 
 #table-white-bg-7 {
-	top: 72%;
+	top: 66%;
 }
 
 #table-white-bg-8 {
-	top: 79.5%;
+	top: 73.5%;
+}
+
+#table-white-bg-9 {
+	top: 81%;
 }
 
 .table-violet-bg {
@@ -104,35 +109,39 @@
 }
 
 #table-violet-bg-1 {
-	top: 27%;
+	top: 21%;
 }
 
 #table-violet-bg-2 {
-	top: 34.5%
+	top: 28.5%
 }
 
 #table-violet-bg-3 {
-	top: 42%;
+	top: 36%;
 }
 
 #table-violet-bg-4 {
-	top: 49.5%;
+	top: 43.5%;
 }
 
 #table-violet-bg-5 {
-	top: 57%;
+	top: 51%;
 }
 
 #table-violet-bg-6 {
-	top: 64.5%;
+	top: 58.5%;
 }
 
 #table-violet-bg-7 {
-	top: 72%;
+	top: 66%;
 }
 
 #table-violet-bg-8 {
-	top: 79.5%;
+	top: 73.5%;
+}
+
+#table-violet-bg-9 {
+	top: 81%;
 }
 
 .table-white-text {
@@ -143,35 +152,39 @@
 }
 
 #table-white-text-1 {
-	top: 28.2%;
+	top: 22.2%;
 }
 
 #table-white-text-2 {
-	top: 35.8%;
+	top: 29.8%;
 }
 
 #table-white-text-3 {
-	top: 43.4%;
+	top: 37.4%;
 }
 
 #table-white-text-4 {
-	top: 50.8%;
+	top: 44.8%;
 }
 
 #table-white-text-5 {
-	top: 58.2%;
+	top: 52.2%;
 }
 
 #table-white-text-6 {
-	top: 65.8%;
+	top: 59.8%;
 }
 
 #table-white-text-7 {
-	top: 73.2%;
+	top: 67.2%;
 }
 
 #table-white-text-8 {
-	top: 80.6%;
+	top: 74.6%;
+}
+
+#table-white-text-9 {
+	top: 82%;
 }
 
 .table-violet-text {
@@ -183,33 +196,37 @@
 }
 
 #table-violet-text-1 {
-	top: 28.2%;
+	top: 22.2%;
 }
 
 #table-violet-text-2 {
-	top: 35.8%;
+	top: 29.8%;
 }
 
 #table-violet-text-3 {
-	top: 43.4%;
+	top: 37.4%;
 }
 
 #table-violet-text-4 {
-	top: 50.8%;
+	top: 44.8%;
 }
 
 #table-violet-text-5 {
-	top: 58.2%;
+	top: 52.2%;
 }
 
 #table-violet-text-6 {
-	top: 65.8%;
+	top: 59.8%;
 }
 
 #table-violet-text-7 {
-	top: 73.2%;
+	top: 67.2%;
 }
 
 #table-violet-text-8 {
-	top: 80.6%;
+	top: 74.6%;
+}
+
+#table-violet-text-9 {
+	top: 82%;
 }

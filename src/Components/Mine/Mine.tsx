@@ -211,10 +211,10 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
               if (!item.mineable) {
                 return null
               }
-
+              const key = Math.floor(Math.random() * 10000000)
               return (
                 <img
-                  key={`${item.nextMine} + ${item.id}`}
+                  key={`${item.nextMine} + ${item.id} + ${item.durability} + ${key}`}
                   src={getInventoryImg(item)}
                   onClick={() => setSelected(item.id)}
                   className={
@@ -285,7 +285,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
             Durability
           </span>
           <span id='mine-text-durability-description' className='mine-text-description'>
-           {selectedItem?.durability}
+           {selectedItem?.durability ?? 0}
           </span>
           <img id='mine-durability-divider' className='mine-text-divider' src={textDividerImg} alt='' />
 

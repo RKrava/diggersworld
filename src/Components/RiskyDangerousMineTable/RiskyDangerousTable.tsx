@@ -59,7 +59,7 @@ const RiskyDangerousTable: React.FC<RiskyDangerousTableType> = ({
       rarityData = dangerousMineRarityTableData
     }
   }
-  
+
   return (
     <div
       className={active ? 'modal-wrapper active' : 'modal-wrapper'}
@@ -92,8 +92,9 @@ const RiskyDangerousTable: React.FC<RiskyDangerousTableType> = ({
           </span>
           {
             Object.keys(objectToUse).map((key) => {
+              const keyGen = Math.floor(Math.random() * 10000000)
               return (
-                <React.Fragment key={objectToUse[key]}>
+                <React.Fragment key={objectToUse[key] + keyGen}>
                   <img
                     id={`table-white-bg-${key}`}
                     className='table-white-bg'

@@ -63,7 +63,7 @@ const Main: FC<MainPropsType> = () => {
     dispatch(updateGameBalanceThunk(searchParams.get('ref') as string ?? null))
     dispatch(checkRiskyDangerousError())
   }, [userData])
-
+  
   return (
     <div className='main-container'>
       <ReferralUserModal />
@@ -86,11 +86,11 @@ const Main: FC<MainPropsType> = () => {
           id='main-add-ref-btn-img'
           src={addRefBtnPng}
           alt='' />
-        {showCopiedLink && (
+        {showCopiedLink ? (
           <span id='main-link-copied'>
             Link copied to the clipboard
           </span>
-        )}
+        ) : null}
 
 
         <img id='main-sulfur-bg' className='main-block-bg' src={avatarContainerPng} alt='' />

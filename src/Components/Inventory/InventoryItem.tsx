@@ -4,27 +4,26 @@ import { InventoryItemType } from '../types'
 import { getInventoryImg } from '../helpers'
 
 type InventoryItemPropsType = {
-	item: InventoryItemType
-	type: string
-	setSelected: (id: string, type: string) => void
-	selectedItem: InventoryItemType | null
+  item: InventoryItemType
+  type: string
+  setSelected: (id: string, type: string) => void
+  selectedItem: InventoryItemType | null
 }
 
 const InventoryItem: FC<InventoryItemPropsType> = ({ item, setSelected, type, selectedItem }) => {
-	debugger;
-	return (
+  return (
 
-	 <div
-		className={
-			item.id === selectedItem?.id ? 'inventory-item selected' : 'inventory-item'
-		}
-		onClick={() => {
-			setSelected(item.id, type)
-		}}
-	 >
-		 <img className='inventory-item-img' src={getInventoryImg(item)} />
-	 </div>
-	)
+    <div
+      className={
+        item.id === selectedItem?.id ? 'inventory-item selected' : 'inventory-item'
+      }
+      onClick={() => {
+        setSelected(item.id, type)
+      }}
+    >
+      <img className='inventory-item-img' src={getInventoryImg(item)} />
+    </div>
+  )
 }
 
 export default InventoryItem

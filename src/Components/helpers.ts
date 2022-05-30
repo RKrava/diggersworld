@@ -152,7 +152,6 @@ export const getBalanceString = (balance: BalanceType | undefined): string => {
 export const getStringFromUpperCase = (message: string) => (message?.slice(0, 1).toUpperCase() as string + message?.slice(1))
 
 export const getInventoryImg = (item: InventoryItemType) => {
-  debugger;
   if (!item) return ''
   switch (String(item.template_id)) {
     case data.inventoryBombC:

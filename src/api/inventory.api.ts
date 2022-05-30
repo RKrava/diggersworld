@@ -145,6 +145,8 @@ export const InventoryApi = {
     return stakedList
   },
   getUnStakedList: async (owner: string) => {
+
+    
     const assets = await api.getAssets({
       owner: owner,
       collection_name: data.collection_name,
@@ -195,6 +197,62 @@ export const InventoryApi = {
         a.template_id > b.template_id ? 1 : -1
     })
 
-    return unstakedList
+
+    // const rpcResponse = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    //   code: data.game_account,
+    //   'table': 'assets',
+    //   'scope': owner,
+    //   'json': true,
+    //   'index_position': '1',
+    //   'key_type': 'name',
+    //   'encode_type': '',
+    //   'lower_bound': '',
+    //   'upper_bound': '',
+    //   'limit': 10000,
+    //   'reverse': false,
+    //   'show_payer': false
+    // })
+    //
+    // const rpcData = rpcResponse.data.rows.filter((item: any) => item['collection_name'] === data.collection_name)
+    //
+    // const assets = rpcData.filter((item: any) => item['schema_name'] === 'tools')
+    //
+    // const memberships = rpcData.filter((item: any) => item['schema_name'] === 'membership')
+    //
+    // const passes = rpcData.filter((item: any) => item['schema_name'] === 'pass')
+    //
+    // let unstakedList = assets.map((asset: any) => {
+    //   return {
+    //     id: asset.asset_id,
+    //     imgLink: data.baseImgLink + asset.data.img,
+    //     selected: false,
+    //     template_id: asset.template?.template_id as string
+    //   }
+    // })
+    //
+    // memberships.map((membership: any) => {
+    //   unstakedList.push({
+    //     id: membership.asset_id,
+    //     imgLink: data.baseImgLink + membership.data.img,
+    //     selected: false,
+    //     template_id: membership.template?.template_id as string
+    //   })
+    // })
+    //
+    // passes.map((pass: any) => {
+    //   unstakedList.push({
+    //     id: pass.asset_id,
+    //     imgLink: data.baseImgLink + pass.data.img,
+    //     selected: false,
+    //     template_id: pass.template?.template_id as string
+    //   })
+    // })
+    //
+    // unstakedList.sort((a: any, b: any) => {
+    //   return a.template_id === b.template_id ? 0 :
+    //     a.template_id > b.template_id ? 1 : -1
+    // })
+
+    return unstakedList as Array<{ id: string, imgLink: string, selected: boolean, template_id: string }>
   }
 }

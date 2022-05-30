@@ -18,8 +18,12 @@ export const CheckersApi = {
       'limit': 1000,
       'reverse': false,
       'show_payer': false
-    })
-    
-    return response.data.rows
+    }).catch(() => ({
+      data: {
+        rows: []
+      }
+    }))
+
+    return response?.data?.rows || []
   }
 }

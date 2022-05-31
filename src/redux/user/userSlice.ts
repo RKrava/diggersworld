@@ -12,6 +12,10 @@ export interface UserState {
   isLoggedIn: boolean
   isLoading: boolean
   feePercent: number
+  discounts: {
+    craft: number,
+    fee: number
+  }
   isNewUser: {
     isNew: boolean,
     referralInviter: string | null
@@ -41,6 +45,10 @@ export interface UserState {
 }
 
 const initialState: UserState = {
+  discounts: {
+    craft: 0,
+    fee: 0
+  },
   message: {
     type: MessageEnum.noType,
     text: null
@@ -190,6 +198,15 @@ export const userSlice = createSlice({
       action: PayloadAction<boolean>
     ) => {
       state.isUserBot = action.payload
+    },
+    updateUserDiscounts: (
+      state: UserState,
+      action: PayloadAction<{
+        craft: number,
+        fee: number
+      }>
+    ) => {
+      state.discounts = action.payload
     }
   }
 })
@@ -211,7 +228,8 @@ export const {
   changeUserMembership,
   setRevealMessage,
   setItemForReveal,
-  updateUserBot
+  updateUserBot,
+  updateUserDiscounts
 } = userSlice.actions
 
 export default userSlice.reducer

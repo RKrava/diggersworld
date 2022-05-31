@@ -20,7 +20,8 @@ export type InventoryItemType = {
   imgLink: string,
   durability: number,
   nextMine: Date,
-  mineable: boolean
+  mineable: boolean,
+  type?: string
 };
 
 export type TemplateType = {

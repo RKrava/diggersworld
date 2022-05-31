@@ -25,6 +25,7 @@ export const getStakedListThunk =
       }
 
       dispatch(setStakedList(stakedList))
+      
     } catch (error) {
       const errorMessage = 'Unable to load staked list. Please reload the page'
       dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))

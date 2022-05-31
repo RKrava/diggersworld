@@ -8,15 +8,13 @@ import * as waxjs from '@waxio/waxjs/dist'
 import mainData from '../../data.json'
 import { StatisticApi } from '../../api/statistic.api'
 import { CheckersApi } from '../../api/checkers.api'
-import { checkIsUserBot } from '../helpers'
-import { setFeePercentThunk } from './exchangeThunk'
-
-const botMessage = 'We detected you as a bot. Your withdrawal fee increase to 50%.'
+import { checkUserWinnersPrivileges, mainCheckForUserBot } from '../helpers'
 
 export const loginThunk =
   (type: WalletEnum, selectedChain: any): AppThunk => async (dispatch, getState) => {
     try {
       const userData = getState().user.userData
+      const discounts = getState().user.discounts
 
       const transport = new AnchorLinkBrowserTransport()
 
@@ -27,6 +25,7 @@ export const loginThunk =
         waxSession: userData.waxSession
       }
       const botsArray = await CheckersApi.checkBots()
+      const winnersArray = await CheckersApi.checkWinners()
 
       newUserData.loginType = type
 
@@ -38,17 +37,10 @@ export const loginThunk =
         newUserData.waxSession.login('diggersworld').then((data: any) => {
           dispatch(setUserData({ ...newUserData, accountName: data }))
           StatisticApi.addUserToTable(data)
-          const isUserBot = checkIsUserBot(botsArray, data)
-          if (isUserBot) {
-            dispatch(updateUserBot(!!isUserBot))
-            dispatch(setFeePercent(+isUserBot.withdrawal_fee))
-            dispatch(setMessage({ type: MessageEnum.error, text: botMessage }))
-          } else {
-            dispatch(setFeePercentThunk())
-          }
+          mainCheckForUserBot(botsArray, data, dispatch)
+          checkUserWinnersPrivileges(winnersArray, data, dispatch, discounts)
           dispatch(setLoading(false))
         })
-        // Maybe need catch, test when integrating wax wallet
       } else {
         const anchorLink = new AnchorLink({
           transport,
@@ -65,15 +57,8 @@ export const loginThunk =
           StatisticApi.addUserToTable(accountName)
           dispatch(setUserData(newUserData))
           dispatch(setLoading(false))
-          const isUserBot = checkIsUserBot(botsArray, accountName)
-          if (isUserBot) {
-            dispatch(updateUserBot(!!isUserBot))
-            dispatch(setFeePercent(+isUserBot.withdrawal_fee))
-            dispatch(setMessage({ type: MessageEnum.error, text: botMessage }))
-          } else {
-            dispatch(setFeePercentThunk())
-          }
-
+          mainCheckForUserBot(botsArray, accountName, dispatch)
+          checkUserWinnersPrivileges(winnersArray, accountName, dispatch, discounts)
         }).catch((error: any) => {
           if (error?.json?.error?.name === 'tx_cpu_usage_exceeded' ||
             error?.json?.error?.name === 'tx_ram_usage_exceeded' ||

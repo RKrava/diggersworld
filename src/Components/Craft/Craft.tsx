@@ -49,6 +49,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
   const templates = useSelector((state: RootState) => state.user.templates)
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
   const stakedList = useSelector((state: RootState) => state.user.stakedList)
+  const discounts = useSelector((state: RootState) => state.user.discounts)
   const [selectedTemplate, changeSelectedTemplate] = useState<TemplateType | null>(
     null
   )
@@ -72,7 +73,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
   const getCraftCost = (balance: BalanceType | undefined, currentColumn: number) => {
     if (balance) {
       let currentRow = 0
-      let craftDiscount = isUserPassHolder ? 0.95 : 1
+      const craftDiscount = 1 - discounts.craft - (isUserPassHolder ? 0.05 : 0)
 
       return Object.entries(balance).map(entry => {
         if (entry[1] != 0) {
@@ -88,7 +89,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
               <span
                 id={`craft-block-${currentColumn}-craft-cost-craft-count-${currentRow}`}
                 className='craft-block-craft-cost-craft-count-text'>
-              {Number(entry[1] * craftDiscount).toFixed(1)}
+              {craftDiscount != 1 ? Number(entry[1] * craftDiscount).toFixed(1) : entry[1]}
              </span>
             </React.Fragment>
           )
@@ -129,7 +130,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
 
   const isUserHaveTokens = (balance: BalanceType) => {
     let counter = 0
-    let craftDiscount = isUserPassHolder ? 0.95 : 1
+    const craftDiscount = 1 - discounts.craft - (isUserPassHolder ? 0.05 : 0)
 
     Object.keys(balance).forEach((key) => {
       if ((gameBalance[key as BalanceEnum] >= (balance[key as BalanceEnum] * craftDiscount)) && balance[key as BalanceEnum]) {

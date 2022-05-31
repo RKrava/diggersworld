@@ -209,7 +209,7 @@ export const InventoryApi = {
       'reverse': false,
       'show_payer': false
     })
-    let rpcResponse2 = { data: { rows: [] } }
+    let rpcResponse2 = { data: { rows: [], next_key: '' } }
     if (rpcResponse.data['next_key']) {
       rpcResponse2 = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
         'code': 'atomicassets',
@@ -226,7 +226,42 @@ export const InventoryApi = {
         'show_payer': false
       })
     }
-    const mainArray = [...rpcResponse.data.rows, ...rpcResponse2.data.rows]
+    let rpcResponse3 = { data: { rows: [], next_key: '' } }
+    if (rpcResponse2.data['next_key']) {
+      rpcResponse3 = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+        'code': 'atomicassets',
+        'table': 'assets',
+        'scope': owner,
+        'json': true,
+        'index_position': '1',
+        'key_type': '',
+        'encode_type': '',
+        'lower_bound': rpcResponse2.data['next_key'],
+        'upper_bound': '',
+        'limit': 10000,
+        'reverse': false,
+        'show_payer': false
+      })
+    }
+    let rpcResponse4 = { data: { rows: [] } }
+    if (rpcResponse3.data['next_key']) {
+      rpcResponse4 = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+        'code': 'atomicassets',
+        'table': 'assets',
+        'scope': owner,
+        'json': true,
+        'index_position': '1',
+        'key_type': '',
+        'encode_type': '',
+        'lower_bound': rpcResponse2.data['next_key'],
+        'upper_bound': '',
+        'limit': 10000,
+        'reverse': false,
+        'show_payer': false
+      })
+    }
+    const mainArray = [...rpcResponse.data.rows, ...rpcResponse2.data.rows, ...rpcResponse3.data.rows, ...rpcResponse4.data.rows]
+
     const rpcData = mainArray.filter((item: any) => item['collection_name'] === data.collection_name)
 
     const assets = rpcData.filter((item: any) => item['schema_name'] === 'tools')

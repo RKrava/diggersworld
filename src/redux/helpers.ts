@@ -1,4 +1,7 @@
 import data from '../data.json'
+import { setFeePercent, setMessage, updateUserBot, updateUserDiscounts } from './user/userSlice'
+import { MessageEnum } from './types'
+import { setFeePercentThunk } from './user/exchangeThunk'
 
 export const getAxiosRequestData = (tableName: string) => {
   return {
@@ -19,4 +22,25 @@ export const getAxiosRequestData = (tableName: string) => {
 
 export const checkIsUserBot = (list: Array<{ account: string, withdrawal_fee: string | number }>, accountName: string) => {
   return list.find(item => item.account === accountName)
+}
+
+export const mainCheckForUserBot = (botsArray: any, dataToCheck: any, dispatch: any) => {
+  const botMessage = 'We detected you as a bot. Your withdrawal fee increase to 50%.'
+
+  const isUserBot = checkIsUserBot(botsArray, dataToCheck)
+  if (isUserBot) {
+    dispatch(updateUserBot(!!isUserBot))
+    dispatch(setFeePercent(+isUserBot.withdrawal_fee))
+    dispatch(setMessage({ type: MessageEnum.error, text: botMessage }))
+  } else {
+    dispatch(setFeePercentThunk())
+  }
+}
+
+export const checkUserWinnersPrivileges = (winnersArray: any, accountName: string, dispatch: any, previousDiscounts: { craft: number, fee: number }) => {
+  const winner = winnersArray.find((item: any) => item.account == accountName) || {}
+  if (Object.keys(winner).length) {
+    const craft = winner.craft_reduction ? (winner.craft_reduction / 100) : previousDiscounts.craft
+    dispatch(updateUserDiscounts({ ...previousDiscounts, craft }))
+  }
 }

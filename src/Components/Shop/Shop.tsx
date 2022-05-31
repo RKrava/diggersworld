@@ -12,6 +12,7 @@ import idleImg from '../../img/shop/Idle.png'
 import selectedIdleImg from '../../img/shop/highlighted.png'
 import buyBtnDisabledImg from '../../img/shop/buy-disabled.png'
 import priceBarDisabledImg from '../../img/shop/price-bar-disabled.png'
+import chestDescBgImg from '../../img/shop/chest-desc-bg.png'
 
 import './shop.css'
 import DiamondsPng from '../../img/diamonds.png'
@@ -114,6 +115,8 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
           })}
 
           <img id='shop-details-table' src={tableImg} alt='' />
+          <img id='shop-details-chest-description' src={chestDescBgImg} alt='' />
+          <span id='shop-details-chest-description-text'>The chest contains one tool</span>
           <img
             onClick={() => {
               dispatch(shopThunk(ShopData[selectedChest]))

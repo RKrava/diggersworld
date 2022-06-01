@@ -163,3 +163,17 @@
 	right: 7%;
 	padding-right: 2%;
 }
+
+#blend-screen-burn-img {
+	position: absolute;
+	top: 21%;
+	left: 25%;
+	width: 46%;
+}
+
+#blend-screen-promote-img {
+	position: absolute;
+	top: -13%;
+	left: -1%;
+	width: 103%;
+}

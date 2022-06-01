@@ -2,7 +2,7 @@ import { InventoryItemType, TemplateType } from '../../Components/types'
 import { AppThunk } from '../store'
 import data from '../../data.json'
 import { getAuthData } from '../../Components/helpers'
-import { setLoading, setMessage, setUnStakedList } from './userSlice'
+import { setBlendResult, setLoading, setMessage, setUnStakedList } from './userSlice'
 import { InventoryApi } from '../../api/inventory.api'
 import { updateGameBalanceThunk } from './balanceThunk'
 import { sendTransaction } from '../../api/transact.api'
@@ -30,12 +30,23 @@ export const blendThunk =
 
         const transactionHandler = setInterval(async () => {
           const newUnStakedList = await InventoryApi.getUnStakedList(userData.accountName)
-          if (newUnStakedList.length - (oldUnStakedList.length - items.length) === 1 ||
-            newUnStakedList.length - (oldUnStakedList.length - items.length) === 0) {
+          const funcToCall = () => {
             dispatch(setUnStakedList(newUnStakedList))
             dispatch(updateGameBalanceThunk())
             dispatch(setLoading(false))
             clearInterval(transactionHandler)
+          }
+          if (newUnStakedList.length - (oldUnStakedList.length - items.length) === 0) {
+            funcToCall()
+            dispatch(setBlendResult({
+              code: 'BURN',
+              text: 'The dice rolled not on your side. Good luck next time. You were not lucky enough to make the upgrade.',
+              item: items[0]
+            }))
+          }
+          if (newUnStakedList.length - (oldUnStakedList.length - items.length) === 1) {
+            funcToCall()
+            dispatch(setBlendResult({ code: 'UPGRADE', text: 'You got upgraded tool', item: items[0] }))
           }
         }, 1000)
 

@@ -1,7 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { BalanceType, ErrorRiskyDangerousItem, MessageEnum } from '../types'
 import { InventoryItemType, TemplateType, UserDataType, WalletEnum } from '../../Components/types'
-import data from '../../data.json'
 
 export enum MineEnum {
   DANGEROUS,
@@ -9,6 +8,11 @@ export enum MineEnum {
 }
 
 export interface UserState {
+  blendResult: {
+    code: string,
+    text: string,
+    item?: InventoryItemType | null
+  }
   isLoggedIn: boolean
   isLoading: boolean
   feePercent: number
@@ -45,6 +49,11 @@ export interface UserState {
 }
 
 const initialState: UserState = {
+  blendResult: {
+    code: '',
+    text: '',
+    item: null
+  },
   discounts: {
     craft: 0,
     fee: 0
@@ -207,6 +216,16 @@ export const userSlice = createSlice({
       }>
     ) => {
       state.discounts = action.payload
+    },
+    setBlendResult: (
+      state: UserState,
+      action: PayloadAction<{
+        code: string,
+        text: string,
+        item?: InventoryItemType
+      }>
+    ) => {
+      state.blendResult = action.payload
     }
   }
 })
@@ -229,7 +248,8 @@ export const {
   setRevealMessage,
   setItemForReveal,
   updateUserBot,
-  updateUserDiscounts
+  updateUserDiscounts,
+  setBlendResult
 } = userSlice.actions
 
 export default userSlice.reducer

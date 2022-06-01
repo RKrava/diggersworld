@@ -16,6 +16,7 @@ import RevealScreen from '../RevealScreen/RevealScreen'
 import RotateScreen from '../RotateScreen/RotateScreen'
 import { useWindowSize } from '../hooks/useWindowSize'
 import axios, { AxiosRequestConfig } from 'axios'
+import BlendRevealScreen from '../Blend/BlendRevealScreen'
 
 const App = () => {
   const dispatch = useDispatch()
@@ -42,6 +43,7 @@ const App = () => {
       {isLoggedIn && <Main />}
       <Toaster />
       <RevealScreen />
+      <BlendRevealScreen />
       <RotateScreen isActive={width < height} />
       <RiskyDangerousError />
       <RiskyDangerousResult />

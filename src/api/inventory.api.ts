@@ -168,7 +168,8 @@ export const InventoryApi = {
     //     id: asset.asset_id,
     //     imgLink: data.baseImgLink + asset.data.img,
     //     selected: false,
-    //     template_id: asset.template?.template_id as string
+    //     template_id: asset.template?.template_id as string,
+    //     type: 'tools'
     //   }
     // })
     //
@@ -177,7 +178,8 @@ export const InventoryApi = {
     //     id: membership.asset_id,
     //     imgLink: data.baseImgLink + membership.data.img,
     //     selected: false,
-    //     template_id: membership.template?.template_id as string
+    //     template_id: membership.template?.template_id as string,
+    //     type: 'member'
     //   })
     // })
     //
@@ -186,7 +188,8 @@ export const InventoryApi = {
     //     id: pass.asset_id,
     //     imgLink: data.baseImgLink + pass.data.img,
     //     selected: false,
-    //     template_id: pass.template?.template_id as string
+    //     template_id: pass.template?.template_id as string,
+    //     type: 'pass'
     //   })
     // })
     //
@@ -275,7 +278,8 @@ export const InventoryApi = {
         id: asset.asset_id,
         imgLink: '',
         selected: false,
-        template_id: asset.template_id as string
+        template_id: asset.template_id as string,
+        type: 'tools'
       }
     })
 
@@ -284,7 +288,8 @@ export const InventoryApi = {
         id: membership.asset_id,
         imgLink: '',
         selected: false,
-        template_id: membership.template_id as string
+        template_id: membership.template_id as string,
+        type: 'member'
       })
     })
 
@@ -293,7 +298,8 @@ export const InventoryApi = {
         id: pass.asset_id,
         imgLink: '',
         selected: false,
-        template_id: pass.template_id as string
+        template_id: pass.template_id as string,
+        type: 'pass'
       })
     })
 

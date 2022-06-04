@@ -33,7 +33,7 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
   const dispatch = useDispatch()
   const isUserHaveTokens = (price: string | number) => {
-    return gameBalance.diamond > +price
+    return gameBalance.diamond >= +price
   }
   return (
     <div

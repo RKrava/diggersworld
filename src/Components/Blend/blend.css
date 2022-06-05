@@ -1,0 +1,179 @@
+.blend-background {
+	width: 100%;
+}
+
+.blend-close-btn {
+	width: 7%;
+	top: -7%;
+	right: -3%;
+	cursor: pointer;
+	position: absolute;
+}
+
+#blend-header {
+	width: 27%;
+	position: absolute;
+	top: -10%;
+	left: 36.5%;
+}
+
+#blend-cells {
+	width: 39%;
+	position: absolute;
+	top: 9%;
+	left: 6.5%;
+}
+
+#blend-submit-btn {
+	width: 15%;
+	position: absolute;
+	bottom: -6%;
+	left: 18.5%;
+	cursor: pointer;
+}
+
+#blend-status-text {
+	position: absolute;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	font-size: 1.8vw;
+	top: 63%;
+	left: 22.5%;
+}
+
+#blend-counter-text {
+	color: #FFD800;
+	position: absolute;
+	font-size: 1.7vw;
+	width: 10%;
+	top: 69%;
+	left: 22%;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+}
+
+.blend-cell-style {
+	position: absolute;
+	width: 12%;
+	cursor: pointer;
+	z-index: 1;
+}
+
+#blend-cell-1 {
+	top: 10%;
+	left: 6.5%;
+}
+
+#blend-cell-2 {
+	top: 10%;
+	left: 32.5%;
+}
+
+#blend-cell-3 {
+	top: 61%;
+	left: 32.5%;
+}
+
+#blend-cell-4 {
+	top: 62%;
+	left: 6.5%;
+}
+
+#blend-cell-final {
+	position: absolute;
+	width: 12%;
+	cursor: pointer;
+	top: 36%;
+	left: 20%;
+}
+
+.blend-electr-style {
+	position: absolute;
+	width: 12%;
+}
+
+#blend-electr-1 {
+	top: 18.5%;
+	left: 12.8%;
+}
+
+#blend-electr-2 {
+	top: 18.5%;
+	left: 27%;
+}
+
+#blend-electr-3 {
+	top: 52.5%;
+	left: 27%;
+}
+
+#blend-electr-4 {
+	top: 53.5%;
+	left: 12.5%;
+}
+
+#blend-items-block {
+	position: absolute;
+	width: 44%;
+	left: 51%;
+	top: 18%;
+}
+
+#blend-available-icon {
+	width: 13.5%;
+	position: absolute;
+	right: 35.5%;
+	top: 9.82%;
+	z-index: 1;
+}
+
+.blend-item-img {
+	width: 100%;
+	height: 100%;
+	padding: 2% 4% 3% 4%;
+}
+
+.blend-item {
+	cursor: pointer;
+}
+
+.blend-item.selected {
+	background-image: url("/src/img/selected_border.png");
+	background-size: 100% 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.blend-item:hover {
+	filter: brightness(1.2);
+}
+
+.blend-container-list {
+	height: 27vw;
+	width: 40.8%;
+	display: grid;
+	overflow-y: scroll;
+	grid-template-columns: 1fr 1fr 1fr;
+	grid-auto-rows: 0.25fr;
+	position: absolute;
+	top: 20%;
+}
+
+.blend-unstaked-list {
+	right: 7%;
+	padding-right: 2%;
+}
+
+#blend-screen-burn-img {
+	position: absolute;
+	top: 21%;
+	left: 25%;
+	width: 46%;
+}
+
+#blend-screen-promote-img {
+	position: absolute;
+	top: -13%;
+	left: -1%;
+	width: 103%;
+}

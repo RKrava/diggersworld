@@ -37,6 +37,7 @@ import contactTextPng from '../../img/main/ContactText.png'
 import shopPng from '../../img/main/Shop.png'
 import shopTextPng from '../../img/main/Shop-text.png'
 import Shop from '../Shop/Shop'
+import BlendModal from '../Blend/BlendModal'
 
 type MainPropsType = {}
 
@@ -46,6 +47,7 @@ const Main: FC<MainPropsType> = () => {
   const [mineActive, setMineActive] = useState(false)
   const [craftActive, setCraftActive] = useState(false)
   const [shopActive, setShopActive] = useState(false)
+  const [blendActive, setBlendActive] = useState(false)
   const dispatch = useDispatch()
   const [searchParams, setSearchParams] = useSearchParams()
   const [showCopiedLink, changeCopiedLinkShowed] = useState(false)
@@ -63,7 +65,7 @@ const Main: FC<MainPropsType> = () => {
     dispatch(updateGameBalanceThunk(searchParams.get('ref') as string ?? null))
     dispatch(checkRiskyDangerousError())
   }, [userData])
-  
+
   return (
     <div className='main-container'>
       <ReferralUserModal />
@@ -119,6 +121,7 @@ const Main: FC<MainPropsType> = () => {
         <Craft active={craftActive} setActive={setCraftActive} />
         <Mine active={mineActive} setActive={setMineActive} />
         <Shop active={shopActive} setActive={setShopActive} />
+        <BlendModal active={blendActive} setActive={setBlendActive} />
         <img id='controls-container' src={menuBgPng} alt='' />
         <img
           className='controls-container-button'
@@ -176,7 +179,10 @@ const Main: FC<MainPropsType> = () => {
              id='controls-container-button-text-exchange'
              onClick={() => exchangeShow()} />
         <img
-          style={{ pointerEvents: 'none', opacity: '0.7' }}
+          className='controls-container-button'
+          onClick={() => {
+            setBlendActive(true)
+          }}
           src={blendIconPng}
           id='controls-container-button-blend'
         />

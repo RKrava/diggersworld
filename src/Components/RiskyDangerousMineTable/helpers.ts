@@ -50,8 +50,7 @@ export const dangerousMineTableData = {
   '4': 'Receive tokens for 12 uses & tool breaks for 12 uses',
   '5': 'Nothing happens',
   '6': 'Tool breaks',
-  '7': 'Burn tool',
-  '8': 'Bounty winner'
+  '7': 'Burn tool'
 } as any
 
 
@@ -64,28 +63,25 @@ export const dangerousMineRarityTableData = {
     '4': '17%',
     '5': '38%',
     '6': '12%',
-    '7': '15%',
-    '8': '0%'
+    '7': '15%'
   },
   'rare': {
     '1': '2%',
     '2': '8%',
     '3': '8%',
     '4': '17%',
-    '5': '39%',
+    '5': '40%',
     '6': '13%',
-    '7': '12%',
-    '8': '1%'
+    '7': '12%'
   },
   'epic': {
     '1': '2%',
     '2': '6%',
     '3': '7%',
     '4': '18%',
-    '5': '40  %',
+    '5': '42%',
     '6': '14%',
-    '7': '11%',
-    '8': '2%'
+    '7': '11%'
   }
 } as any
 
@@ -97,8 +93,7 @@ export const legendaryDangerousData = {
   '5': 'Receive tokens for 12 uses & tool breaks for 12 uses',
   '6': 'Nothing happens',
   '7': 'Tool breaks',
-  '8': 'Burn tool',
-  '9': 'Bounty winner'
+  '8': 'Burn tool'
 
 } as any
 
@@ -110,10 +105,9 @@ export const legendaryDangerousTableData = {
     '3': '8%',
     '4': '12%',
     '5': '16%',
-    '6': '29%',
+    '6': '33%',
     '7': '12%',
-    '8': '11%',
-    '9': '4%'
+    '8': '11%'
   },
   'bomb': {
     '1': '2%',
@@ -121,10 +115,9 @@ export const legendaryDangerousTableData = {
     '3': '8%',
     '4': '12%',
     '5': '16%',
-    '6': '29%',
+    '6': '33%',
     '7': '12%',
-    '8': '11%',
-    '9': '4%'
+    '8': '11%'
   },
   'jackhammer': {
     '1': '2%',
@@ -132,9 +125,8 @@ export const legendaryDangerousTableData = {
     '3': '8%',
     '4': '12%',
     '5': '16%',
-    '6': '29%',
+    '6': '33%',
     '7': '12%',
-    '8': '11%',
-    '9': '4%'
+    '8': '11%'
   }
 } as any

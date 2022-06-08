@@ -17,3 +17,44 @@
 	bottom: -3%;
 	cursor: pointer;
 }
+
+#bonuses-info-text-1 {
+	width: 8%;
+	text-align: center;
+	position: absolute;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	font-size: 1.7vw;
+	top: 35%;
+	left: 5.5%;
+	cursor: pointer;
+}
+
+
+#bonuses-info-text-2 {
+	width: 8%;
+	text-align: center;
+	position: absolute;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	font-size: 1.7vw;
+	top: 35%;
+	left: 39.5%;
+	cursor: pointer;
+}
+
+#bonuses-items-unstacked-background {
+	width: 42%;
+	position: absolute;
+	top: 17%;
+	right: 6%;
+	height: 29vw;
+}
+
+#bonuses-available-icon {
+	width: 13.5%;
+	position: absolute;
+	right: 34.5%;
+	top: 8.7%;
+	z-index: 1;
+}

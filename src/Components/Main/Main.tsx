@@ -36,8 +36,11 @@ import newsTextPng from '../../img/main/NewsText.png'
 import contactTextPng from '../../img/main/ContactText.png'
 import shopPng from '../../img/main/Shop.png'
 import shopTextPng from '../../img/main/Shop-text.png'
+import bonusesIconPng from '../../img/main/BonusesIcon.png'
+import bonusesTextPng from '../../img/main/Bonuses-Text.png'
 import Shop from '../Shop/Shop'
 import BlendModal from '../Blend/BlendModal'
+import BonusesModal from '../Bonuses/BonusesModal'
 
 type MainPropsType = {}
 
@@ -48,6 +51,7 @@ const Main: FC<MainPropsType> = () => {
   const [craftActive, setCraftActive] = useState(false)
   const [shopActive, setShopActive] = useState(false)
   const [blendActive, setBlendActive] = useState(false)
+  const [bonusesActive, setBonusesActive] = useState(false)
   const dispatch = useDispatch()
   const [searchParams, setSearchParams] = useSearchParams()
   const [showCopiedLink, changeCopiedLinkShowed] = useState(false)
@@ -94,7 +98,6 @@ const Main: FC<MainPropsType> = () => {
           </span>
         ) : null}
 
-
         <img id='main-sulfur-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
         <img id='main-iron-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
         <img id='main-diamonds-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
@@ -122,6 +125,7 @@ const Main: FC<MainPropsType> = () => {
         <Mine active={mineActive} setActive={setMineActive} />
         <Shop active={shopActive} setActive={setShopActive} />
         <BlendModal active={blendActive} setActive={setBlendActive} />
+        <BonusesModal active={bonusesActive} setActive={setBonusesActive} />
         <img id='controls-container' src={menuBgPng} alt='' />
         <img
           className='controls-container-button'
@@ -208,6 +212,20 @@ const Main: FC<MainPropsType> = () => {
           src={newsTextPng}
           id='controls-container-button-text-news'
           alt='' />
+
+        <img
+          className='controls-container-button'
+          id='controls-container-button-bonuses'
+          onClick={() => setBonusesActive(true)}
+          src={bonusesIconPng}
+          alt=''
+        />
+        <img
+          id='controls-container-button-text-bonuses'
+          src={bonusesTextPng}
+          alt=''
+        />
+
 
         <a target='_blank' href='https://discord.gg/8wcPMU6rQN' rel='noreferrer'>
           <img id='main-contact-img'

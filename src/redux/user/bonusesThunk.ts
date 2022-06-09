@@ -42,7 +42,7 @@ export const bonusUseThunk =
           })
         setTimeout(() => {
           dispatch(setLoading(false))
-        }, 3000)
+        }, 4000)
       } catch (error) {
         dispatch(setLoading(false))
         const errorMessage = 'Bonus use error. Please reload the page'

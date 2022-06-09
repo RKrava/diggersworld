@@ -480,3 +480,31 @@ h4 {
 		opacity: 1;
 	}
 }
+
+#main-discount-1 {
+	width: 9%;
+	position: absolute;
+	top: 65%;
+	left: 2%;
+}
+
+#main-discount-2 {
+	width: 9%;
+	position: absolute;
+	top: 65%;
+	left: 11.5%;
+}
+
+#main-discount-3 {
+	width: 9%;
+	position: absolute;
+	top: 65%;
+	left: 21%;
+}
+
+#main-discount-4 {
+	width: 9%;
+	position: absolute;
+	top: 65%;
+	left: 30.5%;
+}

@@ -5,9 +5,9 @@ import BonusItemSocket from './BonusItemSocket'
 import './bonuses.css'
 
 type BonusItemsListPropsType = {
-  items: any
-  setSelected: any
-  selectedItem: any
+  items: Array<InventoryItemType>
+  setSelected: (id: number) => void
+  selectedItem: InventoryItemType | null
 }
 
 const BonusItemsList: FC<BonusItemsListPropsType> = ({ items, setSelected, selectedItem }) => {

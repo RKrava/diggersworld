@@ -27,6 +27,14 @@ import data from '../data.json'
 import { calculateRepairCost, isUserHaveTokens } from './Mine/Mine'
 import axios from 'axios'
 import { chainsData } from './LoginChoose/helpers'
+import burningImg from '../img/bonuses/burning.png'
+import craft5Img from '../img/bonuses/craft-5.png'
+import craft15Img from '../img/bonuses/craft-15.png'
+import craft25Img from '../img/bonuses/craft-25.png'
+import mine3Img from '../img/bonuses/mine-3day.png'
+import mine7Img from '../img/bonuses/mine-7days.png'
+import slot1Img from '../img/bonuses/slot_1.png'
+import slotWoodImg from '../img/bonuses/slot-wood.png'
 
 export const riskyDangerousEnumDescription: { [key: string]: string } = {
   'BURN': 'Something goes wrong, tool is burned.',
@@ -206,6 +214,27 @@ export const getCraftImages = (template: TemplateType) => {
       return craftBombE
     case data.craftBombR:
       return craftBombR
+  }
+}
+
+export const getBonusesImages = (item: InventoryItemType | null) => {
+  switch (String(item?.template_id)) {
+    case data.bonusesBurning:
+      return burningImg
+    case data.bonusesCraft5:
+      return craft5Img
+    case data.bonusesCraft15:
+      return craft15Img
+    case data.bonusesCraft25:
+      return craft25Img
+    case data.bonusesMining3:
+      return mine3Img
+    case data.bonusesMining7:
+      return mine7Img
+    case data.bonusesAdditionalSlot:
+      return slot1Img
+    default:
+      return slotWoodImg
   }
 }
 

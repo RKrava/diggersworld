@@ -15,48 +15,23 @@ import inventoryItemsBackground from '../../img/inventory_items_bg.png'
 import availableTextImg from '../../img/text_available.png'
 import { InventoryItemType } from '../types'
 import BonusItemsList from './BonusItemsList'
+import { useDispatch, useSelector } from 'react-redux'
+import { RootState } from '../../redux/store'
+import { getBonusesImages } from '../helpers'
+import { bonusUseThunk } from '../../redux/user/bonusesThunk'
 
 type BonusesModalPropsType = {
   active: boolean
   setActive: (isActive: boolean) => void
 }
 
-const testArray = [
-  {
-    id: 1,
-    img: burningImg
-  },
-  {
-    id: 2,
-    img: craft5Img
-  },
-  {
-    id: 3,
-    img: craft15Img
-  },
-  {
-    id: 4,
-    img: craft25Img
-  },
-  {
-    id: 5,
-    img: mine3Img
-  },
-  {
-    id: 6,
-    img: mine7Img
-  },
-  {
-    id: 7,
-    img: slot1Img
-  }
-]
-
 const BonusesModal: FC<BonusesModalPropsType> = ({ active, setActive }) => {
-  const [selectedBonus, changeSelectedBonus] = useState(testArray[0])
+  const unStakedList = useSelector((state: RootState) => state.user.unStakedList)
+  const [selectedBonus, changeSelectedBonus] = useState<InventoryItemType | null>(null)
+  const dispatch = useDispatch()
 
   const onChangeHandler = (id: number) => {
-    changeSelectedBonus(testArray.find(item => item.id === id) as any)
+    changeSelectedBonus(unStakedList.find(item => +item.id === id) as any)
   }
 
   return (
@@ -72,20 +47,28 @@ const BonusesModal: FC<BonusesModalPropsType> = ({ active, setActive }) => {
           <img id='bonuses-bg-img' src={bonusesBgImg} alt='' />
           <img id='blend-header' src={bonusesTitleImg} alt='' />
           <img className='bonuses-close-btn' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
-          <img className='controls-container-button' id='bonuses-use-btn' src={useBtnImg} alt='' />
+          <img
+            onClick={() => {
+              dispatch(bonusUseThunk(selectedBonus as InventoryItemType))
+            }}
+            className='controls-container-button'
+            id='bonuses-use-btn'
+            src={useBtnImg}
+            alt=''
+          />
 
-          <span id='bonuses-info-text-1'>
-            Info about bonus
-          </span>
-          <img id='bonuses-selected-bonus' src={selectedBonus.img} alt='' />
-          <span id='bonuses-info-text-2'>
-            Info about bonus
-          </span>
+          {/*<span id='bonuses-info-text-1'>*/}
+          {/*  Info about bonus*/}
+          {/*</span>*/}
+          <img id='bonuses-selected-bonus' src={getBonusesImages(selectedBonus)} alt='' />
+          {/*<span id='bonuses-info-text-2'>*/}
+          {/*  Info about bonus*/}
+          {/*</span>*/}
 
           <img id='bonuses-available-icon' src={availableTextImg} alt='' />
           <img id='bonuses-items-unstacked-background' src={inventoryItemsBackground} alt='' />
           <BonusItemsList
-            items={testArray}
+            items={unStakedList.filter(item => item.type === 'scroll')}
             selectedItem={selectedBonus}
             setSelected={onChangeHandler}
           />

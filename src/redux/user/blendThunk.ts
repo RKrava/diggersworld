@@ -71,5 +71,4 @@ export const blendThunk =
         const errorMessage = 'Blend error. Please reload the page'
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
-
     }

@@ -30,7 +30,7 @@ export const CheckersApi = {
     const index = Math.floor(Math.random() * chainsData.length)
     const response = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
       'code': data.game_account,
-      'table': 'cbonuses',
+      'table': 'bonuses',
       'scope': data.game_account,
       'json': true,
       'index_position': '1',

@@ -83,7 +83,7 @@ const Inventory: FC<InventoryPropsType> = ({ active, setActive }) => {
           <InventoryItemList
             setSelected={setSelected}
             type='unstaked'
-            items={unStakedList}
+            items={unStakedList.filter(item => item.type !== 'scroll')}
             selectedItem={selectedUnStakedItem}
           />
           <div className='unstake-button-container' style={window.innerHeight < 370 ? { bottom: '5%' } : {}}>

@@ -38,9 +38,11 @@ import shopPng from '../../img/main/Shop.png'
 import shopTextPng from '../../img/main/Shop-text.png'
 import bonusesIconPng from '../../img/main/BonusesIcon.png'
 import bonusesTextPng from '../../img/main/Bonuses-Text.png'
+import burnDiscountPng from '../../img/main/burn.png'
 import Shop from '../Shop/Shop'
 import BlendModal from '../Blend/BlendModal'
 import BonusesModal from '../Bonuses/BonusesModal'
+import { getMainPageDiscountsImg } from './heplers'
 
 type MainPropsType = {}
 
@@ -56,6 +58,7 @@ const Main: FC<MainPropsType> = () => {
   const [searchParams, setSearchParams] = useSearchParams()
   const [showCopiedLink, changeCopiedLinkShowed] = useState(false)
   const stakedList = useSelector((state: RootState) => state.user.stakedList)
+  const discounts = useSelector((state: RootState) => state.user.discounts)
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
   const userData = useSelector((state: RootState) => state.user.userData)
 
@@ -116,6 +119,18 @@ const Main: FC<MainPropsType> = () => {
         <span id='main-token-diamonds-count' className='main-token-count'>
           {gameBalance.diamond}
         </span>
+        {Object.keys(discounts).map((discountKey, index) => {
+          if (!(discounts as any)[discountKey]) return null
+          
+          return (
+            <img
+              key={discountKey}
+              id={`main-discount-${index + 1}`}
+              src={getMainPageDiscountsImg(discountKey, discounts)}
+              alt=''
+            />
+          )
+        })}
       </div>
 
       <div className='main-controls-container'>
@@ -150,40 +165,49 @@ const Main: FC<MainPropsType> = () => {
           src={mineImg}
           className='controls-container-button'
           id='controls-container-button-mine'
+          alt=''
           onClick={() => setMineActive(true)}
         />
         <img src={mineImgText}
              id='controls-container-button-text-mine'
+             alt=''
              onClick={() => setMineActive(true)} />
         <img
           src={inventoryImg}
           className='controls-container-button'
           id='controls-container-button-inventory'
+          alt=''
           onClick={() => setInventoryActive(true)}
         />
         <img src={inventoryImgText}
              id='controls-container-button-text-inventory'
+             alt=''
              onClick={() => setInventoryActive(true)} />
         <img
           src={craftImg}
           className='controls-container-button'
           id='controls-container-button-craft'
+          alt=''
           onClick={() => setCraftActive(true)}
         />
         <img src={craftImgText}
              id='controls-container-button-text-craft'
+             alt=''
              onClick={() => setCraftActive(true)} />
         <img
           src={exchangeImg}
           className='controls-container-button'
           id='controls-container-button-exchange'
+          alt=''
           onClick={() => exchangeShow()}
         />
         <img src={exchangeImgText}
+             alt=''
              id='controls-container-button-text-exchange'
              onClick={() => exchangeShow()} />
         <img
           className='controls-container-button'
+          alt=''
           onClick={() => {
             setBlendActive(true)
           }}
@@ -196,6 +220,7 @@ const Main: FC<MainPropsType> = () => {
           alt='' />
         <img
           style={{ pointerEvents: 'none', opacity: '0.7' }}
+          alt=''
           src={expIconPng}
           id='controls-container-button-expedition'
         />
@@ -206,6 +231,7 @@ const Main: FC<MainPropsType> = () => {
         <img
           style={{ pointerEvents: 'none', opacity: '0.7' }}
           src={newsIconPng}
+          alt=''
           id='controls-container-button-news'
         />
         <img

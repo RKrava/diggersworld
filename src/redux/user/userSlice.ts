@@ -18,7 +18,11 @@ export interface UserState {
   feePercent: number
   discounts: {
     craft: number,
-    fee: number
+    fee: number,
+    mine: number,
+    bonusSlot: boolean,
+    burnProtect: boolean,
+    mineType: string
   }
   isNewUser: {
     isNew: boolean,
@@ -56,7 +60,11 @@ const initialState: UserState = {
   },
   discounts: {
     craft: 0,
-    fee: 0
+    fee: 0,
+    mine: 0,
+    bonusSlot: false,
+    burnProtect: false,
+    mineType: ''
   },
   message: {
     type: MessageEnum.noType,
@@ -212,7 +220,11 @@ export const userSlice = createSlice({
       state: UserState,
       action: PayloadAction<{
         craft: number,
-        fee: number
+        fee: number,
+        mine: number,
+        bonusSlot: boolean,
+        burnProtect: boolean,
+        mineType: string
       }>
     ) => {
       state.discounts = action.payload

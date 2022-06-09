@@ -31,11 +31,14 @@ type CraftPropsType = {
   setActive: (isActive: boolean) => void
 }
 
-export const getRewards = (balance: BalanceType | undefined) => {
+export const getRewards = (balance: BalanceType | undefined, discount = 0) => {
   if (balance) {
 
     return Object.entries(balance).map(entry => {
       if (entry[1] != 0) {
+        if (discount) {
+          return Number(entry[1] * (1 + discount)).toFixed(1)
+        }
         return entry[1]
       }
       return null

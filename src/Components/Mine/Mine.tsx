@@ -88,6 +88,7 @@ export const isUserHaveTokens = (balance: BalanceType, gameBalance: BalanceType)
 }
 
 const Mine: FC<MinePropsType> = ({ active, setActive }) => {
+  const discounts = useSelector((state: RootState) => state.user.discounts)
   const stakedList = useSelector((state: RootState) => state.user.stakedList)
   const templates = useSelector((state: RootState) => state.user.templates)
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
@@ -302,7 +303,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
             Rewards:
           </span>
           <span id='mine-rewards-count'>
-            {getRewards(templates.find(t => t.template_id == selectedItem?.template_id)?.rewards)}
+            {getRewards(templates.find(t => t.template_id == selectedItem?.template_id)?.rewards, discounts.mine)}
           </span>
           <img id={`mine-rewards-token`}
                src={templates.find(t => t.template_id == selectedItem?.template_id)?.type === 'sulf' ?

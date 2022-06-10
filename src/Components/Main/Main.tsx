@@ -73,6 +73,8 @@ const Main: FC<MainPropsType> = () => {
     dispatch(checkRiskyDangerousError())
   }, [userData])
 
+  let discountIndex = 0
+
   return (
     <div className='main-container'>
       <ReferralUserModal />
@@ -119,13 +121,14 @@ const Main: FC<MainPropsType> = () => {
         <span id='main-token-diamonds-count' className='main-token-count'>
           {gameBalance.diamond}
         </span>
-        {Object.keys(discounts).map((discountKey, index) => {
+        {Object.keys(discounts).map((discountKey) => {
           if (!(discounts as any)[discountKey]) return null
-          
+          discountIndex += 1
+
           return (
             <img
               key={discountKey}
-              id={`main-discount-${index + 1}`}
+              id={`main-discount-${discountIndex}`}
               src={getMainPageDiscountsImg(discountKey, discounts)}
               alt=''
             />

@@ -17,8 +17,9 @@ import { updateGameBalanceThunk } from './balanceThunk'
 import { MineApi } from '../../api/mine.api'
 import { getAuthData, riskyDangerousEnumDescription, getUserMineResult } from '../../Components/helpers'
 import { InventoryApi } from '../../api/inventory.api'
-import { getAxiosRequestData } from '../helpers'
+import { checkUserWinnersPrivileges, getAxiosRequestData } from '../helpers'
 import { StatisticApi } from '../../api/statistic.api'
+import { CheckersApi } from '../../api/checkers.api'
 
 export const safeMineThunk =
   (item: InventoryItemType): AppThunk =>

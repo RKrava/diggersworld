@@ -66,3 +66,17 @@ export const bonusUseThunk =
         dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
       }
     }
+
+export const checkUserWins = (): AppThunk =>
+  async (dispatch, getState) => {
+    try {
+      const discounts = getState().user.discounts
+      const userData = getState().user.userData
+
+      const winnersArray = await CheckersApi.checkWinners()
+      checkUserWinnersPrivileges(winnersArray, userData.accountName, dispatch, discounts)
+
+    } catch (error) {
+
+    }
+  }

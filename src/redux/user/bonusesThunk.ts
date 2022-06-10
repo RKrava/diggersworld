@@ -1,15 +1,21 @@
 import { InventoryItemType } from '../../Components/types'
 import { AppThunk } from '../store'
 import { getAuthData } from '../../Components/helpers'
-import { setLoading, setMessage } from './userSlice'
+import { setBlendResult, setLoading, setMessage, setUnStakedList } from './userSlice'
 import { sendTransaction } from '../../api/transact.api'
 import { MessageEnum } from '../types'
+import { InventoryApi } from '../../api/inventory.api'
+import { updateGameBalanceThunk } from './balanceThunk'
+import { CheckersApi } from '../../api/checkers.api'
+import { checkUserWinnersPrivileges } from '../helpers'
 
 export const bonusUseThunk =
   (item: InventoryItemType): AppThunk =>
     async (dispatch, getState) => {
       try {
         const userData = getState().user.userData
+        const oldUnStakedList = getState().user.unStakedList
+        const discounts = getState().user.discounts
 
         const action = {
           'account': 'atomicassets',
@@ -25,6 +31,19 @@ export const bonusUseThunk =
 
         dispatch(setLoading(true))
 
+        const transactionHandler = setInterval(async () => {
+          const newUnStakedList = await InventoryApi.getUnStakedList(userData.accountName)
+
+          if (oldUnStakedList.length - newUnStakedList.length === 1) {
+            dispatch(setUnStakedList(newUnStakedList))
+            dispatch(updateGameBalanceThunk())
+            const winnersArray = await CheckersApi.checkWinners()
+            checkUserWinnersPrivileges(winnersArray, userData.accountName, dispatch, discounts)
+            dispatch(setLoading(false))
+            clearInterval(transactionHandler)
+          }
+        }, 1000)
+
         sendTransaction(userData, action)
           .catch((error: any) => {
             if (error?.json?.error?.name === 'tx_cpu_usage_exceeded' ||
@@ -39,10 +58,8 @@ export const bonusUseThunk =
               }
             }
             dispatch(setLoading(false))
+            clearInterval(transactionHandler)
           })
-        setTimeout(() => {
-          dispatch(setLoading(false))
-        }, 4000)
       } catch (error) {
         dispatch(setLoading(false))
         const errorMessage = 'Bonus use error. Please reload the page'

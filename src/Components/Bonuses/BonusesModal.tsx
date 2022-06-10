@@ -50,6 +50,7 @@ const BonusesModal: FC<BonusesModalPropsType> = ({ active, setActive }) => {
           <img
             onClick={() => {
               dispatch(bonusUseThunk(selectedBonus as InventoryItemType))
+              changeSelectedBonus(null)
             }}
             className='controls-container-button'
             id='bonuses-use-btn'

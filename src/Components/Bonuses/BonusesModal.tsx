@@ -4,13 +4,7 @@ import bonusesBgImg from '../../img/bonuses/bonuses-bg.png'
 import exchangeCloseImg from '../../img/exchange-close.png'
 import bonusesTitleImg from '../../img/bonuses/bonuses-title.png'
 import useBtnImg from '../../img/bonuses/use-btn.png'
-import burningImg from '../../img/bonuses/burning.png'
-import craft5Img from '../../img/bonuses/craft-5.png'
-import craft15Img from '../../img/bonuses/craft-15.png'
-import craft25Img from '../../img/bonuses/craft-25.png'
-import mine3Img from '../../img/bonuses/mine-3day.png'
-import mine7Img from '../../img/bonuses/mine-7days.png'
-import slot1Img from '../../img/bonuses/slot_1.png'
+import useBtnDisabledImg from '../../img/bonuses/use-btn-notactive.png'
 import inventoryItemsBackground from '../../img/inventory_items_bg.png'
 import availableTextImg from '../../img/text_available.png'
 import { InventoryItemType } from '../types'
@@ -19,6 +13,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../redux/store'
 import { getBonusesImages } from '../helpers'
 import { bonusUseThunk } from '../../redux/user/bonusesThunk'
+import { isUserCanUse } from './helpers'
 
 type BonusesModalPropsType = {
   active: boolean
@@ -27,10 +22,14 @@ type BonusesModalPropsType = {
 
 const BonusesModal: FC<BonusesModalPropsType> = ({ active, setActive }) => {
   const unStakedList = useSelector((state: RootState) => state.user.unStakedList)
+  const discounts = useSelector((state: RootState) => state.user.discounts)
   const [selectedBonus, changeSelectedBonus] = useState<InventoryItemType | null>(null)
   const dispatch = useDispatch()
 
   const onChangeHandler = (id: number) => {
+    if (+(selectedBonus?.id || 0) === id) {
+      return changeSelectedBonus(null)
+    }
     changeSelectedBonus(unStakedList.find(item => +item.id === id) as any)
   }
 
@@ -48,13 +47,14 @@ const BonusesModal: FC<BonusesModalPropsType> = ({ active, setActive }) => {
           <img id='blend-header' src={bonusesTitleImg} alt='' />
           <img className='bonuses-close-btn' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
           <img
+            style={{ ...(!isUserCanUse(discounts, selectedBonus as InventoryItemType) && { pointerEvents: 'none' }) }}
             onClick={() => {
               dispatch(bonusUseThunk(selectedBonus as InventoryItemType))
               changeSelectedBonus(null)
             }}
             className='controls-container-button'
             id='bonuses-use-btn'
-            src={useBtnImg}
+            src={isUserCanUse(discounts, selectedBonus as InventoryItemType) ? useBtnImg : useBtnDisabledImg}
             alt=''
           />
 

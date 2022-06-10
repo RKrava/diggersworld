@@ -15,6 +15,7 @@ import Nothing from './Nothing'
 import Receive from './Receive'
 import ReceiveBreak from './ReceiveBreak'
 import BountyRewards from './Bounty'
+import { checkUserWins } from '../../redux/user/bonusesThunk'
 
 const RevealScreen = () => {
   const dispatch = useDispatch()
@@ -26,6 +27,7 @@ const RevealScreen = () => {
       changeResultText(riskyDangerousData.result)
     }
   }, [riskyDangerousData.result])
+  const discounts = useSelector((state: RootState) => state.user.discounts)
 
   let resultKey = Object.keys(riskyDangerousEnumDescription).find(key => riskyDangerousEnumDescription[key] === myResultText) || ''
   let componentToShow = <></>
@@ -91,12 +93,13 @@ const RevealScreen = () => {
           <img className='error-background' src={errorBackgroundImg} alt='' />
           <img id='reveal-screen-header-img' src={resultTitleImg} alt='' />
           <span id='reveal-screen-result-message'>
-            {revealMessage.text}
+            {discounts.burnProtect && resultKey === 'BURN' ? 'Your tool protected from burn' : revealMessage.text}
           </span>
           {componentToShow}
           <img
             onClick={() => {
               dispatch(setRevealMessage({ text: null }))
+              dispatch(checkUserWins())
             }}
             id='reveal-screen-submit-btn'
             src={confirmButtonImg} alt=''

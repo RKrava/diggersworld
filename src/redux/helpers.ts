@@ -50,7 +50,7 @@ export const checkUserWinnersPrivileges = (winnersArray: any,
                                            }) => {
   const winner = winnersArray.find((item: any) => item.account == accountName) || {}
   if (Object.keys(winner).length) {
-    let craft = winner.craft_reduction ? (winner.craft_reduction / 100) : previousDiscounts.craft
+    let craft = winner.craft_reduction ? (winner.craft_reduction / 100) : 0
 
     if (winner.craft_next_discount) {
       craft += (winner.craft_next_discount / 100)
@@ -59,8 +59,13 @@ export const checkUserWinnersPrivileges = (winnersArray: any,
     const additionalSlot = !!winner.bonus_slots
     const burnProtect = !!winner.burn_protect
 
-    const mine = winner.mining_bonus ? (winner.mining_bonus / 100) : previousDiscounts.mine
-    const mineType = winner.mining_type ? winner.mining_type : ''
+    let mine = winner.mining_bonus ? (winner.mining_bonus / 100) : previousDiscounts.mine
+    let mineType = winner.mining_type ? winner.mining_type : ''
+
+    if (Date.now() > winner.mining_time_end * 1000) {
+      mine = 0
+      mineType = ''
+    }
 
     dispatch(updateUserDiscounts({
       ...previousDiscounts,

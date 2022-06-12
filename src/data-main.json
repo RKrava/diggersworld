@@ -44,6 +44,7 @@
   "craftBombE": "485365",
   "craftBombR": "485364",
   "pass": "494331",
+  "inventoryTrolley": "529161",
   "anchorEndpoint": "https://wax.greymass.com",
   "anchorChainId": "1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4",
   "responseEndpoint-1": "https://diggersworld-wax-rpc.global.binfra.one",

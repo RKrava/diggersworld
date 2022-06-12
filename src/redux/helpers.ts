@@ -48,7 +48,7 @@ export const checkUserWinnersPrivileges = (winnersArray: any, accountName: strin
 export const checkUserExpedition = (expeditionData: any, accountName: string, dispatch: any) => {
   const user = expeditionData.find((item: any) => item.owner == accountName)
   if (!user) return
-  const payload = {
+  let payload = {
     asset_id: user.asset_id,
     next_action_time: user.next_action_time,
     build_counter: user.build_counter

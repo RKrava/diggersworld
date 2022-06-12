@@ -1,4 +1,4 @@
-import React, { FC } from 'react'
+import React, { FC, useEffect, useState } from 'react'
 import './expedition.css'
 import exchangeCloseImg from '../../img/exchange-close.png'
 import expeditionModalBg from '../../img/expedition/bg.png'
@@ -13,6 +13,7 @@ import expeditionUncomplete from '../../img/expedition/uncomplete.png'
 import expeditionT from '../../img/expedition/t1.png'
 import expeditionRailwayTitle from '../../img/expedition/railway-title.png'
 import expeditionStartExpTitle from '../../img/expedition/start-exp-ttile.png'
+import expeditionBuildDisBtn from '../../img/expedition/build-dis-btn.png'
 import DiamondsPng from '../../img/diamonds.png'
 import IronPng from '../../img/iron.png'
 import SulfPng from '../../img/sulf.png'
@@ -32,13 +33,16 @@ type ExpeditionModalPropsType = {
 const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) => {
   const expedition = useSelector((state: RootState) => state.user.expedition)
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
+  const [buildCounterToUse, changeBuildCounter] = useState(0)
   const dispatch = useDispatch()
 
   const {
     minutes,
-    hours
+    hours,
+    seconds,
+    restart
   } = useTimer({
-    expiryTimestamp: (expedition?.next_action_time || new Date()) as Date
+    expiryTimestamp: (new Date((expedition?.next_action_time || 0) * 1000) || new Date()) as Date
   })
 
   const buildCost = {
@@ -47,6 +51,20 @@ const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) =>
     sulf: 50
   }
 
+  useEffect(() => {
+    if (expedition?.next_action_time) {
+      restart((expedition?.next_action_time * 1000) as any)
+    }
+  }, [expedition])
+
+  useEffect(() => {
+    if (hours == 0 && minutes == 0 && seconds == 0) {
+      changeBuildCounter(expedition.build_counter)
+    } else {
+      changeBuildCounter(expedition.build_counter - 1 <= 0 ? 0 : expedition.build_counter - 1)
+    }
+  }, [minutes, seconds, expedition])
+
   const isUserHaveTokens = (balance: BalanceType) => {
     let counter = 0
     Object.keys(balance).forEach((key) => {
@@ -54,9 +72,8 @@ const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) =>
         counter += 1
       }
     })
-    return counter === 3
+    return counter === 3 && hours == 0 && minutes == 0 && seconds == 0
   }
-
 
   return (
     <div
@@ -75,8 +92,8 @@ const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) =>
           <img id='expedition-miner-bg' src={expeditionMinerBg} alt='' />
           <img id='expedition-build-section-text' src={expeditionBuildSectionText} alt='' />
           <img id='expedition-resource-bg' src={expeditionResourceBg} alt='' />
-          {expedition.build_counter && (
-            <img id='expedition-section-count' src={getSectionNumberImage(expedition.build_counter)} alt='' />
+          {buildCounterToUse && (
+            <img id='expedition-section-count' src={getSectionNumberImage(buildCounterToUse)} alt='' />
           )}
 
           <img id='expedition-resources-1' src={DiamondsPng} alt='' />
@@ -95,7 +112,7 @@ const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) =>
 
           <img id='expedition-section' src={expeditionSection} alt='' />
           <img id='expedition-section-t' src={expeditionT} alt='' />
-          <span id='expedition-section-t-count'>{expedition.build_counter}</span>
+          <span id='expedition-section-t-count'>{buildCounterToUse}</span>
 
           {(expedition && Date.now() < ((expedition?.next_action_time || 0) * 1000)) && (
             <React.Fragment>
@@ -105,17 +122,16 @@ const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) =>
             </React.Fragment>
           )}
 
-          {isUserHaveTokens(buildCost) && (
-            <img
-              onClick={() => {
-                dispatch(expeditionBuildThunk())
-              }}
-              className='controls-container-button'
-              id='expedition-build-btn'
-              src={expeditionBuildBtn}
-              alt=''
-            />
-          )}
+          <img
+            style={{ ...(!isUserHaveTokens(buildCost) && { pointerEvents: 'none' }) }}
+            onClick={() => {
+              dispatch(expeditionBuildThunk())
+            }}
+            className='controls-container-button'
+            id='expedition-build-btn'
+            src={isUserHaveTokens(buildCost) ? expeditionBuildBtn : expeditionBuildDisBtn}
+            alt=''
+          />
 
         </div>
       </div>

@@ -28,6 +28,20 @@
 	left: 78%;
 }
 
+#shop-details-token-1 {
+	position: absolute;
+	width: 5%;
+	top: 20%;
+	left: 70%;
+}
+
+#shop-details-token-2 {
+	position: absolute;
+	width: 5%;
+	top: 19%;
+	left: 80%;
+}
+
 #shop-details-tokens-count {
 	position: absolute;
 	color: #ffffff;
@@ -35,6 +49,24 @@
 	font-size: 2vw;
 	top: 20%;
 	left: 83.5%;
+}
+
+#shop-details-tokens-count-1 {
+	position: absolute;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	font-size: 2vw;
+	top: 20.5%;
+	left: 75.5%;
+}
+
+#shop-details-tokens-count-2 {
+	position: absolute;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	font-size: 2vw;
+	top: 20.5%;
+	left: 85.5%;
 }
 
 #shop-details-table {
@@ -91,6 +123,16 @@
 .shop-details-chest-img#starter {
 	width: 17%;
 	top: 36%;
+}
+
+.shop-details-chest-img#leather {
+	width: 17%;
+	top: 39%;
+}
+
+.shop-details-chest-img#small-bag {
+	width: 19%;
+	top: 33%;
 }
 
 .shop-details-chest-img#base {

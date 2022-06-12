@@ -53,5 +53,7 @@
   "responseEndpoint-4": "https://diggersworld-wax-rpc.global.binfra.one",
   "buy-template-id-base": "527006",
   "buy-template-id-starter": "515172",
-  "buy-template-id-promo": "500447"
+  "buy-template-id-promo": "500447",
+  "buy-template-id-leather": "531428",
+  "buy-template-id-small-bag": "530552"
 }

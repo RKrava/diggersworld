@@ -39,6 +39,7 @@ import shopTextPng from '../../img/main/Shop-text.png'
 import Shop from '../Shop/Shop'
 import BlendModal from '../Blend/BlendModal'
 import ExpeditionModal from '../Expedition/ExpeditionModal'
+import data from '../../data.json'
 
 type MainPropsType = {}
 
@@ -194,10 +195,16 @@ const Main: FC<MainPropsType> = () => {
           id='controls-container-button-text-blend'
           alt='' />
         <img
+          className='controls-container-button'
           onClick={() => {
             setExpeditionActive(true)
           }}
-          // style={{ pointerEvents: 'none', opacity: '0.7' }}
+          style={{
+            ...(!stakedList.find(item => item.template_id === data.inventoryTrolley) && {
+              pointerEvents: 'none',
+              opacity: '0.7'
+            })
+          }}
           src={expIconPng}
           id='controls-container-button-expedition'
         />

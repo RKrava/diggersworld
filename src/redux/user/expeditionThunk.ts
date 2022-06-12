@@ -4,6 +4,7 @@ import { setExpeditionData, setLoading, setMessage } from './userSlice'
 import { sendTransaction } from '../../api/transact.api'
 import { MessageEnum } from '../types'
 import { ExpeditionApi } from '../../api/expedition.api'
+import { updateGameBalanceThunk } from './balanceThunk'
 
 export const expeditionBuildThunk = (): AppThunk =>
   async (dispatch, getState) => {
@@ -19,7 +20,7 @@ export const expeditionBuildThunk = (): AppThunk =>
           'asset_owner': userData.accountName
         }
       }
-      
+
       dispatch(setLoading(true))
 
       const transactionHandler = setInterval(async () => {
@@ -33,6 +34,7 @@ export const expeditionBuildThunk = (): AppThunk =>
             build_counter: user.build_counter
           }
           dispatch(setExpeditionData(payload))
+          dispatch(updateGameBalanceThunk())
           dispatch(setLoading(false))
           clearInterval(transactionHandler)
         }

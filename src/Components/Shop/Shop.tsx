@@ -34,7 +34,10 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
   const [selectedChest, changeSelectedChest] = useState(0)
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
   const dispatch = useDispatch()
-  const isUserHaveTokens = (price: string | number) => {
+  const isUserHaveTokens = (price: string | number, fullPrice: { iron: number, sulf: number } | undefined) => {
+    if (fullPrice) {
+      return gameBalance.iron >= fullPrice.iron && gameBalance.sulf >= fullPrice.sulf
+    }
     return gameBalance.diamond >= +price
   }
 
@@ -90,7 +93,7 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
                     />
                     <img className='shop-carousel-item-img' src={locketChestImg} alt='' />
                     <img className='shop-carousel-item-price-bar'
-                         srcSet={isUserHaveTokens(item.price) ? priceBarImg : priceBarDisabledImg}
+                         srcSet={isUserHaveTokens(item.price, item.fullPrice) ? priceBarImg : priceBarDisabledImg}
                          alt='' />
                     <span className='shop-carousel-item-price-bar-name'>
                       {item.name}
@@ -155,10 +158,10 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
             onClick={() => {
               dispatch(shopThunk(ShopData[selectedChest]))
             }}
-            style={{ ...(!isUserHaveTokens(ShopData[selectedChest].price) && { pointerEvents: 'none' }) }}
+            style={{ ...(!isUserHaveTokens(ShopData[selectedChest].price, ShopData[selectedChest].fullPrice) && { pointerEvents: 'none' }) }}
             id='shop-details-but-btn'
             className='controls-container-button'
-            srcSet={isUserHaveTokens(ShopData[selectedChest].price) ? buyImg : buyBtnDisabledImg}
+            srcSet={isUserHaveTokens(ShopData[selectedChest].price, ShopData[selectedChest].fullPrice) ? buyImg : buyBtnDisabledImg}
             alt=''
           />
         </div>

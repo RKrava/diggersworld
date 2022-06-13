@@ -31,9 +31,10 @@ const Login: FC<LoginPropsType> = ({ show }) => {
                  onClick={() => setShowLoginChoose(!showLoginChoose)} />
             <img className='rpc-text' src={rpcTextImg} alt='login' />
             <div className='select-container'>
-              <select className='login-select-input' defaultValue={chains[0].nodeUrl} onChange={(e) => {
-                changeSelectedChain(chains.find(item => item.nodeUrl === e.target.value) as any)
-              }} aria-label='Default select example'>
+              <select className='login-select-input' defaultValue={'https://diggersworld-wax-rpc.global.binfra.one'}
+                      onChange={(e) => {
+                        changeSelectedChain(chains.find(item => item.nodeUrl === e.target.value) as any)
+                      }} aria-label='Default select example'>
                 {chains.map((chain) => (
                   <option style={{ color: '#000000' }} key={chain.nodeUrl}
                           value={chain.nodeUrl}>{chain.nodeUrl}</option>

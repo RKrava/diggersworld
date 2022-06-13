@@ -1,5 +1,5 @@
 import data from '../data.json'
-import { setFeePercent, setMessage, updateUserBot, updateUserDiscounts } from './user/userSlice'
+import { setExpeditionData, setFeePercent, setMessage, updateUserBot, updateUserDiscounts } from './user/userSlice'
 import { MessageEnum } from './types'
 import { setFeePercentThunk } from './user/exchangeThunk'
 
@@ -43,4 +43,15 @@ export const checkUserWinnersPrivileges = (winnersArray: any, accountName: strin
     const craft = winner.craft_reduction ? (winner.craft_reduction / 100) : previousDiscounts.craft
     dispatch(updateUserDiscounts({ ...previousDiscounts, craft }))
   }
+}
+
+export const checkUserExpedition = (expeditionData: any, accountName: string, dispatch: any) => {
+  const user = expeditionData.find((item: any) => item.owner == accountName)
+  if (!user) return
+  let payload = {
+    asset_id: user.asset_id,
+    next_action_time: user.next_action_time,
+    build_counter: user.build_counter
+  }
+  dispatch(setExpeditionData(payload))
 }

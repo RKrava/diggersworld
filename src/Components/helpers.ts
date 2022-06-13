@@ -19,6 +19,7 @@ import inventoryPickL from '../img/inventory/pick_leg.png'
 import inventoryHammerR from '../img/inventory/hammer_rare.png'
 import inventoryHammerE from '../img/inventory/hammer_epic.png'
 import inventoryHammerL from '../img/inventory/hammer_leg.png'
+import inventoryTrolley from '../img/inventory/trolley.png'
 import passImg from '../img/inventory/pass.png'
 import membershipStone from '../img/member_stone.png'
 import membershipGold from '../img/member_gold.png'
@@ -164,6 +165,8 @@ export const getInventoryImg = (item: InventoryItemType) => {
   switch (String(item.template_id)) {
     case data.inventoryBombC:
       return inventoryBombC
+    case data.inventoryTrolley:
+      return inventoryTrolley
     case data.inventoryPickC:
       return inventoryPickC
     case data.inventoryHammerR:

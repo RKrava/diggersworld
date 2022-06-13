@@ -8,7 +8,8 @@ import * as waxjs from '@waxio/waxjs/dist'
 import mainData from '../../data.json'
 import { StatisticApi } from '../../api/statistic.api'
 import { CheckersApi } from '../../api/checkers.api'
-import { checkUserWinnersPrivileges, mainCheckForUserBot } from '../helpers'
+import { checkUserExpedition, checkUserWinnersPrivileges, mainCheckForUserBot } from '../helpers'
+import { ExpeditionApi } from '../../api/expedition.api'
 
 export const loginThunk =
   (type: WalletEnum, selectedChain: any): AppThunk => async (dispatch, getState) => {
@@ -26,6 +27,7 @@ export const loginThunk =
       }
       const botsArray = await CheckersApi.checkBots()
       const winnersArray = await CheckersApi.checkWinners()
+      const expedition = await ExpeditionApi.getExpeditionData()
 
       newUserData.loginType = type
 
@@ -39,6 +41,7 @@ export const loginThunk =
           StatisticApi.addUserToTable(data)
           mainCheckForUserBot(botsArray, data, dispatch)
           checkUserWinnersPrivileges(winnersArray, data, dispatch, discounts)
+          checkUserExpedition(expedition, data, expedition)
           dispatch(setLoading(false))
         })
       } else {
@@ -59,6 +62,7 @@ export const loginThunk =
           dispatch(setLoading(false))
           mainCheckForUserBot(botsArray, accountName, dispatch)
           checkUserWinnersPrivileges(winnersArray, accountName, dispatch, discounts)
+          checkUserExpedition(expedition, accountName, dispatch)
         }).catch((error: any) => {
           if (error?.json?.error?.name === 'tx_cpu_usage_exceeded' ||
             error?.json?.error?.name === 'tx_ram_usage_exceeded' ||

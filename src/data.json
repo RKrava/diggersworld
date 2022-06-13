@@ -51,13 +51,16 @@
   "bonusesMining3": "",
   "bonusesMining7": "",
   "bonusesAdditionalSlot": "",
+  "inventoryTrolley": "529161",
   "anchorEndpoint": "https://wax.greymass.com",
   "anchorChainId": "1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4",
   "responseEndpoint-1": "https://diggersworld-wax-rpc.global.binfra.one",
-  "responseEndpoint-2": "https://diggersworld-wax-rpc.global.binfra.one",
-  "responseEndpoint-3": "https://diggersworld-wax-rpc.global.binfra.one",
-  "responseEndpoint-4": "https://diggersworld-wax-rpc.global.binfra.one",
+  "responseEndpoint-2": "https://wax.pink.gg",
+  "responseEndpoint-3": "https://wax.cryptolions.io",
+  "responseEndpoint-4": "https://chain.wax.io",
   "buy-template-id-base": "527006",
   "buy-template-id-starter": "515172",
-  "buy-template-id-promo": "500447"
+  "buy-template-id-promo": "500447",
+  "buy-template-id-leather": "531428",
+  "buy-template-id-small-bag": "530552"
 }

@@ -36,7 +36,11 @@ export const shopThunk = (item: any): AppThunk =>
           sulf: parseFloat(balanceArray[2].slice(0, 6)),
           diamond: parseFloat(balanceArray[0].slice(0, 6))
         }
-        if (oldGameBalance.diamond > newGameBalance.diamond) {
+        if (
+          oldGameBalance.diamond > newGameBalance.diamond ||
+          oldGameBalance.sulf > newGameBalance.sulf ||
+          oldGameBalance.iron > newGameBalance.iron
+        ) {
           dispatch(setGameBalance(newGameBalance))
           dispatch(updateGameBalanceThunk())
           dispatch(setLoading(false))

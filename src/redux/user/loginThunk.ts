@@ -41,7 +41,7 @@ export const loginThunk =
           StatisticApi.addUserToTable(data)
           mainCheckForUserBot(botsArray, data, dispatch)
           checkUserWinnersPrivileges(winnersArray, data, dispatch, discounts)
-          checkUserExpedition(expedition, data, expedition)
+          checkUserExpedition(expedition, data, dispatch)
           dispatch(setLoading(false))
         })
       } else {

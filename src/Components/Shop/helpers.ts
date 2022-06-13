@@ -46,17 +46,6 @@ export const ShopData = [
     description: 'The chest contains one tool'
   },
   {
-    img: leatherChestImg,
-    name: 'Leather Chest',
-    price: 2000,
-    cssId: 'leather',
-    rarityTool: [
-      { type: 'Random scroll', percent: 100 }
-    ],
-    templateId: data['buy-template-id-leather'],
-    description: 'The chest contains one scroll'
-  },
-  {
     img: smallBagImg,
     name: 'Small bag of coal',
     price: 35,

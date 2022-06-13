@@ -22,6 +22,8 @@ import { shopThunk } from '../../redux/user/shopThunk'
 import locketChestImg from '../../img/shop/locket-chest.png'
 import { RootState } from '../../redux/store'
 import { chainsData } from '../LoginChoose/helpers'
+import SulfPng from '../../img/sulf.png'
+import IronPng from '../../img/iron.png'
 
 type ShopPropsType = {
   active: boolean
@@ -32,9 +34,31 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
   const [selectedChest, changeSelectedChest] = useState(0)
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
   const dispatch = useDispatch()
-  const isUserHaveTokens = (price: string | number) => {
+  const isUserHaveTokens = (price: string | number, fullPrice: { iron: number, sulf: number } | undefined) => {
+    if (fullPrice) {
+      return gameBalance.iron >= fullPrice.iron && gameBalance.sulf >= fullPrice.sulf
+    }
     return gameBalance.diamond >= +price
   }
+
+  const generateShopCost = () => {
+    let currentRow = 0
+    return Object.entries(ShopData[selectedChest].fullPrice as any).map((entry: any) => {
+      currentRow += 1
+      return (
+        <React.Fragment key={entry.toLocaleString()}>
+          <img id={`shop-details-token-${currentRow}`}
+               src={entry[0] === 'sulf' ? SulfPng :
+                 entry[0] === 'iron' ? IronPng : DiamondsPng}
+               alt='' />
+          <span id={`shop-details-tokens-count-${currentRow}`}>
+            {entry[1]}
+          </span>
+        </React.Fragment>
+      )
+    })
+  }
+
   return (
     <div
       className={active ? 'modal-wrapper active' : 'modal-wrapper'}
@@ -69,15 +93,21 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
                     />
                     <img className='shop-carousel-item-img' src={locketChestImg} alt='' />
                     <img className='shop-carousel-item-price-bar'
-                         srcSet={isUserHaveTokens(item.price) ? priceBarImg : priceBarDisabledImg}
+                         srcSet={isUserHaveTokens(item.price, item.fullPrice) ? priceBarImg : priceBarDisabledImg}
                          alt='' />
                     <span className='shop-carousel-item-price-bar-name'>
                       {item.name}
                     </span>
-                    <img className='shop-carousel-item-price-bar-token' src={DiamondsPng} alt='' />
-                    <span className='shop-carousel-item-price-bar-token-count'>
-                      {item.price}
-                    </span>
+                    {
+                      !item.fullPrice && (
+                        <>
+                          <img className='shop-carousel-item-price-bar-token' src={DiamondsPng} alt='' />
+                          <span className='shop-carousel-item-price-bar-token-count'>
+                            {item.price}
+                          </span>
+                        </>
+                      )
+                    }
                   </div>
                 </React.Fragment>
               )
@@ -88,10 +118,17 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
           <span id='shop-details-name'>
             {ShopData[selectedChest].name}
           </span>
-          <img id='shop-details-token' src={DiamondsPng} alt='' />
-          <span id='shop-details-tokens-count'>
-            {ShopData[selectedChest].price}
-          </span>
+          {ShopData[selectedChest].fullPrice ? (
+            generateShopCost()
+          ) : (
+            <>
+              <img id='shop-details-token' src={DiamondsPng} alt='' />
+              <span id='shop-details-tokens-count'>
+                {ShopData[selectedChest].price}
+              </span>
+            </>
+          )}
+
           <img className='shop-details-chest-img' id={ShopData[selectedChest].cssId} src={ShopData[selectedChest].img}
                alt='' />
           <img id='shop-details-info-bg' src={dataBgImg} alt='' />
@@ -108,7 +145,7 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
                 </span>
 
                 <span id={'shop-details-type-percent-' + (index + 1)}>
-                  {item.percent} %
+                  {item.percent <= 0 ? '' : `${item.percent} %`}
                 </span>
               </React.Fragment>
             )
@@ -116,15 +153,15 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
 
           <img id='shop-details-table' src={tableImg} alt='' />
           <img id='shop-details-chest-description' src={chestDescBgImg} alt='' />
-          <span id='shop-details-chest-description-text'>The chest contains one tool</span>
+          <span id='shop-details-chest-description-text'>{ShopData[selectedChest].description}</span>
           <img
             onClick={() => {
               dispatch(shopThunk(ShopData[selectedChest]))
             }}
-            style={{ ...(!isUserHaveTokens(ShopData[selectedChest].price) && { pointerEvents: 'none' }) }}
+            style={{ ...(!isUserHaveTokens(ShopData[selectedChest].price, ShopData[selectedChest].fullPrice) && { pointerEvents: 'none' }) }}
             id='shop-details-but-btn'
             className='controls-container-button'
-            srcSet={isUserHaveTokens(ShopData[selectedChest].price) ? buyImg : buyBtnDisabledImg}
+            srcSet={isUserHaveTokens(ShopData[selectedChest].price, ShopData[selectedChest].fullPrice) ? buyImg : buyBtnDisabledImg}
             alt=''
           />
         </div>

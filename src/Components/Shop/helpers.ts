@@ -1,6 +1,8 @@
 import promoChestImg from '../../img/shop/promo-chest.png'
 import starterChestImg from '../../img/shop/starter-chest.png'
+import leatherChestImg from '../../img/shop/leather-chest.png'
 import baseChestImg from '../../img/shop/base-chest.png'
+import smallBagImg from '../../img/shop/small-bag.png'
 import locketChestImg from '../../img/shop/locket-chest.png'
 import data from '../../data.json'
 
@@ -15,7 +17,8 @@ export const ShopData = [
       { type: 'Rare tool', percent: 24 },
       { type: 'Epic tool', percent: 6 }
     ],
-    templateId: data['buy-template-id-promo']
+    templateId: data['buy-template-id-promo'],
+    description: 'The chest contains one tool'
   },
   {
     img: baseChestImg,
@@ -27,7 +30,8 @@ export const ShopData = [
       { type: 'Rare tool', percent: 40 },
       { type: 'Epic tool', percent: 20 }
     ],
-    templateId: data['buy-template-id-base']
+    templateId: data['buy-template-id-base'],
+    description: 'The chest contains one tool'
   },
   {
     img: starterChestImg,
@@ -38,6 +42,33 @@ export const ShopData = [
       { type: 'Common tool', percent: 80 },
       { type: 'Rare tool', percent: 20 }
     ],
-    templateId: data['buy-template-id-starter']
+    templateId: data['buy-template-id-starter'],
+    description: 'The chest contains one tool'
+  },
+  {
+    img: leatherChestImg,
+    name: 'Leather Chest',
+    price: 2000,
+    cssId: 'leather',
+    rarityTool: [
+      { type: 'Random scroll', percent: 100 }
+    ],
+    templateId: data['buy-template-id-leather'],
+    description: 'The chest contains one scroll'
+  },
+  {
+    img: smallBagImg,
+    name: 'Small bag of coal',
+    price: 35,
+    cssId: 'small-bag',
+    fullPrice: {
+      iron: 35,
+      sulf: 35
+    },
+    rarityTool: [
+      { type: 'Coal', percent: 100 }
+    ],
+    templateId: data['buy-template-id-small-bag'],
+    description: 'Needed to push the trolley'
   }
 ]

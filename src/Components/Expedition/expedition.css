@@ -1,0 +1,181 @@
+.expedition-background {
+	width: 90%;
+}
+
+.expedition-close-btn {
+	width: 6%;
+	top: -5%;
+	right: 3.5%;
+	cursor: pointer;
+	position: absolute;
+}
+
+#expedition-miner-bg {
+	position: absolute;
+	width: 24%;
+	top: -9%;
+	left: 8.5%;
+	z-index: 1;
+}
+
+#expedition-build-section-text {
+	position: absolute;
+	width: 13%;
+	top: 47%;
+	left: 14.5%;
+	z-index: 2;
+}
+
+#expedition-resource-bg {
+	position: absolute;
+	width: 21%;
+	top: 59%;
+	left: 10.5%;
+	z-index: 2;
+}
+
+#expedition-resources-1 {
+	position: absolute;
+	width: 5%;
+	top: 63%;
+	left: 12%;
+	z-index: 2;
+}
+
+#expedition-resources-2 {
+	position: absolute;
+	width: 5%;
+	top: 63%;
+	left: 19%;
+	z-index: 2;
+}
+
+#expedition-resources-3 {
+	position: absolute;
+	width: 5%;
+	top: 62%;
+	left: 25.5%;
+	z-index: 2;
+}
+
+#expedition-resources-text-1 {
+	position: absolute;
+	left: 13%;
+	top: 71.5%;
+	color: #ffffff;
+	font-size: 2vw;
+	z-index: 2;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+}
+
+#expedition-resources-text-2 {
+	position: absolute;
+	left: 19.5%;
+	top: 71.5%;
+	color: #ffffff;
+	font-size: 2vw;
+	z-index: 2;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+}
+
+#expedition-resources-text-3 {
+	position: absolute;
+	left: 26%;
+	top: 71.5%;
+	color: #ffffff;
+	font-size: 2vw;
+	z-index: 2;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+}
+
+#expedition-build-btn {
+	width: 15%;
+	position: absolute;
+	left: 13%;
+	top: 79%;
+	z-index: 2;
+	cursor: pointer;
+}
+
+#expedition-rail-1 {
+	width: 4.5%;
+	position: absolute;
+	left: 29.5%;
+	top: 54%;
+	z-index: 0;
+}
+
+#expedition-rail-2 {
+	width: 4.5%;
+	position: absolute;
+	left: 89%;
+	top: 54%;
+}
+
+#expedition-section {
+	width: 18.4%;
+	position: absolute;
+	left: 34%;
+	top: 54%;
+}
+
+#expedition-section-t {
+	width: 4.4%;
+	position: absolute;
+	left: 36.6%;
+	top: 36.5%;
+}
+
+#expedition-section-t-count {
+	position: absolute;
+	font-size: 2vw;
+	color: #ffffff;
+	left: 36.2%;
+	top: 37.5%;
+	width: 5%;
+}
+
+#expedition-section-count {
+	width: 17%;
+	position: absolute;
+	left: 11.5%;
+	top: 3.5%;
+	z-index: 2;
+}
+
+#expedition-section-uncomplete {
+	width: 18%;
+	position: absolute;
+	left: 53.2%;
+	top: 28.5%;
+}
+
+#expedition-section-times-left {
+	position: absolute;
+	font-size: 1.5vw;
+	color: #ffffff;
+	left: 57.2%;
+	top: 52%;
+}
+
+#expedition-section-times-left-count {
+	position: absolute;
+	font-size: 1.6vw;
+	color: #ffffff;
+	left: 56.9%;
+	top: 45%;
+}
+
+#expedition-railway-title {
+	width: 29%;
+	position: absolute;
+	left: 35.2%;
+	top: 13.5%;
+}
+
+#expedition-start-exp-title {
+	width: 26%;
+	position: absolute;
+	left: 65.2%;
+	top: 14.5%;
+}

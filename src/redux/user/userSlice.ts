@@ -50,9 +50,19 @@ export interface UserState {
   isUserBot: boolean
   revealItem: InventoryItemType | null
   revealType: MineEnum | null
+  expedition: {
+    asset_id: string,
+    next_action_time: number | null,
+    build_counter: number
+  },
 }
 
 const initialState: UserState = {
+  expedition: {
+    asset_id: '',
+    next_action_time: null,
+    build_counter: 0
+  },
   blendResult: {
     code: '',
     text: '',
@@ -238,6 +248,16 @@ export const userSlice = createSlice({
       }>
     ) => {
       state.blendResult = action.payload
+    },
+    setExpeditionData: (
+      state: UserState,
+      action: PayloadAction<{
+        asset_id: string,
+        next_action_time: number | null,
+        build_counter: number
+      }>
+    ) => {
+      state.expedition = action.payload
     }
   }
 })
@@ -261,7 +281,8 @@ export const {
   setItemForReveal,
   updateUserBot,
   updateUserDiscounts,
-  setBlendResult
+  setBlendResult,
+  setExpeditionData
 } = userSlice.actions
 
 export default userSlice.reducer

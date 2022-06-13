@@ -43,6 +43,8 @@ import Shop from '../Shop/Shop'
 import BlendModal from '../Blend/BlendModal'
 import BonusesModal from '../Bonuses/BonusesModal'
 import { getMainPageDiscountsImg } from './heplers'
+import ExpeditionModal from '../Expedition/ExpeditionModal'
+import data from '../../data.json'
 
 type MainPropsType = {}
 
@@ -54,6 +56,7 @@ const Main: FC<MainPropsType> = () => {
   const [shopActive, setShopActive] = useState(false)
   const [blendActive, setBlendActive] = useState(false)
   const [bonusesActive, setBonusesActive] = useState(false)
+  const [expeditionActive, setExpeditionActive] = useState(false)
   const dispatch = useDispatch()
   const [searchParams, setSearchParams] = useSearchParams()
   const [showCopiedLink, changeCopiedLinkShowed] = useState(false)
@@ -143,6 +146,7 @@ const Main: FC<MainPropsType> = () => {
         <Mine active={mineActive} setActive={setMineActive} />
         <Shop active={shopActive} setActive={setShopActive} />
         <BlendModal active={blendActive} setActive={setBlendActive} />
+        <ExpeditionModal active={expeditionActive} setActive={setExpeditionActive} />
         <BonusesModal active={bonusesActive} setActive={setBonusesActive} />
         <img id='controls-container' src={menuBgPng} alt='' />
         <img
@@ -222,8 +226,17 @@ const Main: FC<MainPropsType> = () => {
           id='controls-container-button-text-blend'
           alt='' />
         <img
-          style={{ pointerEvents: 'none', opacity: '0.7' }}
           alt=''
+          className='controls-container-button'
+          onClick={() => {
+            setExpeditionActive(true)
+          }}
+          style={{
+            ...(!stakedList.find(item => item.template_id === data.inventoryTrolley) && {
+              pointerEvents: 'none',
+              opacity: '0.7'
+            })
+          }}
           src={expIconPng}
           id='controls-container-button-expedition'
         />
@@ -254,7 +267,6 @@ const Main: FC<MainPropsType> = () => {
           src={bonusesTextPng}
           alt=''
         />
-
 
         <a target='_blank' href='https://discord.gg/8wcPMU6rQN' rel='noreferrer'>
           <img id='main-contact-img'

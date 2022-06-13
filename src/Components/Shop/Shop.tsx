@@ -95,7 +95,7 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
                     <img className='shop-carousel-item-price-bar'
                          srcSet={isUserHaveTokens(item.price, item.fullPrice) ? priceBarImg : priceBarDisabledImg}
                          alt='' />
-                    <span className='shop-carousel-item-price-bar-name'>
+                    <span className='shop-carousel-item-price-bar-name' style={item.cssId === 'small-bag' ? {left:'55%'} : {}}>
                       {item.name}
                     </span>
                     {

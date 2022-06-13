@@ -38,6 +38,8 @@ import shopPng from '../../img/main/Shop.png'
 import shopTextPng from '../../img/main/Shop-text.png'
 import Shop from '../Shop/Shop'
 import BlendModal from '../Blend/BlendModal'
+import ExpeditionModal from '../Expedition/ExpeditionModal'
+import data from '../../data.json'
 
 type MainPropsType = {}
 
@@ -48,6 +50,7 @@ const Main: FC<MainPropsType> = () => {
   const [craftActive, setCraftActive] = useState(false)
   const [shopActive, setShopActive] = useState(false)
   const [blendActive, setBlendActive] = useState(false)
+  const [expeditionActive, setExpeditionActive] = useState(false)
   const dispatch = useDispatch()
   const [searchParams, setSearchParams] = useSearchParams()
   const [showCopiedLink, changeCopiedLinkShowed] = useState(false)
@@ -122,6 +125,7 @@ const Main: FC<MainPropsType> = () => {
         <Mine active={mineActive} setActive={setMineActive} />
         <Shop active={shopActive} setActive={setShopActive} />
         <BlendModal active={blendActive} setActive={setBlendActive} />
+        <ExpeditionModal active={expeditionActive} setActive={setExpeditionActive} />
         <img id='controls-container' src={menuBgPng} alt='' />
         <img
           className='controls-container-button'
@@ -191,7 +195,16 @@ const Main: FC<MainPropsType> = () => {
           id='controls-container-button-text-blend'
           alt='' />
         <img
-          style={{ pointerEvents: 'none', opacity: '0.7' }}
+          className='controls-container-button'
+          onClick={() => {
+            setExpeditionActive(true)
+          }}
+          style={{
+            ...(!stakedList.find(item => item.template_id === data.inventoryTrolley) && {
+              pointerEvents: 'none',
+              opacity: '0.7'
+            })
+          }}
           src={expIconPng}
           id='controls-container-button-expedition'
         />

@@ -138,6 +138,41 @@ export const InventoryApi = {
       )
     )
 
+    const trolleysResponse = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
+      json: true,
+      code: data.game_account,
+      table: 'trolley',
+      scope: data.game_account,
+      index_position: '1',
+      key_type: 'name',
+      encode_type: '',
+      lower_bound: accountName,
+      upper_bound: accountName,
+      limit: 100,
+      reverse: false,
+      show_payer: false
+    })
+    await Promise.all(
+      trolleysResponse.data.rows.map(
+        (row: { asset_id: string; }) => {
+          return new Promise(async (resolve: any) => {
+            return api.getAsset(row.asset_id).then((asset) => {
+              stakedList.push({
+                id: asset.asset_id,
+                imgLink: data.baseImgLink + asset.data.img,
+                selected: false,
+                durability: 0,
+                nextMine: new Date(),
+                template_id: asset.template?.template_id as string,
+                mineable: false
+              })
+              resolve()
+            })
+          })
+        }
+      )
+    )
+
     stakedList.sort((a, b) => {
       return a.template_id === b.template_id ? 0 :
         a.template_id > b.template_id ? 1 : -1
@@ -161,6 +196,12 @@ export const InventoryApi = {
     //   owner: owner,
     //   collection_name: data.collection_name,
     //   schema_name: 'pass'
+    // })
+    //
+    // const trolleys = await api.getAssets({
+    //   owner: owner,
+    //   collection_name: data.collection_name,
+    //   schema_name: 'trolley'
     // })
     //
     // let unstakedList = assets.map((asset) => {
@@ -190,6 +231,16 @@ export const InventoryApi = {
     //     selected: false,
     //     template_id: pass.template?.template_id as string,
     //     type: 'pass'
+    //   })
+    // })
+    //
+    // trolleys.map((trolley) => {
+    //   unstakedList.push({
+    //     id: trolley.asset_id,
+    //     imgLink: data.baseImgLink + trolley.data.img,
+    //     selected: false,
+    //     template_id: trolley.template?.template_id as string,
+    //     type: 'trolley'
     //   })
     // })
     //
@@ -273,6 +324,8 @@ export const InventoryApi = {
 
     const passes = rpcData.filter((item: any) => item['schema_name'] === 'pass')
 
+    const trolleys = rpcData.filter((item: any) => item['schema_name'] === 'trolley')
+
     let unstakedList = assets.map((asset: any) => {
       return {
         id: asset.asset_id,
@@ -300,6 +353,16 @@ export const InventoryApi = {
         selected: false,
         template_id: pass.template_id as string,
         type: 'pass'
+      })
+    })
+
+    trolleys.map((trolley: any) => {
+      unstakedList.push({
+        id: trolley.asset_id,
+        imgLink: '',
+        selected: false,
+        template_id: trolley.template_id as string,
+        type: 'trolley'
       })
     })
 

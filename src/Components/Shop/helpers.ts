@@ -8,6 +8,17 @@ import data from '../../data.json'
 
 export const ShopData = [
   {
+    img: leatherChestImg,
+    name: 'Leather Chest',
+    price: 3000,
+    cssId: 'leather',
+    rarityTool: [
+      { type: 'Random scroll', percent: 100 }
+    ],
+    templateId: data['buy-template-id-leather'],
+    description: 'The chest contains one scroll'
+  },
+  {
     img: promoChestImg,
     name: 'Promo Chest',
     price: 2100,

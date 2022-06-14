@@ -7,6 +7,8 @@ import data from '../../data.json'
 import { updateGameBalanceThunk } from './balanceThunk'
 import { InventoryApi } from '../../api/inventory.api'
 import { getAuthData } from '../../Components/helpers'
+import { CheckersApi } from '../../api/checkers.api'
+import { checkUserWinnersPrivileges } from '../helpers'
 
 export const craftThunk =
   (template: TemplateType): AppThunk =>
@@ -14,6 +16,8 @@ export const craftThunk =
       try {
         const userData = getState().user.userData
         const oldUnStakedList = getState().user.unStakedList
+        const discounts = getState().user.discounts
+
         const action = {
           account: data.game_account,
           name: data.craftActionName,
@@ -32,6 +36,9 @@ export const craftThunk =
           if (newUnStakedList.length - oldUnStakedList.length === 1) {
             dispatch(setUnStakedList(newUnStakedList))
             dispatch(updateGameBalanceThunk())
+            dispatch(setLoading(false))
+            const winnersArray = await CheckersApi.checkWinners()
+            checkUserWinnersPrivileges(winnersArray, userData.accountName, dispatch, discounts)
             dispatch(setLoading(false))
             clearInterval(transactionHandler)
           }

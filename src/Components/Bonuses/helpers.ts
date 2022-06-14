@@ -22,7 +22,8 @@ export const isUserCanUse = (discounts: any, item: InventoryItemType) => {
       return !(!!discounts.mineType)
     }
     case data.bonusesAdditionalSlot: {
-      return !discounts.bonusSlot
+      // return !discounts.bonusSlot
+      return true
     }
     default:
       return false

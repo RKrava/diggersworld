@@ -36,8 +36,13 @@ import newsTextPng from '../../img/main/NewsText.png'
 import contactTextPng from '../../img/main/ContactText.png'
 import shopPng from '../../img/main/Shop.png'
 import shopTextPng from '../../img/main/Shop-text.png'
+import bonusesIconPng from '../../img/main/BonusesIcon.png'
+import bonusesTextPng from '../../img/main/Bonuses-Text.png'
+import burnDiscountPng from '../../img/main/burn.png'
 import Shop from '../Shop/Shop'
 import BlendModal from '../Blend/BlendModal'
+import BonusesModal from '../Bonuses/BonusesModal'
+import { getMainPageDiscountsImg } from './heplers'
 import ExpeditionModal from '../Expedition/ExpeditionModal'
 import data from '../../data.json'
 
@@ -50,11 +55,13 @@ const Main: FC<MainPropsType> = () => {
   const [craftActive, setCraftActive] = useState(false)
   const [shopActive, setShopActive] = useState(false)
   const [blendActive, setBlendActive] = useState(false)
+  const [bonusesActive, setBonusesActive] = useState(false)
   const [expeditionActive, setExpeditionActive] = useState(false)
   const dispatch = useDispatch()
   const [searchParams, setSearchParams] = useSearchParams()
   const [showCopiedLink, changeCopiedLinkShowed] = useState(false)
   const stakedList = useSelector((state: RootState) => state.user.stakedList)
+  const discounts = useSelector((state: RootState) => state.user.discounts)
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
   const userData = useSelector((state: RootState) => state.user.userData)
 
@@ -68,6 +75,8 @@ const Main: FC<MainPropsType> = () => {
     dispatch(updateGameBalanceThunk(searchParams.get('ref') as string ?? null))
     dispatch(checkRiskyDangerousError())
   }, [userData])
+
+  let discountIndex = 0
 
   return (
     <div className='main-container'>
@@ -97,7 +106,6 @@ const Main: FC<MainPropsType> = () => {
           </span>
         ) : null}
 
-
         <img id='main-sulfur-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
         <img id='main-iron-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
         <img id='main-diamonds-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
@@ -116,6 +124,19 @@ const Main: FC<MainPropsType> = () => {
         <span id='main-token-diamonds-count' className='main-token-count'>
           {gameBalance.diamond}
         </span>
+        {Object.keys(discounts).map((discountKey) => {
+          if (!(discounts as any)[discountKey]) return null
+          discountIndex += 1
+
+          return (
+            <img
+              key={discountKey}
+              id={`main-discount-${discountIndex}`}
+              src={getMainPageDiscountsImg(discountKey, discounts)}
+              alt=''
+            />
+          )
+        })}
       </div>
 
       <div className='main-controls-container'>
@@ -126,6 +147,7 @@ const Main: FC<MainPropsType> = () => {
         <Shop active={shopActive} setActive={setShopActive} />
         <BlendModal active={blendActive} setActive={setBlendActive} />
         <ExpeditionModal active={expeditionActive} setActive={setExpeditionActive} />
+        <BonusesModal active={bonusesActive} setActive={setBonusesActive} />
         <img id='controls-container' src={menuBgPng} alt='' />
         <img
           className='controls-container-button'
@@ -150,40 +172,49 @@ const Main: FC<MainPropsType> = () => {
           src={mineImg}
           className='controls-container-button'
           id='controls-container-button-mine'
+          alt=''
           onClick={() => setMineActive(true)}
         />
         <img src={mineImgText}
              id='controls-container-button-text-mine'
+             alt=''
              onClick={() => setMineActive(true)} />
         <img
           src={inventoryImg}
           className='controls-container-button'
           id='controls-container-button-inventory'
+          alt=''
           onClick={() => setInventoryActive(true)}
         />
         <img src={inventoryImgText}
              id='controls-container-button-text-inventory'
+             alt=''
              onClick={() => setInventoryActive(true)} />
         <img
           src={craftImg}
           className='controls-container-button'
           id='controls-container-button-craft'
+          alt=''
           onClick={() => setCraftActive(true)}
         />
         <img src={craftImgText}
              id='controls-container-button-text-craft'
+             alt=''
              onClick={() => setCraftActive(true)} />
         <img
           src={exchangeImg}
           className='controls-container-button'
           id='controls-container-button-exchange'
+          alt=''
           onClick={() => exchangeShow()}
         />
         <img src={exchangeImgText}
+             alt=''
              id='controls-container-button-text-exchange'
              onClick={() => exchangeShow()} />
         <img
           className='controls-container-button'
+          alt=''
           onClick={() => {
             setBlendActive(true)
           }}
@@ -195,6 +226,7 @@ const Main: FC<MainPropsType> = () => {
           id='controls-container-button-text-blend'
           alt='' />
         <img
+          alt=''
           className='controls-container-button'
           onClick={() => {
             setExpeditionActive(true)
@@ -215,12 +247,26 @@ const Main: FC<MainPropsType> = () => {
         <img
           style={{ pointerEvents: 'none', opacity: '0.7' }}
           src={newsIconPng}
+          alt=''
           id='controls-container-button-news'
         />
         <img
           src={newsTextPng}
           id='controls-container-button-text-news'
           alt='' />
+
+        <img
+          className='controls-container-button'
+          id='controls-container-button-bonuses'
+          onClick={() => setBonusesActive(true)}
+          src={bonusesIconPng}
+          alt=''
+        />
+        <img
+          id='controls-container-button-text-bonuses'
+          src={bonusesTextPng}
+          alt=''
+        />
 
         <a target='_blank' href='https://discord.gg/8wcPMU6rQN' rel='noreferrer'>
           <img id='main-contact-img'

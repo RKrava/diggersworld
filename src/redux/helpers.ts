@@ -37,11 +37,44 @@ export const mainCheckForUserBot = (botsArray: any, dataToCheck: any, dispatch: 
   }
 }
 
-export const checkUserWinnersPrivileges = (winnersArray: any, accountName: string, dispatch: any, previousDiscounts: { craft: number, fee: number }) => {
+export const checkUserWinnersPrivileges = (winnersArray: any,
+                                           accountName: string,
+                                           dispatch: any,
+                                           previousDiscounts: {
+                                             craft: number,
+                                             fee: number,
+                                             mine: number,
+                                             bonusSlot: boolean,
+                                             burnProtect: boolean,
+                                             mineType: string
+                                           }) => {
   const winner = winnersArray.find((item: any) => item.account == accountName) || {}
   if (Object.keys(winner).length) {
-    const craft = winner.craft_reduction ? (winner.craft_reduction / 100) : previousDiscounts.craft
-    dispatch(updateUserDiscounts({ ...previousDiscounts, craft }))
+    let craft = winner.craft_reduction ? (winner.craft_reduction / 100) : 0
+
+    if (winner.craft_next_discount) {
+      craft += (winner.craft_next_discount / 100)
+    }
+
+    const additionalSlot = !!winner.bonus_slots
+    const burnProtect = !!winner.burn_protect
+
+    let mine = winner.mining_bonus ? (winner.mining_bonus / 100) : previousDiscounts.mine
+    let mineType = winner.mining_type ? winner.mining_type : ''
+
+    if (Date.now() > winner.mining_time_end * 1000) {
+      mine = 0
+      mineType = ''
+    }
+
+    dispatch(updateUserDiscounts({
+      ...previousDiscounts,
+      craft,
+      mine,
+      bonusSlot: additionalSlot,
+      burnProtect,
+      mineType
+    }))
   }
 }
 

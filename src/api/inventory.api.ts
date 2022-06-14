@@ -204,6 +204,12 @@ export const InventoryApi = {
     //   schema_name: 'trolley'
     // })
     //
+    // const scrolls = await api.getAssets({
+    //   owner: owner,
+    //   collection_name: data.collection_name,
+    //   schema_name: 'scrolls'
+    // })
+    //
     // let unstakedList = assets.map((asset) => {
     //   return {
     //     id: asset.asset_id,
@@ -241,6 +247,16 @@ export const InventoryApi = {
     //     selected: false,
     //     template_id: trolley.template?.template_id as string,
     //     type: 'trolley'
+    //   })
+    // })
+    //
+    // scrolls.map((scroll) => {
+    //   unstakedList.push({
+    //     id: scroll.asset_id,
+    //     imgLink: data.baseImgLink + scroll.data.img,
+    //     selected: false,
+    //     template_id: scroll.template?.template_id as string,
+    //     type: 'scroll'
     //   })
     // })
     //
@@ -326,6 +342,8 @@ export const InventoryApi = {
 
     const trolleys = rpcData.filter((item: any) => item['schema_name'] === 'trolley')
 
+    const scrolls = rpcData.filter((item: any) => item['schema_name'] === 'scroll')
+
     let unstakedList = assets.map((asset: any) => {
       return {
         id: asset.asset_id,
@@ -363,6 +381,16 @@ export const InventoryApi = {
         selected: false,
         template_id: trolley.template_id as string,
         type: 'trolley'
+      })
+    })
+
+    scrolls.map((scroll: any) => {
+      unstakedList.push({
+        id: scroll.asset_id,
+        imgLink: '',
+        selected: false,
+        template_id: scroll.template_id as string,
+        type: 'scroll'
       })
     })
 

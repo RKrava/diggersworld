@@ -1,0 +1,106 @@
+#bonuses-bg-img {
+	width: 98%;
+}
+
+.bonuses-close-btn {
+	width: 7%;
+	top: -7%;
+	right: -2%;
+	cursor: pointer;
+	position: absolute;
+}
+
+#bonuses-use-btn {
+	position: absolute;
+	width: 16%;
+	left: 19%;
+	bottom: -3%;
+	cursor: pointer;
+}
+
+#bonuses-info-text-1 {
+	width: 8%;
+	text-align: center;
+	position: absolute;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	font-size: 1.7vw;
+	top: 35%;
+	left: 5.5%;
+	cursor: pointer;
+}
+
+
+#bonuses-info-text-2 {
+	width: 8%;
+	text-align: center;
+	position: absolute;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	font-size: 1.7vw;
+	top: 35%;
+	left: 39.5%;
+	cursor: pointer;
+}
+
+#bonuses-items-unstacked-background {
+	width: 42%;
+	position: absolute;
+	top: 17%;
+	right: 6%;
+	height: 29vw;
+}
+
+#bonuses-available-icon {
+	width: 13.5%;
+	position: absolute;
+	right: 34.5%;
+	top: 8.7%;
+	z-index: 1;
+}
+
+.bonus-container-list {
+	height: 27vw;
+	width: 40.8%;
+	display: grid;
+	overflow-y: scroll;
+	grid-template-columns: 1fr 1fr 1fr;
+	grid-auto-rows: 0.25fr;
+	position: absolute;
+	top: 20%;
+}
+
+.bonus-unstaked-list {
+	right: 7%;
+	padding-right: 0.5%;
+	padding-left: 1%;
+}
+
+.bonus-item {
+	cursor: pointer;
+}
+
+.bonus-item.selected {
+	background-image: url("/src/img/bonuses/slot-selected.png");
+	background-size: 100% 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.bonus-item:hover {
+	filter: brightness(1.2);
+}
+
+.bonus-item-img {
+	width: 100%;
+	height: 100%;
+	padding: 2% 4% 3% 4%;
+}
+
+#bonuses-selected-bonus {
+	width: 22%;
+	position: absolute;
+	top: 16%;
+	left: 15.5%;
+}

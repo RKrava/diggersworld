@@ -35,6 +35,13 @@
 	width: 38%;
 }
 
+#reveal-screen-burn-protected-img {
+	position: absolute;
+	top: 21%;
+	left: 34%;
+	width: 30%;
+}
+
 #reveal-screen-burn-img {
 	position: absolute;
 	top: 21%;

@@ -238,3 +238,59 @@
 	top: 47.5%;
 	z-index: 2;
 }
+
+.expedition-journey-background {
+	width: 61%;
+}
+
+#expedition-journey-title {
+	position: absolute;
+	top: -10%;
+	left: 33%;
+	width: 35%;
+}
+
+#expedition-journey-close-btn {
+	position: absolute;
+	top: -5%;
+	right: 18.5%;
+	width: 6%;
+	cursor: pointer;
+}
+
+#expedition-journey-2-map {
+	position: absolute;
+	width: 24%;
+	left: 25%;
+	top: 10%;
+}
+
+#expedition-journey-5-map {
+	position: absolute;
+	width: 24.5%;
+	left: 50%;
+	top: 9%;
+}
+
+#expedition-journey-compass {
+	position: absolute;
+	width: 15.5%;
+	left: 71.5%;
+	top: 44%;
+}
+
+#expedition-journey-select-1 {
+	width: 11%;
+	position: absolute;
+	left: 32%;
+	bottom: 4%;
+	cursor: pointer;
+}
+
+#expedition-journey-select-2 {
+	width: 11%;
+	position: absolute;
+	left: 56.5%;
+	bottom: 4%;
+	cursor: pointer;
+}

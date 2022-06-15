@@ -30,6 +30,7 @@ import { expeditionBuildThunk } from '../../redux/user/expeditionThunk'
 import { useTimer } from 'react-timer-hook'
 import { formatTime } from '../helpers'
 import { BalanceEnum, BalanceType } from '../../redux/types'
+import Journey from './Journey'
 
 type ExpeditionModalPropsType = {
   active: boolean
@@ -40,6 +41,7 @@ const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) =>
   const expedition = useSelector((state: RootState) => state.user.expedition)
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
   const [buildCounterToUse, changeBuildCounter] = useState(0)
+  const [showJourney, changeShowJourney] = useState(false)
   const dispatch = useDispatch()
 
   const {
@@ -86,6 +88,8 @@ const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) =>
       className={active ? 'modal-wrapper active' : 'modal-wrapper'}
       onClick={() => setActive(false)}
     >
+      <Journey active={showJourney} setActive={changeShowJourney} />
+
       <div
         className={active ? 'modal-container-exchange active' : 'modal-container-exchange'}
         onClick={(e) => e.stopPropagation()}
@@ -142,6 +146,7 @@ const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) =>
               <img id='expedition-telega' src={expeditionTelegaImg} alt='' />
               <img
                 onClick={() => {
+                  changeShowJourney(true)
                   // dispatch(expeditionBuildThunk())
                 }}
                 className='controls-container-button'

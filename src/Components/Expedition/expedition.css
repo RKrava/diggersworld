@@ -349,6 +349,7 @@
 	left: 21%;
 	z-index: 2;
 	top: 80%;
+	cursor: pointer;
 }
 
 #expedition-push-btn {
@@ -357,6 +358,7 @@
 	left: 10%;
 	z-index: 2;
 	top: 80%;
+	cursor: pointer;
 }
 
 #expedition-lost-text {
@@ -389,4 +391,77 @@
 	left: 38%;
 	z-index: 2;
 	top: 11%;
+}
+
+#expedition-clover {
+	width: 2%;
+	position: absolute;
+	left: 12.5%;
+	z-index: 2;
+	top: 64%;
+}
+
+#expedition-scull {
+	width: 2%;
+	position: absolute;
+	left: 12.5%;
+	z-index: 2;
+	top: 71%;
+}
+
+#expedition-luck-percent {
+	position: absolute;
+	left: 23.5%;
+	z-index: 2;
+	top: 63.5%;
+	font-size: 1.6vw;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#expedition-lost-percent {
+	position: absolute;
+	left: 23.5%;
+	z-index: 2;
+	top: 70.5%;
+	font-size: 1.6vw;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#expedition-compass-small {
+	position: absolute;
+	left: 72.5%;
+	top: 11.5%;
+	width: 4%;
+}
+
+#expedition-expedition-progress-text {
+	position: absolute;
+	left: 77%;
+	top: 11.5%;
+	font-size: 1.2vw;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
+}
+
+#expedition-expedition-progress-count {
+	position: absolute;
+	left: 77%;
+	top: 15.5%;
+	font-size: 2vw;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0,
+	#000000 -1px -1px 0,
+	#000000 -1px 1px 0,
+	#000000 1px -1px 0;
 }

@@ -31,7 +31,8 @@ export const expeditionBuildThunk = (): AppThunk =>
           const payload = {
             asset_id: user.asset_id,
             next_action_time: user.next_action_time,
-            build_counter: user.build_counter
+            build_counter: user.build_counter,
+            journey_type: user.journey_type
           }
           dispatch(setExpeditionData(payload))
           dispatch(updateGameBalanceThunk())
@@ -59,6 +60,68 @@ export const expeditionBuildThunk = (): AppThunk =>
     } catch (error) {
       dispatch(setLoading(false))
       const errorMessage = 'Expedition Build error. Please reload the page'
+      dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+    }
+  }
+
+export const expeditionChooseThunk = (isShort : boolean): AppThunk =>
+  async (dispatch, getState) => {
+    try {
+      const userData = getState().user.userData
+
+      const action = {
+        'account': 'diggerswgame',
+        'name': 'startjourney',
+        authorization: [getAuthData(userData)],
+        'data': {
+          'asset_owner': userData.accountName,
+          "short_j": isShort
+        }
+      }
+
+      dispatch(setLoading(true))
+
+      const transactionHandler = setInterval(async () => {
+        const expeditionData = await ExpeditionApi.getExpeditionData()
+        const user = expeditionData.find((item: any) => item.owner == userData.accountName)
+
+        debugger;
+
+        if (user.journey_type != "")
+        {
+          const payload = {
+            asset_id: user.asset_id,
+            next_action_time: user.next_action_time,
+            build_counter: user.build_counter,
+            journey_type: user.journey_type
+          }
+          dispatch(setExpeditionData(payload))
+          dispatch(updateGameBalanceThunk())
+          dispatch(setLoading(false))
+          clearInterval(transactionHandler)
+        }
+
+      }, 1000)
+
+      sendTransaction(userData, action)
+        .catch((error: any) => {
+          if (error?.json?.error?.name === 'tx_cpu_usage_exceeded' ||
+            error?.json?.error?.name === 'tx_ram_usage_exceeded' ||
+            error?.json?.error?.name === 'tx_net_usage_exceeded') {
+            const message = error.json.error.what
+            dispatch(setMessage({ type: MessageEnum.error, text: message }))
+          } else {
+            if (error.code !== 'E_CANCEL') {
+              const errorMessage = 'Expedition choose error. Please reload the page'
+              dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+            }
+          }
+          dispatch(setLoading(false))
+          clearInterval(transactionHandler)
+        })
+    } catch (error) {
+      dispatch(setLoading(false))
+      const errorMessage = 'Expedition choose error. Please reload the page'
       dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
     }
   }

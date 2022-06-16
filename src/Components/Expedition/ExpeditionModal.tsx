@@ -20,6 +20,20 @@ import expeditionStartBtn from '../../img/expedition/startt-btn.png'
 import expeditionTelegaImg from '../../img/expedition/telega.png'
 import expeditionExit from '../../img/expedition/exit.png'
 import expeditionStartText from '../../img/expedition/start-text.png'
+import expeditionBigBg from '../../img/expedition/big_info_bg.png'
+import expeditionCoalText from '../../img/expedition/add_t.png'
+import expeditionTestBorder from '../../img/expedition/bag_border.png'
+import expeditionPlus from '../../img/expedition/add.png'
+import expeditionLuckText from '../../img/expedition/luck_select.png'
+import expeditionInfoBg from '../../img/expedition/info_bg.png'
+import expeditionLuckInfo from '../../img/expedition/luck.png'
+import expeditionPush from '../../img/expedition/push_btn.png'
+import expeditionLuck from '../../img/expedition/luck_btn.png'
+import expeditionLost from '../../img/expedition/lost.png'
+import expeditionCompass from '../../img/expedition/compass.png'
+import expeditionCalendar from '../../img/expedition/calendar.png'
+import expeditionShortText from '../../img/expedition/short_text.png'
+import expeditionLongText from '../../img/expedition/long_text.png'
 import DiamondsPng from '../../img/diamonds.png'
 import IronPng from '../../img/iron.png'
 import SulfPng from '../../img/sulf.png'
@@ -99,10 +113,19 @@ const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) =>
           <img id='blend-header' src={expeditionHeaderBg} alt='' />
           <img className='expedition-close-btn' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
 
-          <img id='expedition-miner-bg' src={expeditionMinerBg} alt='' />
-          {buildCounterToUse && (
-            <img id='expedition-section-count' src={getSectionNumberImage(buildCounterToUse)} alt='' />
-          )}
+          {expedition.journey_type == "" ? (
+            <>
+              <img id='expedition-miner-bg' src={expeditionMinerBg} alt='' />
+              {buildCounterToUse && (
+                <img id='expedition-section-count' src={getSectionNumberImage(buildCounterToUse)} alt='' />
+              )})
+            </>
+          ) : (
+            <>
+
+            </>
+          )
+          }
 
 
           <img id='expedition-rail-1' src={expeditionRightCrop} alt='' />
@@ -135,7 +158,31 @@ const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) =>
                 alt=''
               />
             </React.Fragment>
-          ) : (
+          ) :
+            expedition.journey_type !== "" ? (
+              <React.Fragment>
+                <img id='expedition-coal-text' src={expeditionCoalText} alt='' />
+                <img id='expedition-big-bg' src={expeditionBigBg} alt='' />
+                <img id='expedition-section-1' src={expeditionSection} alt='' />
+                <img id='expedition-section-2' src={expeditionSection} alt='' />
+                <img id='expedition-telega' src={expeditionTelegaImg} alt='' />
+                <img id='expedition-bag-border' src={expeditionTestBorder} alt='' />
+                <img id='expedition-add' src={expeditionPlus} alt='' />
+                <img id='expedition-luck-text' src={expeditionLuckText} alt='' />
+                <img id='expedition-info-bg' src={expeditionInfoBg} alt='' />
+                <img id='expedition-push-btn' src={expeditionPush} alt='' />
+                <img id='expedition-luck-btn' src={expeditionLuck} alt='' />
+                <img id='expedition-luck-info' src={expeditionLuckInfo} alt='' />
+                <img id='expedition-lost-text' src={expeditionLost} alt='' />
+                {/*<img id='expedition-compass' src={expeditionCompass} alt='' />*/}
+                {/*<img id='expedition-calendar' src={expeditionCalendar} alt='' />*/}
+                {expedition.journey_type === "long" ?
+                  (<><img id='expedition-long-text' src={expeditionLongText} alt='' /></>)
+                  : (<><img id='expedition-short-text' src={expeditionShortText} alt='' /></>)}
+
+              </React.Fragment>
+              ) :
+            (
             <React.Fragment>
               <img id='expedition-start-text' src={expeditionStartText} alt='' />
               <img id='expedition-railway-title' src={expeditionRailwayTitleSmall} alt='' />

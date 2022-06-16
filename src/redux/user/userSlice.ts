@@ -53,7 +53,8 @@ export interface UserState {
   expedition: {
     asset_id: string,
     next_action_time: number | null,
-    build_counter: number
+    build_counter: number,
+    journey_type: string
   },
 }
 
@@ -61,7 +62,8 @@ const initialState: UserState = {
   expedition: {
     asset_id: '',
     next_action_time: null,
-    build_counter: 0
+    build_counter: 0,
+    journey_type: ""
   },
   blendResult: {
     code: '',
@@ -254,7 +256,8 @@ export const userSlice = createSlice({
       action: PayloadAction<{
         asset_id: string,
         next_action_time: number | null,
-        build_counter: number
+        build_counter: number,
+        journey_type: string
       }>
     ) => {
       state.expedition = action.payload

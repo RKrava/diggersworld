@@ -84,7 +84,8 @@ export const checkUserExpedition = (expeditionData: any, accountName: string, di
   let payload = {
     asset_id: user.asset_id,
     next_action_time: user.next_action_time,
-    build_counter: user.build_counter
+    build_counter: user.build_counter,
+    journey_type: user.journey_type
   }
   dispatch(setExpeditionData(payload))
 }

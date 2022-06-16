@@ -8,6 +8,8 @@ import expeditionJourney5Map from '../../img/expedition/a-map/5.png'
 import expeditionJourneyCompass from '../../img/expedition/a-map/compass.png'
 import expeditionJourneySelectBtn from '../../img/expedition/a-map/select.png'
 import exchangeCloseImg from '../../img/exchange-close.png'
+import { expeditionChooseThunk } from '../../redux/user/expeditionThunk'
+import { useDispatch } from 'react-redux'
 
 type JourneyPropsType = {
   active: boolean
@@ -16,6 +18,7 @@ type JourneyPropsType = {
 
 
 const Journey: FC<JourneyPropsType> = ({ active, setActive }) => {
+  const dispatch = useDispatch()
 
   return (
     <div
@@ -38,12 +41,14 @@ const Journey: FC<JourneyPropsType> = ({ active, setActive }) => {
             id='expedition-journey-select-1'
             src={expeditionJourneySelectBtn}
             alt=''
+            onClick={() => dispatch(expeditionChooseThunk(true))}
           />
           <img
             className='controls-container-button'
             id='expedition-journey-select-2'
             src={expeditionJourneySelectBtn}
             alt=''
+            onClick={() => dispatch(expeditionChooseThunk(false))}
           />
         </div>
       </div>

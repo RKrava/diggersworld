@@ -4,22 +4,10 @@ import exchangeCloseImg from '../../img/exchange-close.png'
 import expeditionModalBg from '../../img/expedition/bg.png'
 import expeditionHeaderBg from '../../img/expedition/title.png'
 import expeditionMinerBg from '../../img/expedition/miner-bg.png'
-import expeditionBuildSectionText from '../../img/expedition/build-section-text.png'
-import expeditionResourceBg from '../../img/expedition/resource-bg.png'
-import expeditionBuildBtn from '../../img/expedition/build-btn.png'
 import expeditionRightCrop from '../../img/expedition/right-crop.png'
 import expeditionSection from '../../img/expedition/section.png'
-import expeditionUncomplete from '../../img/expedition/uncomplete.png'
 import expeditionT from '../../img/expedition/t1.png'
-import expeditionRailwayTitle from '../../img/expedition/railway-title.png'
-import expeditionRailwayTitleSmall from '../../img/expedition/railway-title-small.png'
-import expeditionStartExpTitle from '../../img/expedition/start-exp-ttile.png'
-import expeditionStartExpTitleBig from '../../img/expedition/start-exp-title-big.png'
-import expeditionBuildDisBtn from '../../img/expedition/build-dis-btn.png'
-import expeditionStartBtn from '../../img/expedition/startt-btn.png'
 import expeditionTelegaImg from '../../img/expedition/telega.png'
-import expeditionExit from '../../img/expedition/exit.png'
-import expeditionStartText from '../../img/expedition/start-text.png'
 import expeditionBigBg from '../../img/expedition/big_info_bg.png'
 import expeditionCoalText from '../../img/expedition/add_t.png'
 import expeditionTestBorder from '../../img/expedition/bag_border.png'
@@ -28,32 +16,36 @@ import expeditionLuckText from '../../img/expedition/luck_select.png'
 import expeditionInfoBg from '../../img/expedition/info_bg.png'
 import expeditionLuckInfo from '../../img/expedition/luck.png'
 import expeditionPush from '../../img/expedition/push_btn.png'
+import expeditionPushDis from '../../img/expedition/push-dis-btn.png'
 import expeditionLuck from '../../img/expedition/luck_btn.png'
+import expeditionLuckDis from '../../img/expedition/luck-dis-btn.png'
 import expeditionLost from '../../img/expedition/lost.png'
-import expeditionCompass from '../../img/expedition/compass.png'
-import expeditionCalendar from '../../img/expedition/calendar.png'
 import expeditionShortText from '../../img/expedition/short_text.png'
 import expeditionLongText from '../../img/expedition/long_text.png'
-import DiamondsPng from '../../img/diamonds.png'
-import IronPng from '../../img/iron.png'
-import SulfPng from '../../img/sulf.png'
+import expeditionCloverPng from '../../img/expedition/clover.png'
+import expeditionScullPng from '../../img/expedition/scull.png'
+import expeditionCompassSmall from '../../img/expedition/compass-small.png'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../redux/store'
 import { getSectionNumberImage } from './helpers'
-import { expeditionBuildThunk } from '../../redux/user/expeditionThunk'
 import { useTimer } from 'react-timer-hook'
-import { formatTime } from '../helpers'
-import { BalanceEnum, BalanceType } from '../../redux/types'
 import Journey from './Journey'
+import BuildTimer from './BuildTimer'
+import StartJourney from './StartJourney'
+import BuildingProcess from './BuildingProcess'
+import { expeditionLuckThunk, expeditionPushThunk } from '../../redux/user/expeditionThunk'
+import data from '../../data.json'
 
 type ExpeditionModalPropsType = {
   active: boolean
   setActive: (isActive: boolean) => void
 }
 
+const expectedTemplateId = data['buy-template-id-small-bag']
+
 const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) => {
   const expedition = useSelector((state: RootState) => state.user.expedition)
-  const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
+  const unStakedList = useSelector((state: RootState) => state.user.unStakedList)
   const [buildCounterToUse, changeBuildCounter] = useState(0)
   const [showJourney, changeShowJourney] = useState(false)
   const dispatch = useDispatch()
@@ -67,11 +59,6 @@ const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) =>
     expiryTimestamp: (new Date((expedition?.next_action_time || 0) * 1000) || new Date()) as Date
   })
 
-  const buildCost = {
-    diamond: 75,
-    iron: 50,
-    sulf: 50
-  }
 
   useEffect(() => {
     if (expedition?.next_action_time) {
@@ -83,18 +70,19 @@ const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) =>
     if (hours == 0 && minutes == 0 && seconds == 0) {
       changeBuildCounter(expedition.build_counter)
     } else {
-      changeBuildCounter(expedition.build_counter - 1 <= 0 ? 0 : expedition.build_counter - 1)
+      if (!(!!expedition.push_counter)) {
+        changeBuildCounter(expedition.build_counter - 1 <= 0 ? 0 : expedition.build_counter - 1)
+      }
     }
   }, [minutes, seconds, expedition])
 
-  const isUserHaveTokens = (balance: BalanceType) => {
-    let counter = 0
-    Object.keys(balance).forEach((key) => {
-      if ((gameBalance[key as BalanceEnum] >= balance[key as BalanceEnum]) && balance[key as BalanceEnum]) {
-        counter += 1
-      }
-    })
-    return counter === 3 && hours == 0 && minutes == 0 && seconds == 0
+  const pushConstCount: { [key: string]: number } = {
+    'long': 60,
+    'short': 24
+  }
+
+  const isPushAvailable = () => {
+    return !!unStakedList.find(item => item.template_id == expectedTemplateId) && Date.now() > ((expedition.next_action_time || 0) * 1000)
   }
 
   return (
@@ -113,7 +101,7 @@ const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) =>
           <img id='blend-header' src={expeditionHeaderBg} alt='' />
           <img className='expedition-close-btn' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
 
-          {expedition.journey_type == "" ? (
+          {expedition.journey_type == '' ? (
             <>
               <img id='expedition-miner-bg' src={expeditionMinerBg} alt='' />
               {buildCounterToUse && (
@@ -121,45 +109,23 @@ const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) =>
               )})
             </>
           ) : (
-            <>
-
-            </>
-          )
-          }
-
+            <></>
+          )}
 
           <img id='expedition-rail-1' src={expeditionRightCrop} alt='' />
           <img id='expedition-rail-2' src={expeditionRightCrop} alt='' />
 
           <img id='expedition-section' src={expeditionSection} alt='' />
-          <img id='expedition-section-t' src={expeditionT} alt='' />
-          <span id='expedition-section-t-count'>{buildCounterToUse}</span>
 
           {buildCounterToUse < 10 ? (
-            <React.Fragment>
-              <img className='selected' id='expedition-railway-title' src={expeditionRailwayTitle} alt='' />
-              <img id='expedition-start-exp-title' src={expeditionStartExpTitle} alt='' />
-              <img id='expedition-build-section-text' src={expeditionBuildSectionText} alt='' />
-              <img id='expedition-resource-bg' src={expeditionResourceBg} alt='' />
-              <img id='expedition-resources-1' src={DiamondsPng} alt='' />
-              <img id='expedition-resources-2' src={IronPng} alt='' />
-              <img id='expedition-resources-3' src={SulfPng} alt='' />
-              <span id='expedition-resources-text-1'>{buildCost.diamond}</span>
-              <span id='expedition-resources-text-2'>{buildCost.iron}</span>
-              <span id='expedition-resources-text-3'>{buildCost.sulf}</span>
-              <img
-                style={{ ...(!isUserHaveTokens(buildCost) && { pointerEvents: 'none' }) }}
-                onClick={() => {
-                  dispatch(expeditionBuildThunk())
-                }}
-                className='controls-container-button'
-                id='expedition-build-btn'
-                src={isUserHaveTokens(buildCost) ? expeditionBuildBtn : expeditionBuildDisBtn}
-                alt=''
+              <BuildingProcess
+                buildCounterToUse={buildCounterToUse}
+                hours={hours}
+                minutes={minutes}
+                seconds={seconds}
               />
-            </React.Fragment>
-          ) :
-            expedition.journey_type !== "" ? (
+            ) :
+            expedition.journey_type !== '' ? (
               <React.Fragment>
                 <img id='expedition-coal-text' src={expeditionCoalText} alt='' />
                 <img id='expedition-big-bg' src={expeditionBigBg} alt='' />
@@ -170,46 +136,65 @@ const ExpeditionModal: FC<ExpeditionModalPropsType> = ({ active, setActive }) =>
                 <img id='expedition-add' src={expeditionPlus} alt='' />
                 <img id='expedition-luck-text' src={expeditionLuckText} alt='' />
                 <img id='expedition-info-bg' src={expeditionInfoBg} alt='' />
-                <img id='expedition-push-btn' src={expeditionPush} alt='' />
-                <img id='expedition-luck-btn' src={expeditionLuck} alt='' />
+                <img
+                  style={{ ...(!isPushAvailable() && { pointerEvents: 'none' }) }}
+                  onClick={() => {
+                    dispatch(expeditionPushThunk())
+                  }}
+                  className='controls-container-button'
+                  id='expedition-push-btn'
+                  src={isPushAvailable() ? expeditionPush : expeditionPushDis}
+                  alt=''
+                />
+
+                <img
+                  style={{ ...(expedition.push_counter < 2 && { pointerEvents: 'none' }) }}
+                  onClick={() => {
+                    dispatch(expeditionLuckThunk())
+                  }}
+                  className='controls-container-button'
+                  id='expedition-luck-btn'
+                  src={expedition.push_counter >= 2 ? expeditionLuck : expeditionLuckDis}
+                  alt=''
+                />
+
                 <img id='expedition-luck-info' src={expeditionLuckInfo} alt='' />
+                <img id='expedition-clover' src={expeditionCloverPng} alt='' />
+                <span id='expedition-luck-percent'>40%</span>
+
                 <img id='expedition-lost-text' src={expeditionLost} alt='' />
+                <img id='expedition-scull' src={expeditionScullPng} alt='' />
+                <span id='expedition-lost-percent'>60%</span>
+
                 {/*<img id='expedition-compass' src={expeditionCompass} alt='' />*/}
                 {/*<img id='expedition-calendar' src={expeditionCalendar} alt='' />*/}
-                {expedition.journey_type === "long" ?
-                  (<><img id='expedition-long-text' src={expeditionLongText} alt='' /></>)
-                  : (<><img id='expedition-short-text' src={expeditionShortText} alt='' /></>)}
-
+                {expedition.journey_type === 'long' ? (
+                  <img
+                    id='expedition-long-text'
+                    src={expeditionLongText}
+                    alt=''
+                  />
+                ) : (
+                  <img
+                    id='expedition-short-text'
+                    src={expeditionShortText}
+                    alt=''
+                  />
+                )}
+                <img id='expedition-compass-small' src={expeditionCompassSmall} alt='' />
+                <span id='expedition-expedition-progress-text'>Expedition progress</span>
+                <span
+                  id='expedition-expedition-progress-count'>
+                  {expedition.push_counter} / {pushConstCount[expedition.journey_type]}
+                </span>
               </React.Fragment>
-              ) :
-            (
-            <React.Fragment>
-              <img id='expedition-start-text' src={expeditionStartText} alt='' />
-              <img id='expedition-railway-title' src={expeditionRailwayTitleSmall} alt='' />
-              <img className='selected' id='expedition-start-exp-title' src={expeditionStartExpTitleBig} alt='' />
-              <img id='expedition-section-1' src={expeditionSection} alt='' />
-              <img id='expedition-section-2' src={expeditionSection} alt='' />
-              <img id='expedition-exit' src={expeditionExit} alt='' />
-              <img id='expedition-telega' src={expeditionTelegaImg} alt='' />
-              <img
-                onClick={() => {
-                  changeShowJourney(true)
-                  // dispatch(expeditionBuildThunk())
-                }}
-                className='controls-container-button'
-                id='expedition-start-btn'
-                src={expeditionStartBtn}
-                alt=''
-              />
-            </React.Fragment>
-          )}
+            ) : <StartJourney
+              buildCounterToUse={buildCounterToUse}
+              changeShowJourney={changeShowJourney}
+            />}
 
-          {(expedition && Date.now() < ((expedition?.next_action_time || 0) * 1000)) && (
-            <React.Fragment>
-              <img id='expedition-section-uncomplete' src={expeditionUncomplete} alt='' />
-              <span id='expedition-section-times-left'>times left</span>
-              <span id='expedition-section-times-left-count'>{formatTime(hours)}h {formatTime(minutes)}m</span>
-            </React.Fragment>
+          {(expedition && !(!!expedition.push_counter) && Date.now() < ((expedition?.next_action_time || 0) * 1000)) && (
+            <BuildTimer hours={hours} minutes={minutes} />
           )}
 
         </div>

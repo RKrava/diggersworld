@@ -85,7 +85,8 @@ export const checkUserExpedition = (expeditionData: any, accountName: string, di
     asset_id: user.asset_id,
     next_action_time: user.next_action_time,
     build_counter: user.build_counter,
-    journey_type: user.journey_type
+    journey_type: user.journey_type,
+    push_counter: user.push_counter
   }
   dispatch(setExpeditionData(payload))
 }

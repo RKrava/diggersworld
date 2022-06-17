@@ -7,6 +7,7 @@ import { sendTransaction } from '../../api/transact.api'
 import { InventoryApi } from '../../api/inventory.api'
 import { updateGameBalanceThunk } from './balanceThunk'
 import { BalanceApi } from '../../api/balance.api'
+import { getUnStakedListThunk } from './inventoryThunk'
 
 export const shopThunk = (item: any): AppThunk =>
   async (dispatch, getState) => {
@@ -42,6 +43,7 @@ export const shopThunk = (item: any): AppThunk =>
           oldGameBalance.iron > newGameBalance.iron
         ) {
           dispatch(setGameBalance(newGameBalance))
+          dispatch(getUnStakedListThunk())
           dispatch(updateGameBalanceThunk())
           dispatch(setLoading(false))
           clearInterval(transactionHandler)

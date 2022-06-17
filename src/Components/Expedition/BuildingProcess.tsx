@@ -13,6 +13,8 @@ import { useDispatch, useSelector } from 'react-redux'
 import { BalanceEnum, BalanceType } from '../../redux/types'
 import { RootState } from '../../redux/store'
 import expeditionT from '../../img/expedition/t1.png'
+import expeditionMinerBg from '../../img/expedition/miner-bg.png'
+import { getSectionNumberImage } from './helpers'
 
 const BuildingProcess: FC<{ hours: number, minutes: number, seconds: number, buildCounterToUse: number }> = ({
                                                                                                                buildCounterToUse,
@@ -54,6 +56,14 @@ const BuildingProcess: FC<{ hours: number, minutes: number, seconds: number, bui
       <span id='expedition-resources-text-3'>{buildCost.sulf}</span>
       <img id='expedition-section-t' src={expeditionT} alt='' />
       <span id='expedition-section-t-count'>{buildCounterToUse}</span>
+
+      <>
+        <img id='expedition-miner-bg' src={expeditionMinerBg} alt='' />
+        {buildCounterToUse && (
+          <img id='expedition-section-count' src={getSectionNumberImage(buildCounterToUse)} alt='' />
+        )})
+      </>
+
       <img
         style={{ ...(!isUserHaveTokens(buildCost) && { pointerEvents: 'none' }) }}
         onClick={() => {

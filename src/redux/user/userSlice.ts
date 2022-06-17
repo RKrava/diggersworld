@@ -57,6 +57,9 @@ export interface UserState {
     journey_type: string,
     push_counter: number
   },
+  expeditionClaim: {
+    type: null | string
+  }
 }
 
 const initialState: UserState = {
@@ -117,7 +120,10 @@ const initialState: UserState = {
     text: null
   },
   revealItem: null,
-  revealType: null
+  revealType: null,
+  expeditionClaim: {
+    type: null
+  }
 }
 
 export const userSlice = createSlice({
@@ -264,6 +270,14 @@ export const userSlice = createSlice({
       }>
     ) => {
       state.expedition = action.payload
+    },
+    changeExpeditionClaim: (
+      state: UserState,
+      action: PayloadAction<{
+        type: string | null,
+      }>
+    ) => {
+      state.expeditionClaim = action.payload
     }
   }
 })
@@ -288,7 +302,8 @@ export const {
   updateUserBot,
   updateUserDiscounts,
   setBlendResult,
-  setExpeditionData
+  setExpeditionData,
+  changeExpeditionClaim
 } = userSlice.actions
 
 export default userSlice.reducer

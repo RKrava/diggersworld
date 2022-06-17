@@ -7,6 +7,8 @@ import expeditionExit from '../../img/expedition/exit.png'
 import expeditionTelegaImg from '../../img/expedition/telega.png'
 import expeditionStartBtn from '../../img/expedition/startt-btn.png'
 import expeditionT from '../../img/expedition/t1.png'
+import expeditionMinerBg from '../../img/expedition/miner-bg.png'
+import { getSectionNumberImage } from './helpers'
 
 const StartJourney: FC<{ changeShowJourney: (flag: boolean) => void, buildCounterToUse: number }> = ({
                                                                                                        buildCounterToUse,
@@ -22,6 +24,13 @@ const StartJourney: FC<{ changeShowJourney: (flag: boolean) => void, buildCounte
       <img id='expedition-section-2' src={expeditionSection} alt='' />
       <img id='expedition-exit' src={expeditionExit} alt='' />
       <img id='expedition-telega' src={expeditionTelegaImg} alt='' />
+
+      <>
+        <img id='expedition-miner-bg' src={expeditionMinerBg} alt='' />
+        {buildCounterToUse && (
+          <img id='expedition-section-count' src={getSectionNumberImage(buildCounterToUse)} alt='' />
+        )})
+      </>
 
       <img id='expedition-section-t' src={expeditionT} alt='' />
       <span id='expedition-section-t-count'>{buildCounterToUse}</span>

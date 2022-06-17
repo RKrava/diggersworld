@@ -8,6 +8,7 @@ import expeditionSec7 from '../../img/expedition/sec7.png'
 import expeditionSec8 from '../../img/expedition/sec8.png'
 import expeditionSec9 from '../../img/expedition/sec9.png'
 import expeditionSec10 from '../../img/expedition/sec10.png'
+import expeditionSecD from '../../img/expedition/sec-d.png'
 
 export const getSectionNumberImage = (currentBuildNumber: number) => {
   switch (currentBuildNumber) {
@@ -31,5 +32,9 @@ export const getSectionNumberImage = (currentBuildNumber: number) => {
       return expeditionSec9
     case 10:
       return expeditionSec10
+    case 24:
+      return expeditionSecD
+    case 60:
+      return expeditionSecD
   }
 }

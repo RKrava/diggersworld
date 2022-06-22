@@ -157,11 +157,11 @@ const ExpeditionProcess: FC<ExpeditionProcessType> = ({ expedition }) => {
 
       <img id='expedition-luck-info' src={expeditionLuckInfo} alt='' />
       <img id='expedition-clover' src={expeditionCloverPng} alt='' />
-      <span id='expedition-luck-percent'>40%</span>
+      <span id='expedition-luck-percent'>60%</span>
 
       <img id='expedition-lost-text' src={expeditionLost} alt='' />
       <img id='expedition-scull' src={expeditionScullPng} alt='' />
-      <span id='expedition-lost-percent'>60%</span>
+      <span id='expedition-lost-percent'>40%</span>
 
       {expedition.journey_type === 'long' ? (
         <img

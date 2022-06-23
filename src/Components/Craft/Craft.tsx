@@ -3,15 +3,10 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import './Craft.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../redux/store'
-import { InventoryItemType, TemplateType } from '../types'
+import { TemplateType } from '../types'
 import { craftThunk } from '../../redux/user/craftThunk'
-import craftImg from '../../img/craft-old.png'
-import { getCraftImages, getStringFromUpperCase } from '../helpers'
-import SulfPng from '../../img/sulf.png'
-import IronPng from '../../img/iron.png'
-import DiamondsPng from '../../img/diamonds.png'
+import { getCraftImages, getStringFromUpperCase, getTokenImage } from '../helpers'
 import { BalanceEnum, BalanceType } from '../../redux/types'
-import { Container, Row } from 'react-bootstrap'
 import exchangeBackgroundImg from '../../img/exchange-background.png'
 import exchangeCloseImg from '../../img/exchange-close.png'
 import craftTitleImg from '../../img/title-craft.png'
@@ -19,7 +14,6 @@ import craftLeftScrollImg from '../../img/left-craft-scroll.png'
 import craftRightScrollImg from '../../img/right-craft-scroll.png'
 import craftTextImg from '../../img/craft-name.png'
 import craftBlockBgImg from '../../img/craft/craft-block-bg.png'
-import craftItemBgImg from '../../img/craft/craft-item-bg.png'
 import durabilityImg from '../../img/craft/durability.png'
 import craftCostBgImg from '../../img/craft/craft-cost-bg.png'
 import craftBtnImg from '../../img/craft/craft-btn.png'
@@ -86,8 +80,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
               <img
                 id={`craft-block-${currentColumn}-token-cost-craft-${currentRow}`}
                 className='craft-block-token-cost-craft'
-                src={entry[0] === 'sulf' ? SulfPng :
-                  entry[0] === 'iron' ? IronPng : DiamondsPng}
+                srcSet={getTokenImage(entry[0])}
                 alt='' />
               <span
                 id={`craft-block-${currentColumn}-craft-cost-craft-count-${currentRow}`}
@@ -114,8 +107,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
               <img
                 id={`craft-block-${currentColumn}-token-cost-repair-${currentRow}`}
                 className='craft-block-token-cost-craft'
-                src={entry[0] === 'sulf' ? SulfPng :
-                  entry[0] === 'iron' ? IronPng : DiamondsPng}
+                srcSet={getTokenImage(entry[0])}
                 alt='' />
               <span
                 id={`craft-block-${currentColumn}-craft-cost-repair-count-${currentRow}`}
@@ -194,8 +186,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
                 <span id={`craft-block-${rightIndex}-rewards-text`}>
                   Rewards:
                 </span>
-                <img id={`craft-block-${rightIndex}-token`} src={template?.type === 'sulf' ?
-                  SulfPng : template?.type === 'iron' ? IronPng : DiamondsPng} alt='' />
+                <img id={`craft-block-${rightIndex}-token`} srcSet={getTokenImage(template?.type || '')} alt='' />
                 <span id={`craft-block-${rightIndex}-token-rewards`}>
                   {getRewards(template?.rewards)}
                 </span>

@@ -352,3 +352,22 @@ export const getTokenImage = (type: string) => {
         type === 'ruby' ? RubiesPng :
           type === 'sapphire' ? SapphiresPng : DiamondsPng
 }
+
+export const getTokenName = (type: string) => {
+  switch (type) {
+    case 'sulf':
+      return 'Sulfur'
+    case 'iron':
+      return 'Sulfur'
+    case 'diamond':
+      return 'Diamond'
+    case 'emerald':
+      return 'Emerald'
+    case 'ruby':
+      return 'Ruby'
+    case 'sapphire':
+      return 'Sapphire'
+    default:
+      return 'Unknown'
+  }
+}

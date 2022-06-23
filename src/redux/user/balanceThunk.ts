@@ -25,7 +25,10 @@ export const updateUserBalanceThunk = (): AppThunk => async (dispatch, getState)
     dispatch(setUserBalance({
       iron: parseUserBalance(response[0]),
       sulf: parseUserBalance(response[1]),
-      diamond: parseUserBalance(response[2])
+      diamond: parseUserBalance(response[2]),
+      emerald: parseUserBalance(response[3]),
+      sapphire: parseUserBalance(response[4]),
+      ruby: parseUserBalance(response[5])
     }))
   } catch (error) {
     const errorMessage = 'Unable to update user balance. Please reload the page'
@@ -43,7 +46,7 @@ export const updateGameBalanceThunk = (referralInviter?: string): AppThunk => as
     }
 
     const response = await BalanceApi.updateGameBalance(accountName)
-
+    console.log(response)
     const balanceArray = response.data.rows.length === 0
       ? ['0', '0', '0']
       : response.data.rows[0].balance
@@ -55,7 +58,10 @@ export const updateGameBalanceThunk = (referralInviter?: string): AppThunk => as
     dispatch(setGameBalance({
       iron: parseFloat(balanceArray[1].slice(0, 6)),
       sulf: parseFloat(balanceArray[2].slice(0, 6)),
-      diamond: parseFloat(balanceArray[0].slice(0, 6))
+      diamond: parseFloat(balanceArray[0].slice(0, 6)),
+      emerald: parseFloat(balanceArray[3].slice(0, 6)),
+      sapphire: parseFloat(balanceArray[4].slice(0, 6)),
+      ruby: parseFloat(balanceArray[5].slice(0, 6))
     }))
   } catch (error) {
     const errorMessage = 'Unable to update game balance. Please reload the page'

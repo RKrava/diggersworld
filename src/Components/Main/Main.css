@@ -394,6 +394,21 @@ h4 {
 	left: 72%;
 }
 
+#main-emeralds-bg {
+	top: 60%;
+	left: 32%;
+}
+
+#main-ruby-bg {
+	top: 60%;
+	left: 52%;
+}
+
+#main-sapphire-bg {
+	top: 60%;
+	left: 72%;
+}
+
 #main-plus-token {
 	width: 4%;
 	position: absolute;
@@ -422,6 +437,21 @@ h4 {
 	left: 70%;
 }
 
+#main-token-emeralds-img {
+	top: 46%;
+	left: 30%;
+}
+
+#main-token-ruby-img {
+	top: 50%;
+	left: 50%;
+}
+
+#main-token-sapphire-img {
+	top: 50%;
+	left: 70%;
+}
+
 .main-token-count {
 	position: absolute;
 	color: #ffffff;
@@ -444,6 +474,21 @@ h4 {
 }
 
 #main-token-diamonds-count {
+	left: 77%;
+}
+
+#main-token-emeralds-count {
+	top: 66%;
+	left: 37%;
+}
+
+#main-token-ruby-count {
+	top: 66%;
+	left: 57%;
+}
+
+#main-token-sapphire-count {
+	top: 66%;
 	left: 77%;
 }
 

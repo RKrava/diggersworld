@@ -166,7 +166,7 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
           <img
             onClick={() => {
               const nextStep = currentStep + 4
-              if (nextStep >= 8) return
+              if (nextStep >= 12) return
               updateCurrentStep(nextStep)
             }}
             id='craft-right-scroll'

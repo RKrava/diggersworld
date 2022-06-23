@@ -105,12 +105,18 @@ const initialState: UserState = {
   userBalance: {
     iron: 0,
     sulf: 0,
-    diamond: 0
+    diamond: 0,
+    emerald: 0,
+    ruby: 0,
+    sapphire: 0
   },
   gameBalance: {
     iron: 0,
     sulf: 0,
-    diamond: 0
+    diamond: 0,
+    emerald: 0,
+    ruby: 0,
+    sapphire: 0
   },
   stakedList: [],
   unStakedList: [],

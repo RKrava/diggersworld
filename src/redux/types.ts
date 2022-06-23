@@ -12,7 +12,10 @@ export type ToolConfig = {
 export enum BalanceEnum {
   iron = 'iron',
   sulf = 'sulf',
-  diamond = 'diamond'
+  diamond = 'diamond',
+  emerald = 'emerald',
+  ruby = 'ruby',
+  sapphire = 'sapphire'
 }
 
 export enum ExchangeTypeEnum {

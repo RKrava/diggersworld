@@ -68,7 +68,7 @@ export const calculateRepairCost = (template: TemplateType | undefined, selected
   if (!template || !selectedItem) {
     return
   }
-  let newRepairCost: BalanceType =
+  let newRepairCost: any =
     {
       sulf: (template.repair_cost.sulf / template.init_durability) * (template.init_durability - selectedItem.durability),
       iron: (template.repair_cost.iron / template.init_durability) * (template.init_durability - selectedItem.durability),

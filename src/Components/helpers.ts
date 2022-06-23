@@ -57,7 +57,10 @@ export const getBalanceTypeFromArray = (tokensNumber: Array<string>): BalanceTyp
   let balance = {
     iron: 0,
     sulf: 0,
-    diamond: 0
+    diamond: 0,
+    emerald: 0,
+    ruby: 0,
+    sapphire: 0
   }
 
   tokensNumber.forEach(tn => {
@@ -72,6 +75,15 @@ export const getBalanceTypeFromArray = (tokensNumber: Array<string>): BalanceTyp
         break
       case 'DWS':
         balance.sulf = tokenQuantity
+        break
+      case 'DWE':
+        balance.emerald = tokenQuantity
+        break
+      case 'DWR':
+        balance.ruby = tokenQuantity
+        break
+      case 'DWSP':
+        balance.sapphire = tokenQuantity
         break
       default:
         break
@@ -276,7 +288,10 @@ export const getAvailableToRepair = (stakedList: Array<InventoryItemType>,
     const testGameBalance: BalanceType = {
       ['sulf']: gameBalance.sulf - currentItemRepairCost.sulf,
       ['iron']: gameBalance.iron - currentItemRepairCost.iron,
-      ['diamond']: gameBalance.diamond - currentItemRepairCost.diamond
+      ['diamond']: gameBalance.diamond - currentItemRepairCost.diamond,
+      ['ruby']: gameBalance.ruby - currentItemRepairCost.ruby,
+      ['sapphire']: gameBalance.sapphire - currentItemRepairCost.sapphire,
+      ['emerald']: gameBalance.emerald - currentItemRepairCost.emerald
     }
     const isUserHaveEnoughTokens = isUserHaveTokens(currentItemRepairCost, testGameBalance)
     if (isUserHaveEnoughTokens) {

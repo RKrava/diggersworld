@@ -32,7 +32,10 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
   const [tokens, setTokens] = useState({
     sulf: 0,
     iron: 0,
-    diamond: 0
+    diamond: 0,
+    emerald: 0,
+    ruby: 0,
+    sapphire: 0
   })
   const [exchangeType, setExchangeType] = useState('deposit')
   const dispatch = useDispatch()
@@ -60,7 +63,10 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
       setTokens({
         sulf: 0,
         iron: 0,
-        diamond: 0
+        diamond: 0,
+        emerald: 0,
+        ruby: 0,
+        sapphire: 0
       })
     }
   }
@@ -84,7 +90,10 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
     setTokens({
       sulf: 0,
       iron: 0,
-      diamond: 0
+      diamond: 0,
+      emerald: 0,
+      ruby: 0,
+      sapphire: 0
     })
   }
 

@@ -201,6 +201,7 @@
 
 #exchange-second-background {
 	width: 75%;
+	height: 28vw;
 	position: absolute;
 	top: 19%;
 	left: 12.5%;
@@ -235,27 +236,42 @@
 	width: 12%;
 	position: absolute;
 	left: 43%;
-	top: 22%;
+	top: 21%;
 }
 
 .exchange-token-img {
 	position: absolute;
-	width: 8%;
+	width: 4.5%;
 }
 
 #sulfur-image {
 	top: 27%;
-	left: 16%;
+	left: 17%;
 }
 
 #iron-image {
-	top: 45.5%;
-	left: 16%;
+	top: 38.5%;
+	left: 17%;
 }
 
 #diamonds-image {
-	top: 62.5%;
-	left: 16%;
+	top: 48.5%;
+	left: 17%;
+}
+
+#emeralds-image {
+	top: 58.5%;
+	left: 17%;
+}
+
+#ruby-image {
+	top: 69.5%;
+	left: 17%;
+}
+
+#sapphire-image {
+	top: 79.5%;
+	left: 17%;
 }
 
 .exchange-token-name {
@@ -266,22 +282,37 @@
 }
 
 #sulfur-name {
-	top: 30.5%;
-	left: 25%;
+	top: 26.8%;
+	left: 24%;
 }
 
 #iron-name {
-	top: 47.5%;
-	left: 25%;
+	top: 37%;
+	left: 24%;
 }
 
 #diamonds-name {
-	top: 64.5%;
-	left: 25%;
+	top: 47.5%;
+	left: 24%;
+}
+
+#emeralds-name {
+	top: 58%;
+	left: 24%;
+}
+
+#ruby-name {
+	top: 68.5%;
+	left: 24%;
+}
+
+#sapphire-name {
+	top: 78.5%;
+	left: 24%;
 }
 
 .exchange-token-count {
-	font-size: 2.5vw;
+	font-size: 2.1vw;
 	position: absolute;
 	color: #ffffff;
 	width: 15%;
@@ -292,28 +323,43 @@
 }
 
 #sulfur-token-count {
-	top: 30.5%;
+	top: 28%;
 	left: 42%;
 }
 
 #iron-token-count {
-	top: 47.5%;
+	top: 38.5%;
 	left: 42%;
 }
 
 #diamonds-token-count {
-	top: 64.5%;
+	top: 48.5%;
+	left: 42%;
+}
+
+#emeralds-token-count {
+	top: 58.5%;
+	left: 42%;
+}
+
+#ruby-token-count {
+	top: 69.5%;
+	left: 42%;
+}
+
+#sapphire-token-count {
+	top: 79.5%;
 	left: 42%;
 }
 
 .exchange-token-input {
-	width: 18%;
-	height: 12%;
+	width: 13%;
+	height: 7%;
 	position: absolute;
 	text-align: center;
 	background-color: #FEDAA0;
 	caret-color: #000000;
-	font-size: 2.5vw;
+	font-size: 2.1vw;
 	color: #F5CE19;
 	border: none;
 	text-shadow: #402110 1px 1px 0,
@@ -323,18 +369,33 @@
 }
 
 #sulfur-token-input {
-	top: 29.5%;
-	left: 65%;
+	top: 28%;
+	left: 66%;
 }
 
 #iron-token-input {
-	top: 46.5%;
-	left: 65%;
+	top: 38.5%;
+	left: 66%;
 }
 
 #diamonds-token-input {
-	top: 63.5%;
-	left: 65%;
+	top: 49%;
+	left: 66%;
+}
+
+#emeralds-token-input {
+	top: 59.5%;
+	left: 66%;
+}
+
+#ruby-token-input {
+	top: 70%;
+	left: 66%;
+}
+
+#sapphire-token-input {
+	top: 80%;
+	left: 66%;
 }
 
 .exchange-token-input::-webkit-outer-spin-button,
@@ -348,33 +409,58 @@
 	width: 20%;
 	position: absolute;
 	left: 40%;
-	top: 79%;
+	top: 90%;
 	cursor: pointer;
 }
 
 #sulfur-background-icon {
 	position: absolute;
 	width: 70%;
-	height: 16%;
+	height: 10%;
 	left: 15%;
-	top: 27.5%;
+	top: 26.5%;
 }
 
 #iron-background-icon {
 	position: absolute;
 	width: 70%;
-	height: 16%;
+	height: 10%;
 	left: 15%;
-	top: 44.5%;
+	top: 37%;
 }
 
 #diamonds-background-icon {
 	position: absolute;
 	width: 70%;
-	height: 16%;
+	height: 10%;
 	left: 15%;
-	top: 62%;
+	top: 47.5%;
 }
+
+#emeralds-background-icon {
+	position: absolute;
+	width: 70%;
+	height: 10%;
+	left: 15%;
+	top: 58%;
+}
+
+#rubies-background-icon {
+	position: absolute;
+	width: 70%;
+	height: 10%;
+	left: 15%;
+	top: 68.5%;
+}
+
+#sapphires-background-icon {
+	position: absolute;
+	width: 70%;
+	height: 10%;
+	left: 15%;
+	top: 79%;
+}
+
 
 #exchange-fee-bg {
 	position: absolute;

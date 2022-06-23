@@ -46,7 +46,7 @@ export const updateGameBalanceThunk = (referralInviter?: string): AppThunk => as
     }
 
     const response = await BalanceApi.updateGameBalance(accountName)
-    console.log(response)
+
     const balanceArray = response.data.rows.length === 0
       ? ['0', '0', '0']
       : response.data.rows[0].balance
@@ -54,7 +54,7 @@ export const updateGameBalanceThunk = (referralInviter?: string): AppThunk => as
     if (response.data.rows.length === 0 && referralInviter) {
       dispatch(changeUserStatus({ isNew: true, referralInviter }))
     }
-
+    
     dispatch(setGameBalance({
       iron: parseFloat(balanceArray[1].slice(0, 6)),
       sulf: parseFloat(balanceArray[2].slice(0, 6)),

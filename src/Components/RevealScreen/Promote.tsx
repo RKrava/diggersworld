@@ -11,6 +11,12 @@ import pickToEpic from '../../img/reveal-screens/promote-pick-to-epic.png'
 import pickToLegendary from '../../img/reveal-screens/promote-pick-to-leg.png'
 import jackhammerToEpic from '../../img/reveal-screens/promote-hammer-to-epic.png'
 import jackhammerToLegendary from '../../img/reveal-screens/promote-hammer-to-leg.png'
+import emeraldToRare from '../../img/reveal-screens/promote-emerald-to-rare.png'
+import emeraldToEpic from '../../img/reveal-screens/promote-emerald-to-epic.png'
+import rubyToRare from '../../img/reveal-screens/promote-ruby-to-rare.png'
+import rubyToEpic from '../../img/reveal-screens/promote-ruby-to-epic.png'
+import sapphireToRare from '../../img/reveal-screens/promote-sapphire-to-rare.png'
+import sapphireToEpic from '../../img/reveal-screens/promote-sapphire-to-epic.png'
 
 const Promote = () => {
   const revealItem = useSelector((state: RootState) => state.user.revealItem)
@@ -35,11 +41,32 @@ const Promote = () => {
     }
   } as any
 
+  const drills = {
+    'emerald': {
+      'epic': emeraldToEpic,
+      'rare': emeraldToRare
+    },
+    'ruby': {
+      'epic': rubyToEpic,
+      'rare': rubyToRare
+    },
+    'sapphire': {
+      'epic': sapphireToEpic,
+      'rare': sapphireToRare
+    }
+  } as any
+
   const itemNextRarity = rarity[rarity.indexOf(template?.rarity || '') + 1]
 
   return (
     <>
-      <img id='reveal-screen-promote-img' srcSet={set[template?.template_name || ''][itemNextRarity]} alt='' />
+      {template?.template_name === 'drill' ? (
+        <img id='reveal-screen-promote-img' srcSet={drills[template?.type || ''][itemNextRarity] ?? null}
+             alt='' />
+      ) : (
+        <img id='reveal-screen-promote-img' srcSet={set[template?.template_name || ''][itemNextRarity] ?? null}
+             alt='' />
+      )}
     </>
   )
 }

@@ -166,7 +166,14 @@ const Craft: FC<CraftPropsType> = ({ active, setActive }) => {
             alt=''
           />
 
-          {templates.filter(item => item.rarity !== 'legendary').filter((item, index) => index >= currentStep && index < currentStep + 4).map((template, index) => {
+          {templates.filter(item => {
+            if (item.template_name === 'drill' && item.rarity === 'common') {
+              return true
+            }
+            if (item.template_name != 'drill') {
+              return item.rarity !== 'legendary';
+            }
+          }).filter((item, index) => index >= currentStep && index < currentStep + 4).map((template, index) => {
             const rightIndex = index + 1
 
             return (

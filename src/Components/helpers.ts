@@ -106,7 +106,7 @@ export const getBalanceTypeFromArray = (tokensNumber: Array<string>): BalanceTyp
       case 'DWR':
         balance.ruby = tokenQuantity
         break
-      case 'DWSP':
+      case 'WSP':
         balance.sapphire = tokenQuantity
         break
       default:

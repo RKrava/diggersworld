@@ -215,7 +215,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
               const key = Math.floor(Math.random() * 10000000)
               return (
                 <img
-                  key={`${item.nextMine} + ${item.id} + ${item.durability} + ${key}`}
+                  key={key}
                   src={getInventoryImg(item)}
                   onClick={() => setSelected(item.id)}
                   className={

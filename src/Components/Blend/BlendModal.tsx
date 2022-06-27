@@ -138,7 +138,7 @@ const BlendModal: FC<BlendPropsType> = ({ active, setActive }) => {
             setSelected={setSelected}
             items={unStakedList.filter(item => item.type !== 'member' && item.type !== 'pass').filter(item => {
               const template = templates.find(temp => temp.template_id == item.template_id)
-              return template?.rarity === 'common' || template?.rarity === 'rare'
+              return (template?.rarity === 'common' || template?.rarity === 'rare') && template.template_name !== 'drill'
             })}
             selectedItems={selectedUnStakedItems}
           />

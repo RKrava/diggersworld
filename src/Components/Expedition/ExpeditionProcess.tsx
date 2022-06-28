@@ -145,13 +145,13 @@ const ExpeditionProcess: FC<ExpeditionProcessType> = ({ expedition }) => {
       />
 
       <img
-        style={{ ...(expCounter < 2 && { pointerEvents: 'none' }) }}
+        style={{ ...((expCounter < 2 && (hours == 0 || minutes == 0 || seconds == 0)) && { pointerEvents: 'none' }) }}
         onClick={() => {
           dispatch(expeditionLuckThunk())
         }}
         className='controls-container-button'
         id='expedition-luck-btn'
-        src={expCounter >= 2 ? expeditionLuck : expeditionLuckDis}
+        src={(expCounter >= 2 && (hours == 0 || minutes == 0 || seconds == 0)) ? expeditionLuck : expeditionLuckDis}
         alt=''
       />
 

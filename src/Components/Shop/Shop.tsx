@@ -34,28 +34,32 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
   const [selectedChest, changeSelectedChest] = useState(0)
   const gameBalance = useSelector((state: RootState) => state.user.gameBalance)
   const dispatch = useDispatch()
-  const isUserHaveTokens = (price: string | number, fullPrice: { iron: number, sulf: number } | undefined) => {
+  const isUserHaveTokens = (price: string | number, fullPrice: { iron: number, sulf: number, diamond: number} | undefined) => {
     if (fullPrice) {
-      return gameBalance.iron >= fullPrice.iron && gameBalance.sulf >= fullPrice.sulf
+      return gameBalance.iron >= fullPrice.iron && gameBalance.sulf >= fullPrice.sulf && gameBalance.diamond > fullPrice.diamond
     }
     return gameBalance.diamond >= +price
   }
 
   const generateShopCost = () => {
     let currentRow = 0
+
     return Object.entries(ShopData[selectedChest].fullPrice as any).map((entry: any) => {
-      currentRow += 1
-      return (
-        <React.Fragment key={entry.toLocaleString()}>
-          <img id={`shop-details-token-${currentRow}`}
-               src={entry[0] === 'sulf' ? SulfPng :
-                 entry[0] === 'iron' ? IronPng : DiamondsPng}
-               alt='' />
-          <span id={`shop-details-tokens-count-${currentRow}`}>
+      if (entry[1] != 0) {
+        currentRow += 1
+
+        return (
+          <React.Fragment key={entry.toLocaleString()}>
+            <img id={`shop-details-token-${currentRow}`}
+                 src={entry[0] === 'sulf' ? SulfPng :
+                   entry[0] === 'iron' ? IronPng : DiamondsPng}
+                 alt='' />
+            <span id={`shop-details-tokens-count-${currentRow}`}>
             {entry[1]}
           </span>
-        </React.Fragment>
-      )
+          </React.Fragment>
+        )
+      }
     })
   }
 
@@ -95,7 +99,7 @@ const Shop: FC<ShopPropsType> = ({ active, setActive }) => {
                     <img className='shop-carousel-item-price-bar'
                          srcSet={isUserHaveTokens(item.price, item.fullPrice) ? priceBarImg : priceBarDisabledImg}
                          alt='' />
-                    <span className='shop-carousel-item-price-bar-name' style={item.cssId === 'small-bag' ? {left:'55%'} : {}}>
+                    <span className='shop-carousel-item-price-bar-name' style={(item.cssId === 'small-bag' || item.cssId === 'drill') ? {left:'55%'} : {}}>
                       {item.name}
                     </span>
                     {

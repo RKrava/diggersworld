@@ -30,16 +30,23 @@
 
 #shop-details-token-1 {
 	position: absolute;
-	width: 5%;
-	top: 20%;
-	left: 70%;
+	width: 3.5%;
+	top: 17%;
+	left: 78%;
 }
 
 #shop-details-token-2 {
 	position: absolute;
-	width: 5%;
-	top: 19%;
-	left: 80%;
+	width: 3.5%;
+	top: 24%;
+	left: 78%;
+}
+
+#shop-details-token-3 {
+	position: absolute;
+	width: 3.5%;
+	top: 20%;
+	left: 61%;
 }
 
 #shop-details-tokens-count {
@@ -55,18 +62,27 @@
 	position: absolute;
 	color: #ffffff;
 	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
-	font-size: 2vw;
-	top: 20.5%;
-	left: 75.5%;
+	font-size: 1.5vw;
+	top: 17%;
+	left: 81.5%;
 }
 
 #shop-details-tokens-count-2 {
 	position: absolute;
 	color: #ffffff;
 	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
-	font-size: 2vw;
+	font-size: 1.5vw;
+	top: 25%;
+	left: 81.5%;
+}
+
+#shop-details-tokens-count-3 {
+	position: absolute;
+	color: #ffffff;
+	text-shadow: #000000 1px 1px 0, #000000 -1px -1px 0, #000000 -1px 1px 0, #000000 1px -1px 0;
+	font-size: 1.5vw;
 	top: 20.5%;
-	left: 85.5%;
+	left: 65.5%;
 }
 
 #shop-details-table {
@@ -133,6 +149,11 @@
 .shop-details-chest-img#small-bag {
 	width: 19%;
 	top: 33%;
+}
+
+.shop-details-chest-img#drill {
+	width: 17%;
+	top: 35%;
 }
 
 .shop-details-chest-img#base {

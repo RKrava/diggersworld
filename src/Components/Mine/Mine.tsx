@@ -11,7 +11,7 @@ import {
   formatTime,
   getAvailableListToMine,
   getInventoryImg, getIsShowRepairAll,
-  getStringFromUpperCase
+  getStringFromUpperCase, getTokenImage, getTokenName
 } from '../helpers'
 
 import 'bootstrap/dist/css/bootstrap.min.css'
@@ -68,7 +68,7 @@ export const calculateRepairCost = (template: TemplateType | undefined, selected
   if (!template || !selectedItem) {
     return
   }
-  let newRepairCost: BalanceType =
+  let newRepairCost: any =
     {
       sulf: (template.repair_cost.sulf / template.init_durability) * (template.init_durability - selectedItem.durability),
       iron: (template.repair_cost.iron / template.init_durability) * (template.init_durability - selectedItem.durability),
@@ -215,7 +215,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
               const key = Math.floor(Math.random() * 10000000)
               return (
                 <img
-                  key={`${item.nextMine} + ${item.id} + ${item.durability} + ${key}`}
+                  key={key}
                   src={getInventoryImg(item)}
                   onClick={() => setSelected(item.id)}
                   className={
@@ -223,6 +223,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                       ? 'carousel__img--item active'
                       : 'carousel__img--item'
                   }
+                  alt=''
                 />
               )
             })}
@@ -294,8 +295,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
             Type
           </span>
           <span id='mine-text-type-description' className='mine-text-description'>
-           {templates.find(t => t.template_id == selectedItem?.template_id)?.type === 'sulf' ? 'Sulfur' :
-             templates.find(t => t.template_id == selectedItem?.template_id)?.type === 'iron' ? 'Iron' : 'Diamond'}
+           {getTokenName(templates.find(t => t.template_id == selectedItem?.template_id)?.type || '')}
           </span>
           <img id='mine-type-divider' className='mine-text-divider' src={textDividerImg} alt='' />
 
@@ -306,8 +306,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
             {getRewards(templates.find(t => t.template_id == selectedItem?.template_id)?.rewards, discounts.mine)}
           </span>
           <img id={`mine-rewards-token`}
-               src={templates.find(t => t.template_id == selectedItem?.template_id)?.type === 'sulf' ?
-                 SulfPng : templates.find(t => t.template_id == selectedItem?.template_id)?.type === 'iron' ? IronPng : DiamondsPng}
+               src={getTokenImage(templates.find(t => t.template_id == selectedItem?.template_id)?.type || '')}
                alt='' />
 
           <img id='mine-btn-safe'
@@ -349,6 +348,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                 className='mine-buttons'
                 id='mine-btn-repair'
                 onClick={() => dispatch(repairThunk(selectedItem as InventoryItemType))}
+                alt=''
               />
             ) : (
               <img
@@ -356,6 +356,7 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
                 srcSet={repairDisabledBtnImg}
                 className='mine-buttons'
                 id='mine-btn-repair'
+                alt=''
               />
             )}
         </div>

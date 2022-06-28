@@ -8,6 +8,15 @@ import craftHammerR from '../img/craft/hammer_rare.png'
 import craftPickC from '../img/craft/pick_common.png'
 import craftPickE from '../img/craft/pick_epic.png'
 import craftPickR from '../img/craft/pick_rare.png'
+import craftEmeraldC from '../img/craft/common_emerald.png'
+import craftEmeraldR from '../img/craft/rare_emerald.png'
+import craftEmeraldE from '../img/craft/epic_emerald.png'
+import craftRubyC from '../img/craft/common_ruby.png'
+import craftRubyR from '../img/craft/rare_ruby.png'
+import craftRubyE from '../img/craft/epic_ruby.png'
+import craftSapphireC from '../img/craft/common_sapphire.png'
+import craftSapphireR from '../img/craft/rare_sapphire.png'
+import craftSapphireE from '../img/craft/epic_sapphire.png'
 import inventoryBombC from '../img/inventory/bomb_common.png'
 import inventoryBombR from '../img/inventory/bomb_rare.png'
 import inventoryBombE from '../img/inventory/bomb_epic.png'
@@ -20,6 +29,15 @@ import inventoryHammerR from '../img/inventory/hammer_rare.png'
 import inventoryHammerE from '../img/inventory/hammer_epic.png'
 import inventoryHammerL from '../img/inventory/hammer_leg.png'
 import inventoryTrolley from '../img/inventory/trolley.png'
+import inventoryEmeraldC from '../img/inventory/common_emerald.png'
+import inventoryRubyC from '../img/inventory/common_ruby.png'
+import inventorySapphireC from '../img/inventory/common_sapphire.png'
+import inventoryEmeraldR from '../img/inventory/rare_emerald.png'
+import inventoryRubyR from '../img/inventory/rare_ruby.png'
+import inventorySapphireR from '../img/inventory/rare_sapphire.png'
+import inventoryEmeraldE from '../img/inventory/epic_emerald.png'
+import inventoryRubyE from '../img/inventory/epic_ruby.png'
+import inventorySapphireE from '../img/inventory/epic_sapphire.png'
 import passImg from '../img/inventory/pass.png'
 import membershipStone from '../img/member_stone.png'
 import membershipGold from '../img/member_gold.png'
@@ -36,6 +54,12 @@ import mine3Img from '../img/bonuses/mine-3day.png'
 import mine7Img from '../img/bonuses/mine-7days.png'
 import slot1Img from '../img/bonuses/slot_1.png'
 import slotWoodImg from '../img/bonuses/slot-wood.png'
+import SulfPng from '../img/sulf.png'
+import IronPng from '../img/iron.png'
+import EmeraldsPng from '../img/esme.png'
+import RubiesPng from '../img/rub.png'
+import SapphiresPng from '../img/sap.png'
+import DiamondsPng from '../img/diamonds.png'
 
 export const riskyDangerousEnumDescription: { [key: string]: string } = {
   'BURN': 'Something goes wrong, tool is burned.',
@@ -57,7 +81,10 @@ export const getBalanceTypeFromArray = (tokensNumber: Array<string>): BalanceTyp
   let balance = {
     iron: 0,
     sulf: 0,
-    diamond: 0
+    diamond: 0,
+    emerald: 0,
+    ruby: 0,
+    sapphire: 0
   }
 
   tokensNumber.forEach(tn => {
@@ -72,6 +99,15 @@ export const getBalanceTypeFromArray = (tokensNumber: Array<string>): BalanceTyp
         break
       case 'DWS':
         balance.sulf = tokenQuantity
+        break
+      case 'DWE':
+        balance.emerald = tokenQuantity
+        break
+      case 'DWR':
+        balance.ruby = tokenQuantity
+        break
+      case 'WSP':
+        balance.sapphire = tokenQuantity
         break
       default:
         break
@@ -193,6 +229,24 @@ export const getInventoryImg = (item: InventoryItemType) => {
       return membershipGold
     case data.membershipRuby:
       return membershipRuby
+    case data.inventoryEmeraldC:
+      return inventoryEmeraldC
+    case data.inventoryEmeraldR:
+      return inventoryEmeraldR
+    case data.inventoryEmeraldE:
+      return inventoryEmeraldE
+    case data.inventoryRubyC:
+      return inventoryRubyC
+    case data.inventoryRubyR:
+      return inventoryRubyR
+    case data.inventoryRubyE:
+      return inventoryRubyE
+    case data.inventorySapphireC:
+      return inventorySapphireC
+    case data.inventorySapphireR:
+      return inventorySapphireR
+    case data.inventorySapphireE:
+      return inventorySapphireE
     case data.pass:
       return passImg
   }
@@ -217,6 +271,24 @@ export const getCraftImages = (template: TemplateType) => {
       return craftBombE
     case data.craftBombR:
       return craftBombR
+    case data.craftSapphireC:
+      return craftSapphireC
+    case data.craftSapphireR:
+      return craftSapphireR
+    case data.craftSapphireE:
+      return craftSapphireE
+    case data.craftRubyC:
+      return craftRubyC
+    case data.craftRubyR:
+      return craftRubyR
+    case data.craftRubyE:
+      return craftRubyE
+    case data.craftEmeraldC:
+      return craftEmeraldC
+    case data.craftEmeraldR:
+      return craftEmeraldR
+    case data.craftEmeraldE:
+      return craftEmeraldE
   }
 }
 
@@ -276,7 +348,10 @@ export const getAvailableToRepair = (stakedList: Array<InventoryItemType>,
     const testGameBalance: BalanceType = {
       ['sulf']: gameBalance.sulf - currentItemRepairCost.sulf,
       ['iron']: gameBalance.iron - currentItemRepairCost.iron,
-      ['diamond']: gameBalance.diamond - currentItemRepairCost.diamond
+      ['diamond']: gameBalance.diamond - currentItemRepairCost.diamond,
+      ['ruby']: gameBalance.ruby - currentItemRepairCost.ruby,
+      ['sapphire']: gameBalance.sapphire - currentItemRepairCost.sapphire,
+      ['emerald']: gameBalance.emerald - currentItemRepairCost.emerald
     }
     const isUserHaveEnoughTokens = isUserHaveTokens(currentItemRepairCost, testGameBalance)
     if (isUserHaveEnoughTokens) {
@@ -303,4 +378,32 @@ export const getIsShowRepairAll = (stakedList: Array<InventoryItemType>,
 
     return item.durability < (template?.init_durability || 0) && isUserHaveEnoughTokens
   })
+}
+
+// type: sulf/iron/emerald/ruby/sapphire
+export const getTokenImage = (type: string) => {
+  return type === 'sulf' ? SulfPng :
+    type === 'iron' ? IronPng :
+      type === 'emerald' ? EmeraldsPng :
+        type === 'ruby' ? RubiesPng :
+          type === 'sapphire' ? SapphiresPng : DiamondsPng
+}
+
+export const getTokenName = (type: string) => {
+  switch (type) {
+    case 'sulf':
+      return 'Sulfur'
+    case 'iron':
+      return 'Sulfur'
+    case 'diamond':
+      return 'Diamond'
+    case 'emerald':
+      return 'Emerald'
+    case 'ruby':
+      return 'Ruby'
+    case 'sapphire':
+      return 'Sapphire'
+    default:
+      return 'Unknown'
+  }
 }

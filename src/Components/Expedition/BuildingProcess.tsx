@@ -28,7 +28,10 @@ const BuildingProcess: FC<{ hours: number, minutes: number, seconds: number, bui
   const buildCost = {
     diamond: 75,
     iron: 50,
-    sulf: 50
+    sulf: 50,
+    emerald: 0,
+    ruby: 0,
+    sapphire: 0
   }
 
   const isUserHaveTokens = (balance: BalanceType) => {

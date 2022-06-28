@@ -9,6 +9,9 @@ import sulfImg from '../../img/sulf.png'
 import ironImg from '../../img/iron.png'
 import diamondImg from '../../img/diamonds.png'
 import { MineEnum } from '../../redux/user/userSlice'
+import SapphiresPng from '../../img/sap.png'
+import RubiesPng from '../../img/rub.png'
+import EmeraldsPng from '../../img/esme.png'
 
 type ReceiveType = {
   multiplier?: number
@@ -23,7 +26,10 @@ const Receive = ({ multiplier }: ReceiveType) => {
   const set = {
     'sulf': sulfImg,
     'iron': ironImg,
-    'diamond': diamondImg
+    'diamond': diamondImg,
+    'sapphire': SapphiresPng,
+    'ruby': RubiesPng,
+    'emerald': EmeraldsPng
   } as any
 
   const setNum = {

@@ -12,7 +12,7 @@ export const createStringWithImg = (balance: BalanceType | undefined) => {
       if (entry[1] != 0) {
         currentRow += 1
         return (
-          <>
+          <React.Fragment key={entry.toLocaleString()}>
             <img
               id={`mine-repair-cost-token-${currentRow}`}
               src={entry[0] === 'sulf' ? SulfPng :
@@ -22,7 +22,7 @@ export const createStringWithImg = (balance: BalanceType | undefined) => {
               id={`mine-repair-cost-token-count-${currentRow}`}>
               {entry[1]}
              </span>
-          </>
+          </React.Fragment>
         )
       }
       return null

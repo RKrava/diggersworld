@@ -63,12 +63,31 @@ export const ShopData = [
     cssId: 'small-bag',
     fullPrice: {
       iron: 35,
-      sulf: 35
+      sulf: 35,
+      diamond: 0
     },
     rarityTool: [
       { type: 'Coal', percent: 100 }
     ],
     templateId: data['buy-template-id-small-bag'],
     description: 'Needed to push the trolley'
+  },
+  {
+    img: locketChestImg,
+    name: 'Drill chest',
+    price: 35,
+    cssId: 'drill',
+    fullPrice: {
+      iron: 30000,
+      sulf: 30000,
+      diamond: 45000
+    },
+    rarityTool: [
+      { type: 'Emerald drill', percent: 33.3 },
+      { type: 'Saphire drill', percent: 33.3 },
+      { type: 'Ruby drill', percent: 33.3 }
+    ],
+    templateId: 0,
+    description: 'Contains one common tool'
   }
 ]

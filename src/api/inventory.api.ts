@@ -180,252 +180,252 @@ export const InventoryApi = {
     return stakedList
   },
   getUnStakedList: async (owner: string) => {
-    // const assets = await api.getAssets({
-    //   owner: owner,
-    //   collection_name: data.collection_name,
-    //   schema_name: 'tools'
-    // })
-    //
-    // const memberships = await api.getAssets({
-    //   owner: owner,
-    //   collection_name: data.collection_name,
-    //   schema_name: 'membership'
-    // })
-    //
-    // const passes = await api.getAssets({
-    //   owner: owner,
-    //   collection_name: data.collection_name,
-    //   schema_name: 'pass'
-    // })
-    //
-    // const trolleys = await api.getAssets({
-    //   owner: owner,
-    //   collection_name: data.collection_name,
-    //   schema_name: 'trolley'
-    // })
-    //
-    // const scrolls = await api.getAssets({
-    //   owner: owner,
-    //   collection_name: data.collection_name,
-    //   schema_name: 'scrolls'
-    // })
-    //
-    // const bags = await api.getAssets({
-    //   owner: owner,
-    //   collection_name: data.collection_name,
-    //   schema_name: 'bags'
-    // })
-    //
-    // let unstakedList = assets.map((asset) => {
-    //   return {
-    //     id: asset.asset_id,
-    //     imgLink: data.baseImgLink + asset.data.img,
-    //     selected: false,
-    //     template_id: asset.template?.template_id as string,
-    //     type: 'tools'
-    //   }
-    // })
-    //
-    // memberships.map((membership) => {
-    //   unstakedList.push({
-    //     id: membership.asset_id,
-    //     imgLink: data.baseImgLink + membership.data.img,
-    //     selected: false,
-    //     template_id: membership.template?.template_id as string,
-    //     type: 'member'
-    //   })
-    // })
-    //
-    // passes.map((pass) => {
-    //   unstakedList.push({
-    //     id: pass.asset_id,
-    //     imgLink: data.baseImgLink + pass.data.img,
-    //     selected: false,
-    //     template_id: pass.template?.template_id as string,
-    //     type: 'pass'
-    //   })
-    // })
-    //
-    // trolleys.map((trolley) => {
-    //   unstakedList.push({
-    //     id: trolley.asset_id,
-    //     imgLink: data.baseImgLink + trolley.data.img,
-    //     selected: false,
-    //     template_id: trolley.template?.template_id as string,
-    //     type: 'trolley'
-    //   })
-    // })
-    //
-    // scrolls.map((scroll) => {
-    //   unstakedList.push({
-    //     id: scroll.asset_id,
-    //     imgLink: data.baseImgLink + scroll.data.img,
-    //     selected: false,
-    //     template_id: scroll.template?.template_id as string,
-    //     type: 'scroll'
-    //   })
-    // })
-    //
-    // bags.map((scroll) => {
-    //   unstakedList.push({
-    //     id: scroll.asset_id,
-    //     imgLink: data.baseImgLink + scroll.data.img,
-    //     selected: false,
-    //     template_id: scroll.template?.template_id as string,
-    //     type: 'bag'
-    //   })
-    // })
-    //
-    // unstakedList.sort((a, b) => {
-    //   return a.template_id === b.template_id ? 0 :
-    //     a.template_id > b.template_id ? 1 : -1
-    // })
-
-    const rpcResponse = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
-      'code': 'atomicassets',
-      'table': 'assets',
-      'scope': owner,
-      'json': true,
-      'index_position': '1',
-      'key_type': '',
-      'encode_type': '',
-      'lower_bound': '',
-      'upper_bound': '',
-      'limit': 10000,
-      'reverse': false,
-      'show_payer': false
+    const assets = await api.getAssets({
+      owner: owner,
+      collection_name: data.collection_name,
+      schema_name: 'tools'
     })
-    let rpcResponse2 = { data: { rows: [], next_key: '' } }
-    if (rpcResponse.data['next_key']) {
-      rpcResponse2 = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
-        'code': 'atomicassets',
-        'table': 'assets',
-        'scope': owner,
-        'json': true,
-        'index_position': '1',
-        'key_type': '',
-        'encode_type': '',
-        'lower_bound': rpcResponse.data['next_key'],
-        'upper_bound': '',
-        'limit': 10000,
-        'reverse': false,
-        'show_payer': false
-      })
-    }
-    let rpcResponse3 = { data: { rows: [], next_key: '' } }
-    if (rpcResponse2.data['next_key']) {
-      rpcResponse3 = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
-        'code': 'atomicassets',
-        'table': 'assets',
-        'scope': owner,
-        'json': true,
-        'index_position': '1',
-        'key_type': '',
-        'encode_type': '',
-        'lower_bound': rpcResponse2.data['next_key'],
-        'upper_bound': '',
-        'limit': 10000,
-        'reverse': false,
-        'show_payer': false
-      })
-    }
-    let rpcResponse4 = { data: { rows: [] } }
-    if (rpcResponse3.data['next_key']) {
-      rpcResponse4 = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
-        'code': 'atomicassets',
-        'table': 'assets',
-        'scope': owner,
-        'json': true,
-        'index_position': '1',
-        'key_type': '',
-        'encode_type': '',
-        'lower_bound': rpcResponse2.data['next_key'],
-        'upper_bound': '',
-        'limit': 10000,
-        'reverse': false,
-        'show_payer': false
-      })
-    }
-    const mainArray = [...rpcResponse.data.rows, ...rpcResponse2.data.rows, ...rpcResponse3.data.rows, ...rpcResponse4.data.rows]
 
-    const rpcData = mainArray.filter((item: any) => item['collection_name'] === data.collection_name)
+    const memberships = await api.getAssets({
+      owner: owner,
+      collection_name: data.collection_name,
+      schema_name: 'membership'
+    })
 
-    const assets = rpcData.filter((item: any) => item['schema_name'] === 'tools')
+    const passes = await api.getAssets({
+      owner: owner,
+      collection_name: data.collection_name,
+      schema_name: 'pass'
+    })
 
-    const memberships = rpcData.filter((item: any) => item['schema_name'] === 'membership')
+    const trolleys = await api.getAssets({
+      owner: owner,
+      collection_name: data.collection_name,
+      schema_name: 'trolley'
+    })
 
-    const passes = rpcData.filter((item: any) => item['schema_name'] === 'pass')
+    const scrolls = await api.getAssets({
+      owner: owner,
+      collection_name: data.collection_name,
+      schema_name: 'scrolls'
+    })
 
-    const trolleys = rpcData.filter((item: any) => item['schema_name'] === 'trolley')
+    const bags = await api.getAssets({
+      owner: owner,
+      collection_name: data.collection_name,
+      schema_name: 'bags'
+    })
 
-    const scrolls = rpcData.filter((item: any) => item['schema_name'] === 'scrolls')
-
-    const bags = rpcData.filter((item: any) => item['schema_name'] === 'bags')
-
-    let unstakedList = assets.map((asset: any) => {
+    let unstakedList = assets.map((asset) => {
       return {
         id: asset.asset_id,
-        imgLink: '',
+        imgLink: data.baseImgLink + asset.data.img,
         selected: false,
-        template_id: asset.template_id as string,
+        template_id: asset.template?.template_id as string,
         type: 'tools'
       }
     })
 
-    memberships.map((membership: any) => {
+    memberships.map((membership) => {
       unstakedList.push({
         id: membership.asset_id,
-        imgLink: '',
+        imgLink: data.baseImgLink + membership.data.img,
         selected: false,
-        template_id: membership.template_id as string,
+        template_id: membership.template?.template_id as string,
         type: 'member'
       })
     })
 
-    passes.map((pass: any) => {
+    passes.map((pass) => {
       unstakedList.push({
         id: pass.asset_id,
-        imgLink: '',
+        imgLink: data.baseImgLink + pass.data.img,
         selected: false,
-        template_id: pass.template_id as string,
+        template_id: pass.template?.template_id as string,
         type: 'pass'
       })
     })
 
-    trolleys.map((trolley: any) => {
+    trolleys.map((trolley) => {
       unstakedList.push({
         id: trolley.asset_id,
-        imgLink: '',
+        imgLink: data.baseImgLink + trolley.data.img,
         selected: false,
-        template_id: trolley.template_id as string,
+        template_id: trolley.template?.template_id as string,
         type: 'trolley'
       })
     })
 
-    scrolls.map((scroll: any) => {
+    scrolls.map((scroll) => {
       unstakedList.push({
         id: scroll.asset_id,
-        imgLink: '',
+        imgLink: data.baseImgLink + scroll.data.img,
         selected: false,
-        template_id: scroll.template_id as string,
+        template_id: scroll.template?.template_id as string,
         type: 'scroll'
       })
     })
 
-    bags.map((scroll: any) => {
+    bags.map((scroll) => {
       unstakedList.push({
         id: scroll.asset_id,
-        imgLink: '',
+        imgLink: data.baseImgLink + scroll.data.img,
         selected: false,
-        template_id: scroll.template_id as string,
+        template_id: scroll.template?.template_id as string,
         type: 'bag'
       })
     })
 
-    unstakedList.sort((a: any, b: any) => {
+    unstakedList.sort((a, b) => {
       return a.template_id === b.template_id ? 0 :
         a.template_id > b.template_id ? 1 : -1
     })
+
+    // const rpcResponse = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    //   'code': 'atomicassets',
+    //   'table': 'assets',
+    //   'scope': owner,
+    //   'json': true,
+    //   'index_position': '1',
+    //   'key_type': '',
+    //   'encode_type': '',
+    //   'lower_bound': '',
+    //   'upper_bound': '',
+    //   'limit': 10000,
+    //   'reverse': false,
+    //   'show_payer': false
+    // })
+    // let rpcResponse2 = { data: { rows: [], next_key: '' } }
+    // if (rpcResponse.data['next_key']) {
+    //   rpcResponse2 = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    //     'code': 'atomicassets',
+    //     'table': 'assets',
+    //     'scope': owner,
+    //     'json': true,
+    //     'index_position': '1',
+    //     'key_type': '',
+    //     'encode_type': '',
+    //     'lower_bound': rpcResponse.data['next_key'],
+    //     'upper_bound': '',
+    //     'limit': 10000,
+    //     'reverse': false,
+    //     'show_payer': false
+    //   })
+    // }
+    // let rpcResponse3 = { data: { rows: [], next_key: '' } }
+    // if (rpcResponse2.data['next_key']) {
+    //   rpcResponse3 = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    //     'code': 'atomicassets',
+    //     'table': 'assets',
+    //     'scope': owner,
+    //     'json': true,
+    //     'index_position': '1',
+    //     'key_type': '',
+    //     'encode_type': '',
+    //     'lower_bound': rpcResponse2.data['next_key'],
+    //     'upper_bound': '',
+    //     'limit': 10000,
+    //     'reverse': false,
+    //     'show_payer': false
+    //   })
+    // }
+    // let rpcResponse4 = { data: { rows: [] } }
+    // if (rpcResponse3.data['next_key']) {
+    //   rpcResponse4 = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    //     'code': 'atomicassets',
+    //     'table': 'assets',
+    //     'scope': owner,
+    //     'json': true,
+    //     'index_position': '1',
+    //     'key_type': '',
+    //     'encode_type': '',
+    //     'lower_bound': rpcResponse2.data['next_key'],
+    //     'upper_bound': '',
+    //     'limit': 10000,
+    //     'reverse': false,
+    //     'show_payer': false
+    //   })
+    // }
+    // const mainArray = [...rpcResponse.data.rows, ...rpcResponse2.data.rows, ...rpcResponse3.data.rows, ...rpcResponse4.data.rows]
+    //
+    // const rpcData = mainArray.filter((item: any) => item['collection_name'] === data.collection_name)
+    //
+    // const assets = rpcData.filter((item: any) => item['schema_name'] === 'tools')
+    //
+    // const memberships = rpcData.filter((item: any) => item['schema_name'] === 'membership')
+    //
+    // const passes = rpcData.filter((item: any) => item['schema_name'] === 'pass')
+    //
+    // const trolleys = rpcData.filter((item: any) => item['schema_name'] === 'trolley')
+    //
+    // const scrolls = rpcData.filter((item: any) => item['schema_name'] === 'scrolls')
+    //
+    // const bags = rpcData.filter((item: any) => item['schema_name'] === 'bags')
+    //
+    // let unstakedList = assets.map((asset: any) => {
+    //   return {
+    //     id: asset.asset_id,
+    //     imgLink: '',
+    //     selected: false,
+    //     template_id: asset.template_id as string,
+    //     type: 'tools'
+    //   }
+    // })
+    //
+    // memberships.map((membership: any) => {
+    //   unstakedList.push({
+    //     id: membership.asset_id,
+    //     imgLink: '',
+    //     selected: false,
+    //     template_id: membership.template_id as string,
+    //     type: 'member'
+    //   })
+    // })
+    //
+    // passes.map((pass: any) => {
+    //   unstakedList.push({
+    //     id: pass.asset_id,
+    //     imgLink: '',
+    //     selected: false,
+    //     template_id: pass.template_id as string,
+    //     type: 'pass'
+    //   })
+    // })
+    //
+    // trolleys.map((trolley: any) => {
+    //   unstakedList.push({
+    //     id: trolley.asset_id,
+    //     imgLink: '',
+    //     selected: false,
+    //     template_id: trolley.template_id as string,
+    //     type: 'trolley'
+    //   })
+    // })
+    //
+    // scrolls.map((scroll: any) => {
+    //   unstakedList.push({
+    //     id: scroll.asset_id,
+    //     imgLink: '',
+    //     selected: false,
+    //     template_id: scroll.template_id as string,
+    //     type: 'scroll'
+    //   })
+    // })
+    //
+    // bags.map((scroll: any) => {
+    //   unstakedList.push({
+    //     id: scroll.asset_id,
+    //     imgLink: '',
+    //     selected: false,
+    //     template_id: scroll.template_id as string,
+    //     type: 'bag'
+    //   })
+    // })
+    //
+    // unstakedList.sort((a: any, b: any) => {
+    //   return a.template_id === b.template_id ? 0 :
+    //     a.template_id > b.template_id ? 1 : -1
+    // })
 
     return unstakedList as Array<{ id: string, imgLink: string, selected: boolean, template_id: string }>
   }

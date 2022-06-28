@@ -29,7 +29,7 @@ const RevealScreen = () => {
   }, [riskyDangerousData.result])
   const discounts = useSelector((state: RootState) => state.user.discounts)
 
-  let resultKey = Object.keys(riskyDangerousEnumDescription).find(key => riskyDangerousEnumDescription[key] === myResultText) || ''
+  let resultKey = Object.keys(riskyDangerousEnumDescription).find(key => riskyDangerousEnumDescription[key] === myResultText) || 'UPGRADE'
   let componentToShow = <></>
 
   switch (resultKey) {

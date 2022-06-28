@@ -30,7 +30,7 @@ const BlendUpgrade = () => {
   } as any
 
   const itemNextRarity = rarity[rarity.indexOf(template?.rarity || '') + 1]
-  debugger
+  
   return (
     <>
       <img id='blend-screen-promote-img' srcSet={set[template?.template_name || ''][itemNextRarity]} alt='' />

@@ -14,6 +14,7 @@ const InventoryItem: FC<InventoryItemPropsType> = ({ item, setSelected, type, se
   return (
 
     <div
+      key={`inventory ${item.id}`}
       className={
         item.id === selectedItem?.id ? 'inventory-item selected' : 'inventory-item'
       }

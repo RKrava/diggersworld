@@ -11,6 +11,9 @@ import diamondImg from '../../img/diamonds.png'
 import { MineEnum } from '../../redux/user/userSlice'
 import breakImg from '../../img/reveal-screens/break.png'
 import arrowImg from '../../img/reveal-screens/arrow.png'
+import SapphiresPng from '../../img/sap.png'
+import RubiesPng from '../../img/rub.png'
+import EmeraldsPng from '../../img/esme.png'
 
 const ReceiveBreak = () => {
   const revealItem = useSelector((state: RootState) => state.user.revealItem)
@@ -21,7 +24,10 @@ const ReceiveBreak = () => {
   const set = {
     'sulf': sulfImg,
     'iron': ironImg,
-    'diamond': diamondImg
+    'diamond': diamondImg,
+    'sapphire': SapphiresPng,
+    'ruby': RubiesPng,
+    'emerald': EmeraldsPng
   } as any
 
   const setNum = {

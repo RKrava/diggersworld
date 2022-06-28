@@ -22,6 +22,9 @@ import feeBgImg from '../../img/exchange/fee-bg.png'
 import feeTextImg from '../../img/exchange/fee.png'
 import ropeImg from '../../img/exchange/rope.png'
 import data from '../../data.json'
+import EmeraldsPng from '../../img/esme.png'
+import RubiesPng from '../../img/rub.png'
+import SapphiresPng from '../../img/sap.png'
 
 type ExchangePropsType = {
   active: boolean
@@ -32,7 +35,10 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
   const [tokens, setTokens] = useState({
     sulf: 0,
     iron: 0,
-    diamond: 0
+    diamond: 0,
+    emerald: 0,
+    ruby: 0,
+    sapphire: 0
   })
   const [exchangeType, setExchangeType] = useState('deposit')
   const dispatch = useDispatch()
@@ -60,7 +66,10 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
       setTokens({
         sulf: 0,
         iron: 0,
-        diamond: 0
+        diamond: 0,
+        emerald: 0,
+        ruby: 0,
+        sapphire: 0
       })
     }
   }
@@ -84,7 +93,10 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
     setTokens({
       sulf: 0,
       iron: 0,
-      diamond: 0
+      diamond: 0,
+      emerald: 0,
+      ruby: 0,
+      sapphire: 0
     })
   }
 
@@ -136,75 +148,149 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
                    : ''
                } />
           <img id='available-text' src={availableTextImg} alt='' />
-          <img id='sulfur-background-icon' src={exchangeBackForTokenImg} alt='' />
 
-          <div id='sulfur-block'>
-            <a target='_blank' href='https://wax.alcor.exchange/trade/DWS-diggerstoken_WAX-eosio.token'
-               rel='noreferrer'>
-              <img id='sulfur-image' className='exchange-token-img' src={SulfPng} alt='' />
-              <span id='sulfur-name' className='exchange-token-name'>
+          <div>
+            <img id='sulfur-background-icon' src={exchangeBackForTokenImg} alt='' />
+
+            <div id='sulfur-block'>
+              <a target='_blank' href='https://wax.alcor.exchange/trade/DWS-diggerstoken_WAX-eosio.token'
+                 rel='noreferrer'>
+                <img id='sulfur-image' className='exchange-token-img' src={SulfPng} alt='' />
+                <span id='sulfur-name' className='exchange-token-name'>
               Sulfur:
             </span>
-            </a>
+              </a>
 
-            <span id='sulfur-token-count' className='exchange-token-count'>
+              <span id='sulfur-token-count' className='exchange-token-count'>
               {exchangeFormToken(ExchangeTypeEnum.deposit, BalanceEnum.sulf)}
             </span>
-            <input
-              id='sulfur-token-input'
-              className='exchange-token-input'
-              type='number'
-              name={BalanceEnum.sulf}
-              value={tokens.sulf}
-              onChange={tokenHandleChange}
-            />
-          </div>
+              <input
+                id='sulfur-token-input'
+                className='exchange-token-input'
+                type='number'
+                name={BalanceEnum.sulf}
+                value={tokens.sulf}
+                onChange={tokenHandleChange}
+              />
+            </div>
 
-          <img id='iron-background-icon' src={exchangeBackForTokenImg} alt='' />
-          <div>
-            <a target='_blank' href='https://wax.alcor.exchange/trade/DWI-diggerstoken_WAX-eosio.token'
-               rel='noreferrer'>
-              <img id='iron-image' className='exchange-token-img' src={IronPng} alt='' />
-              <span id='iron-name' className='exchange-token-name'>
+            <img id='iron-background-icon' src={exchangeBackForTokenImg} alt='' />
+            <div>
+              <a target='_blank' href='https://wax.alcor.exchange/trade/DWI-diggerstoken_WAX-eosio.token'
+                 rel='noreferrer'>
+                <img id='iron-image' className='exchange-token-img' src={IronPng} alt='' />
+                <span id='iron-name' className='exchange-token-name'>
               Iron:
             </span>
-            </a>
+              </a>
 
-            <span id='iron-token-count' className='exchange-token-count'>
+              <span id='iron-token-count' className='exchange-token-count'>
               {exchangeFormToken(ExchangeTypeEnum.deposit, BalanceEnum.iron)}
             </span>
-            <input
-              id='iron-token-input'
-              className='exchange-token-input'
-              type='number'
-              name={BalanceEnum.iron}
-              value={tokens.iron}
-              onChange={tokenHandleChange}
-            />
-          </div>
+              <input
+                id='iron-token-input'
+                className='exchange-token-input'
+                type='number'
+                name={BalanceEnum.iron}
+                value={tokens.iron}
+                onChange={tokenHandleChange}
+              />
+            </div>
 
-          <img id='diamonds-background-icon' src={exchangeBackForTokenImg} alt='' />
-          <div>
-            <a target='_blank' href='https://wax.alcor.exchange/trade/DWD-diggerstoken_WAX-eosio.token'
-               rel='noreferrer'>
-              <img id='diamonds-image' className='exchange-token-img' src={DiamondsPng} alt='' />
-              <span id='diamonds-name' className='exchange-token-name'>
+            <img id='diamonds-background-icon' src={exchangeBackForTokenImg} alt='' />
+            <div>
+              <a target='_blank' href='https://wax.alcor.exchange/trade/DWD-diggerstoken_WAX-eosio.token'
+                 rel='noreferrer'>
+                <img id='diamonds-image' className='exchange-token-img' src={DiamondsPng} alt='' />
+                <span id='diamonds-name' className='exchange-token-name'>
               Diamonds:
             </span>
-            </a>
+              </a>
 
-            <span id='diamonds-token-count' className='exchange-token-count'>
+              <span id='diamonds-token-count' className='exchange-token-count'>
               {exchangeFormToken(ExchangeTypeEnum.deposit, BalanceEnum.diamond)}
             </span>
-            <input
-              id='diamonds-token-input'
-              className='exchange-token-input'
-              type='number'
-              name={BalanceEnum.diamond}
-              value={tokens.diamond}
-              onChange={tokenHandleChange}
-            />
+              <input
+                id='diamonds-token-input'
+                className='exchange-token-input'
+                type='number'
+                name={BalanceEnum.diamond}
+                value={tokens.diamond}
+                onChange={tokenHandleChange}
+              />
+            </div>
+
+            <img id='emeralds-background-icon' src={exchangeBackForTokenImg} alt='' />
+            <div>
+              <a target='_blank' href='https://wax.alcor.exchange/trade/DWD-diggerstoken_WAX-eosio.token'
+                 rel='noreferrer'>
+                <img id='emeralds-image' className='exchange-token-img' src={EmeraldsPng} alt='' />
+                <span id='emeralds-name' className='exchange-token-name'>
+              Emeralds:
+            </span>
+              </a>
+
+              <span id='emeralds-token-count' className='exchange-token-count'>
+              {exchangeFormToken(ExchangeTypeEnum.deposit, BalanceEnum.emerald)}
+            </span>
+              <input
+                id='emeralds-token-input'
+                className='exchange-token-input'
+                type='number'
+                name={BalanceEnum.emerald}
+                value={tokens.emerald}
+                onChange={tokenHandleChange}
+              />
+            </div>
+
+            <img id='rubies-background-icon' src={exchangeBackForTokenImg} alt='' />
+            <div>
+              <a target='_blank' href='https://wax.alcor.exchange/trade/DWD-diggerstoken_WAX-eosio.token'
+                 rel='noreferrer'>
+                <img id='ruby-image' className='exchange-token-img' src={RubiesPng} alt='' />
+                <span id='ruby-name' className='exchange-token-name'>
+              Rubies:
+            </span>
+              </a>
+
+              <span id='ruby-token-count' className='exchange-token-count'>
+              {exchangeFormToken(ExchangeTypeEnum.deposit, BalanceEnum.ruby)}
+            </span>
+              <input
+                id='ruby-token-input'
+                className='exchange-token-input'
+                type='number'
+                name={BalanceEnum.ruby}
+                value={tokens.ruby}
+                onChange={tokenHandleChange}
+              />
+            </div>
+
+            <img id='sapphires-background-icon' src={exchangeBackForTokenImg} alt='' />
+            <div>
+              <a target='_blank' href='https://wax.alcor.exchange/trade/DWD-diggerstoken_WAX-eosio.token'
+                 rel='noreferrer'>
+                <img id='sapphire-image' className='exchange-token-img' src={SapphiresPng} alt='' />
+                <span id='sapphire-name' className='exchange-token-name'>
+              Sapphires:
+            </span>
+              </a>
+
+              <span id='sapphire-token-count' className='exchange-token-count'>
+              {exchangeFormToken(ExchangeTypeEnum.deposit, BalanceEnum.sapphire)}
+            </span>
+              <input
+                id='sapphire-token-input'
+                className='exchange-token-input'
+                type='number'
+                name={BalanceEnum.sapphire}
+                value={tokens.sapphire}
+                onChange={tokenHandleChange}
+              />
+            </div>
+
           </div>
+
           {exchangeType === 'withdraw' && (
             <>
               <img id='exchange-fee-bg' src={feeBgImg} alt='' />

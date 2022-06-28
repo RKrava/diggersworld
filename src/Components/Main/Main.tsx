@@ -21,6 +21,9 @@ import ReferralUserModal from '../ReferralModal/ReferralUserModal'
 import SulfPng from '../../img/sulf.png'
 import IronPng from '../../img/iron.png'
 import DiamondsPng from '../../img/diamonds.png'
+import SapphiresPng from '../../img/sap.png'
+import RubiesPng from '../../img/rub.png'
+import EmeraldsPng from '../../img/esme.png'
 import avatarPng from '../../img/avratar.png'
 import addButtonPng from '../../img/add-button.png'
 import addRefBtnPng from '../../img/add-referral.png'
@@ -109,12 +112,20 @@ const Main: FC<MainPropsType> = () => {
         <img id='main-sulfur-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
         <img id='main-iron-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
         <img id='main-diamonds-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
+        <img id='main-emeralds-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
+        <img id='main-ruby-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
+        <img id='main-sapphire-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
+
         <img id='main-plus-token' onClick={() => {
           exchangeShow()
         }} src={addButtonPng} alt='' />
         <img id='main-token-sulfur-img' className='main-token-img' src={SulfPng} alt='sulfur' />
         <img id='main-token-iron-img' className='main-token-img' src={IronPng} alt='sulfur' />
         <img id='main-token-diamonds-img' className='main-token-img' src={DiamondsPng} alt='sulfur' />
+        <img id='main-token-emeralds-img' className='main-token-img' src={EmeraldsPng} alt='sulfur' />
+        <img id='main-token-ruby-img' className='main-token-img' src={RubiesPng} alt='sulfur' />
+        <img id='main-token-sapphire-img' className='main-token-img' src={SapphiresPng} alt='sulfur' />
+
         <span id='main-token-sulfur-count' className='main-token-count'>
           {gameBalance.sulf}
         </span>
@@ -124,6 +135,16 @@ const Main: FC<MainPropsType> = () => {
         <span id='main-token-diamonds-count' className='main-token-count'>
           {gameBalance.diamond}
         </span>
+        <span id='main-token-emeralds-count' className='main-token-count'>
+          {gameBalance.emerald}
+        </span>
+        <span id='main-token-ruby-count' className='main-token-count'>
+          {gameBalance.ruby}
+        </span>
+        <span id='main-token-sapphire-count' className='main-token-count'>
+          {gameBalance.sapphire}
+        </span>
+
         {Object.keys(discounts).map((discountKey) => {
           if (!(discounts as any)[discountKey]) return null
           discountIndex += 1

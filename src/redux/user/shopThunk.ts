@@ -34,12 +34,18 @@ export const shopThunk = (item: any): AppThunk =>
         const newGameBalance = {
           iron: parseFloat(balanceArray[1].slice(0, 6)),
           sulf: parseFloat(balanceArray[2].slice(0, 6)),
-          diamond: parseFloat(balanceArray[0].slice(0, 6))
+          diamond: parseFloat(balanceArray[0].slice(0, 6)),
+          emerald: parseFloat(balanceArray[3].slice(0, 6)),
+          sapphire: parseFloat(balanceArray[4].slice(0, 6)),
+          ruby: parseFloat(balanceArray[5].slice(0, 6))
         }
         if (
           oldGameBalance.diamond > newGameBalance.diamond ||
           oldGameBalance.sulf > newGameBalance.sulf ||
-          oldGameBalance.iron > newGameBalance.iron
+          oldGameBalance.iron > newGameBalance.iron ||
+          oldGameBalance.emerald > newGameBalance.emerald ||
+          oldGameBalance.sapphire > newGameBalance.sapphire ||
+          oldGameBalance.ruby > newGameBalance.ruby
         ) {
           dispatch(setGameBalance(newGameBalance))
           dispatch(getUnStakedListThunk())

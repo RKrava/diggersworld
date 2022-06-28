@@ -12,7 +12,6 @@ import { getUnStakedListThunk } from './inventoryThunk'
 export const shopThunk = (item: any): AppThunk =>
   async (dispatch, getState) => {
     try {
-      if (!item.templateId) return
       const userData = getState().user.userData
       const oldGameBalance = getState().user.gameBalance
 

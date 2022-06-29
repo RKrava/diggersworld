@@ -222,7 +222,7 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
 
             <img id='emeralds-background-icon' src={exchangeBackForTokenImg} alt='' />
             <div>
-              <a target='_blank' href='https://wax.alcor.exchange/trade/DWD-diggerstoken_WAX-eosio.token'
+              <a target='_blank' href='https://wax.alcor.exchange/trade/DWE-diggerstoken_WAX-eosio.token'
                  rel='noreferrer'>
                 <img id='emeralds-image' className='exchange-token-img' src={EmeraldsPng} alt='' />
                 <span id='emeralds-name' className='exchange-token-name'>
@@ -245,7 +245,7 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
 
             <img id='rubies-background-icon' src={exchangeBackForTokenImg} alt='' />
             <div>
-              <a target='_blank' href='https://wax.alcor.exchange/trade/DWD-diggerstoken_WAX-eosio.token'
+              <a target='_blank' href='https://wax.alcor.exchange/trade/DWR-diggerstoken_WAX-eosio.token'
                  rel='noreferrer'>
                 <img id='ruby-image' className='exchange-token-img' src={RubiesPng} alt='' />
                 <span id='ruby-name' className='exchange-token-name'>
@@ -268,7 +268,7 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
 
             <img id='sapphires-background-icon' src={exchangeBackForTokenImg} alt='' />
             <div>
-              <a target='_blank' href='https://wax.alcor.exchange/trade/DWD-diggerstoken_WAX-eosio.token'
+              <a target='_blank' href='https://wax.alcor.exchange/trade/DWSP-diggerstoken_WAX-eosio.token'
                  rel='noreferrer'>
                 <img id='sapphire-image' className='exchange-token-img' src={SapphiresPng} alt='' />
                 <span id='sapphire-name' className='exchange-token-name'>

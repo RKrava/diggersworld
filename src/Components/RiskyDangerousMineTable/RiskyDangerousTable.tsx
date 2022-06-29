@@ -14,7 +14,11 @@ import { useDispatch, useSelector } from 'react-redux'
 import { InventoryItemType } from '../types'
 import {
   dangerousMineRarityTableData,
-  dangerousMineTableData, legendaryDangerousData, legendaryDangerousTableData,
+  dangerousMineTableData,
+  legendaryDangerousData,
+  legendaryDangerousTableData, newToolsDangerousMineRarityTableData, newToolsDangerousMineTableData,
+  newToolsRiskyMineRarityTableData,
+  newToolsRiskyMineTableData,
   riskyMineRarityTableData,
   riskyMineTableData
 } from './helpers'
@@ -50,6 +54,10 @@ const RiskyDangerousTable: React.FC<RiskyDangerousTableType> = ({
   if (isRisky) {
     objectToUse = riskyMineTableData
     rarityData = riskyMineRarityTableData
+    if (template.template_name == 'drill') {
+      objectToUse = newToolsRiskyMineTableData
+      rarityData = newToolsRiskyMineRarityTableData
+    }
   } else {
     if (template.rarity === 'legendary') {
       objectToUse = legendaryDangerousData
@@ -57,6 +65,10 @@ const RiskyDangerousTable: React.FC<RiskyDangerousTableType> = ({
     } else {
       objectToUse = dangerousMineTableData
       rarityData = dangerousMineRarityTableData
+      if (template.template_name == 'drill') {
+        objectToUse = newToolsDangerousMineTableData
+        rarityData = newToolsDangerousMineRarityTableData
+      }
     }
   }
 

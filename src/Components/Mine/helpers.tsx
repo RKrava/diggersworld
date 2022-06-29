@@ -4,6 +4,7 @@ import IronPng from '../../img/iron.png'
 import DiamondsPng from '../../img/diamonds.png'
 import React from 'react'
 import { InventoryItemType } from '../types'
+import { getTokenImage } from '../helpers'
 
 export const createStringWithImg = (balance: BalanceType | undefined) => {
   if (balance) {
@@ -15,12 +16,11 @@ export const createStringWithImg = (balance: BalanceType | undefined) => {
           <React.Fragment key={entry.toLocaleString()}>
             <img
               id={`mine-repair-cost-token-${currentRow}`}
-              src={entry[0] === 'sulf' ? SulfPng :
-                entry[0] === 'iron' ? IronPng : DiamondsPng}
+              src={getTokenImage(entry[0])}
               alt='' />
             <span
               id={`mine-repair-cost-token-count-${currentRow}`}>
-              {entry[1]}
+              {Number(entry[1]).toFixed(1)}
              </span>
           </React.Fragment>
         )

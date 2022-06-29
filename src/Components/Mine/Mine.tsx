@@ -72,7 +72,10 @@ export const calculateRepairCost = (template: TemplateType | undefined, selected
     {
       sulf: (template.repair_cost.sulf / template.init_durability) * (template.init_durability - selectedItem.durability),
       iron: (template.repair_cost.iron / template.init_durability) * (template.init_durability - selectedItem.durability),
-      diamond: (template.repair_cost.diamond / template.init_durability) * (template.init_durability - selectedItem.durability)
+      diamond: (template.repair_cost.diamond / template.init_durability) * (template.init_durability - selectedItem.durability),
+      emerald: (template.repair_cost.emerald / template.init_durability) * (template.init_durability - selectedItem.durability),
+      ruby: (template.repair_cost.ruby / template.init_durability) * (template.init_durability - selectedItem.durability),
+      sapphire: (template.repair_cost.sapphire / template.init_durability) * (template.init_durability - selectedItem.durability)
     }
   return newRepairCost
 }

@@ -20,7 +20,7 @@ export const createStringWithImg = (balance: BalanceType | undefined) => {
               alt='' />
             <span
               id={`mine-repair-cost-token-count-${currentRow}`}>
-              {Number(entry[1]).toFixed(1)}
+              {Number(entry[1]).toFixed(2)}
              </span>
           </React.Fragment>
         )

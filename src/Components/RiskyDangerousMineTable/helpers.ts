@@ -7,6 +7,15 @@ export const riskyMineTableData = {
   '6': 'Tool breaks'
 } as any
 
+export const newToolsRiskyMineTableData = {
+  '1': 'Receive tokens for full durability',
+  '2': 'Receive tokens for 12 uses',
+  '3': 'Receive tokens for 6 uses',
+  '4': 'Receive tokens for 6 uses & tool breaks for 6 uses',
+  '5': 'Nothing happens',
+  '6': 'Tool breaks'
+} as any
+
 export const riskyMineRarityTableData = {
   'time': '6',
   'common': {
@@ -43,6 +52,34 @@ export const riskyMineRarityTableData = {
   }
 } as any
 
+export const newToolsRiskyMineRarityTableData = {
+  'time': '6',
+  'common': {
+    '1': '2%',
+    '2': '5%',
+    '3': '14%',
+    '4': '50%',
+    '5': '21%',
+    '6': '8%'
+  },
+  'rare': {
+    '1': '2%',
+    '2': '5%',
+    '3': '14%',
+    '4': '50%',
+    '5': '21%',
+    '6': '8%'
+  },
+  'epic': {
+    '1': '2%',
+    '2': '5%',
+    '3': '14%',
+    '4': '50%',
+    '5': '21%',
+    '6': '8%'
+  }
+} as any
+
 export const dangerousMineTableData = {
   '1': 'Receive membership',
   '2': 'Upgrade the tool',
@@ -53,6 +90,15 @@ export const dangerousMineTableData = {
   '7': 'Burn tool'
 } as any
 
+export const newToolsDangerousMineTableData = {
+  '1': 'Receive ??? membership',
+  '2': 'Upgrade the tool',
+  '3': 'Receive tokens for full durability',
+  '4': 'Receive tokens for 12 uses & tool breaks for 12 uses',
+  '5': 'Nothing happens',
+  '6': 'Tool breaks',
+  '7': 'Burn tool'
+} as any
 
 export const dangerousMineRarityTableData = {
   'time': '12',
@@ -80,6 +126,37 @@ export const dangerousMineRarityTableData = {
     '3': '7%',
     '4': '18%',
     '5': '42%',
+    '6': '14%',
+    '7': '11%'
+  }
+} as any
+
+export const newToolsDangerousMineRarityTableData = {
+  'time': '12',
+  'common': {
+    '1': '?%',
+    '2': '5%',
+    '3': '9%',
+    '4': '22%',
+    '5': '37%',
+    '6': '18%',
+    '7': '9%'
+  },
+  'rare': {
+    '1': '?%',
+    '2': '4%',
+    '3': '9%',
+    '4': '23%',
+    '5': '37%',
+    '6': '18%',
+    '7': '8%'
+  },
+  'epic': {
+    '1': '?%',
+    '2': '~',
+    '3': '15%',
+    '4': '24%',
+    '5': '40%',
     '6': '14%',
     '7': '11%'
   }

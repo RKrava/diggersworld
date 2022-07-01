@@ -51,6 +51,8 @@ const Exchange: FC<ExchangePropsType> = ({ active, setActive }) => {
     [data.membershipStone]: 0.5,
     [data.membershipGold]: 1,
     [data.membershipRuby]: 2,
+    [data.membershipEmerald]: 4,
+    [data.membershipDiamond]: 10,
     'none': 0
   }
 

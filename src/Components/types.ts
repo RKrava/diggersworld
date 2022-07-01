@@ -73,5 +73,7 @@ export enum riskyAndDangerousMineEnum {
 export const MembershipData = {
   [data.membershipStone]: 2,
   [data.membershipGold]: 4,
-  [data.membershipRuby]: 12
+  [data.membershipRuby]: 12,
+  [data.membershipEmerald]: 24,
+  [data.membershipDiamond]: 99
 }

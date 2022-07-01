@@ -7,7 +7,7 @@ export const isUserCanUse = (discounts: any, item: InventoryItemType) => {
       return !discounts.burnProtect
     }
     case data.bonusesCraft5: {
-      return discounts.craft < 0.06
+      return discounts.craft <= 0.06
     }
     case data.bonusesCraft15: {
       return discounts.craft < 0.06

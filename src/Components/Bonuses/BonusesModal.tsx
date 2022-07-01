@@ -22,6 +22,7 @@ type BonusesModalPropsType = {
 
 const BonusesModal: FC<BonusesModalPropsType> = ({ active, setActive }) => {
   const unStakedList = useSelector((state: RootState) => state.user.unStakedList)
+  const { accountName } = useSelector((state: RootState) => state.user.userData)
   const discounts = useSelector((state: RootState) => state.user.discounts)
   const [selectedBonus, changeSelectedBonus] = useState<InventoryItemType | null>(null)
   const dispatch = useDispatch()
@@ -47,14 +48,14 @@ const BonusesModal: FC<BonusesModalPropsType> = ({ active, setActive }) => {
           <img id='blend-header' src={bonusesTitleImg} alt='' />
           <img className='bonuses-close-btn' onClick={() => setActive(false)} src={exchangeCloseImg} alt='' />
           <img
-            style={{ ...(!isUserCanUse(discounts, selectedBonus as InventoryItemType) && { pointerEvents: 'none' }) }}
+            style={{ ...(!isUserCanUse(discounts, selectedBonus as InventoryItemType, accountName) && { pointerEvents: 'none' }) }}
             onClick={() => {
               dispatch(bonusUseThunk(selectedBonus as InventoryItemType))
               changeSelectedBonus(null)
             }}
             className='controls-container-button'
             id='bonuses-use-btn'
-            src={isUserCanUse(discounts, selectedBonus as InventoryItemType) ? useBtnImg : useBtnDisabledImg}
+            src={isUserCanUse(discounts, selectedBonus as InventoryItemType, accountName) ? useBtnImg : useBtnDisabledImg}
             alt=''
           />
 

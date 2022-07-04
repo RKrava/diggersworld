@@ -25,11 +25,17 @@ import pickEpic from '../../img/craft/pick_epic.png'
 import pickLeg from '../../img/craft/pick_leg.png'
 import hammerEpic from '../../img/craft/hammer_epic.png'
 import { blendThunk } from '../../redux/user/blendThunk'
+import membershipTextImg from '../../img/text_membership.png'
+import data from '../../data.json'
+import membershipGold from '../../img/member_gold.png'
+import membershipRuby from '../../img/member_ruby.png'
 
 type BlendPropsType = {
   active: boolean
   setActive: (isActive: boolean) => void
 }
+
+export const acceptableMemberships = [data.membershipStone, data.membershipGold]
 
 const DEFAULT_IMG = [firstElectrImg, secondElectrImg, thirdElectrImg, forthElectrImg]
 
@@ -52,31 +58,55 @@ const DEFAULT_SET = {
   }
 } as any
 
+export const DEFAULT_MEMBERSHIP_SET = {
+  [data.membershipStone]: membershipGold,
+  [data.membershipGold]: membershipRuby
+} as any
+
 const BlendModal: FC<BlendPropsType> = ({ active, setActive }) => {
   const unStakedList = useSelector((state: RootState) => state.user.unStakedList)
   const templates = useSelector((state: RootState) => state.user.templates)
+  const [choosedBlend, changeChoosedBlend] = useState<string>('tools')
   const [selectedUnStakedItems, changeSelectedUnStakedItem] = useState<Array<InventoryItemType>>([])
   const dispatch = useDispatch()
 
   const setSelected = (id: string) => {
-
     const itemToSelect = unStakedList.find(item => item.id === id) as InventoryItemType
-    if (!!selectedUnStakedItems.find(item => item.id === itemToSelect.id)) {
-      changeSelectedUnStakedItem(selectedUnStakedItems.filter(item => item.id !== itemToSelect.id))
-    } else {
-      if ((selectedUnStakedItems?.length || 0) + 1 === 5) return
-      const selectedTemplate = templates.find(template => template.template_id == itemToSelect.template_id)
-      if (selectedUnStakedItems.length) {
-        if (selectedTemplate?.template_id != selectedUnStakedItems[0].template_id) return
+    if (choosedBlend === 'tools') {
+      if (!!selectedUnStakedItems.find(item => item.id === itemToSelect.id)) {
+        changeSelectedUnStakedItem(selectedUnStakedItems.filter(item => item.id !== itemToSelect.id))
+      } else {
+        if ((selectedUnStakedItems?.length || 0) + 1 === 5) return
+        const selectedTemplate = templates.find(template => template.template_id == itemToSelect.template_id)
+        if (selectedUnStakedItems.length) {
+          if (selectedTemplate?.template_id != selectedUnStakedItems[0].template_id) return
+        }
+        const newArray = [...selectedUnStakedItems, itemToSelect]
+        changeSelectedUnStakedItem(newArray)
       }
-      const newArray = [...selectedUnStakedItems, itemToSelect]
-      changeSelectedUnStakedItem(newArray)
+    } else {
+      if (!!selectedUnStakedItems.find(item => item.id === itemToSelect.id)) {
+        changeSelectedUnStakedItem(selectedUnStakedItems.filter(item => item.id !== itemToSelect.id))
+      } else {
+        if ((selectedUnStakedItems?.length || 0) + 1 === 5) return
+
+        if (selectedUnStakedItems.length) {
+          if (itemToSelect?.template_id != selectedUnStakedItems[0].template_id) return
+        }
+        const newArray = [...selectedUnStakedItems, itemToSelect]
+        changeSelectedUnStakedItem(newArray)
+      }
     }
+
   }
 
   const getItemPromoteImg = () => {
-    const template = templates.find(item => item.template_id == selectedUnStakedItems[0].template_id)
-    return DEFAULT_SET[(template as any).template_name][(template as any).rarity]
+    if (choosedBlend === 'tools') {
+      const template = templates.find(item => item.template_id == selectedUnStakedItems[0].template_id)
+      return DEFAULT_SET[(template as any).template_name][(template as any).rarity]
+    } else {
+      return DEFAULT_MEMBERSHIP_SET[selectedUnStakedItems[0].template_id]
+    }
   }
 
   return (
@@ -98,7 +128,7 @@ const BlendModal: FC<BlendPropsType> = ({ active, setActive }) => {
           <img
             style={{ ...(selectedUnStakedItems.length < 2 && { pointerEvents: 'none' }) }}
             onClick={() => {
-              dispatch(blendThunk(selectedUnStakedItems))
+              dispatch(blendThunk(selectedUnStakedItems, choosedBlend === 'memberships'))
               changeSelectedUnStakedItem([])
             }}
             className='controls-container-button'
@@ -132,16 +162,47 @@ const BlendModal: FC<BlendPropsType> = ({ active, setActive }) => {
 
           {selectedUnStakedItems.length >= 1 && <img id='blend-cell-final' src={getItemPromoteImg()} alt='' />}
 
-          <img id='blend-available-icon' src={availableTextImg} alt='' />
-          <img id='blend-items-block' src={rightBgImg} alt='' />
-          <BlendItemsList
-            setSelected={setSelected}
-            items={unStakedList.filter(item => item.type !== 'member' && item.type !== 'pass').filter(item => {
-              const template = templates.find(temp => temp.template_id == item.template_id)
-              return (template?.rarity === 'common' || template?.rarity === 'rare') && template.template_name !== 'drill'
-            })}
-            selectedItems={selectedUnStakedItems}
+          <img
+            className={`${choosedBlend === 'tools' && 'selected'}`}
+            id='blend-available-icon'
+            src={availableTextImg}
+            onClick={() => {
+              changeSelectedUnStakedItem([])
+              changeChoosedBlend('tools')
+            }}
+            alt=''
           />
+          <img
+            className={`${choosedBlend !== 'tools' && 'selected'}`}
+            id='blend-memberships-icon'
+            src={membershipTextImg}
+            onClick={() => {
+              changeSelectedUnStakedItem([])
+              changeChoosedBlend('memberships')
+            }}
+            alt=''
+          />
+
+          <img id='blend-items-block' src={rightBgImg} alt='' />
+          {choosedBlend === 'tools' ? (
+            <BlendItemsList
+              setSelected={setSelected}
+              items={unStakedList.filter(item => item.type !== 'member' && item.type !== 'pass').filter(item => {
+                const template = templates.find(temp => temp.template_id == item.template_id)
+                return (template?.rarity === 'common' || template?.rarity === 'rare') && template.template_name !== 'drill'
+              })}
+              selectedItems={selectedUnStakedItems}
+            />
+          ) : (
+            <BlendItemsList
+              setSelected={setSelected}
+              items={unStakedList.filter(item => item.type === 'member').filter(item => {
+                return acceptableMemberships.includes(item.template_id)
+              })}
+              selectedItems={selectedUnStakedItems}
+            />
+          )}
+
         </div>
       </div>
     </div>

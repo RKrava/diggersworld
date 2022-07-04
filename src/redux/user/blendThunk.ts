@@ -9,7 +9,7 @@ import { sendTransaction } from '../../api/transact.api'
 import { MessageEnum } from '../types'
 
 export const blendThunk =
-  (items: Array<InventoryItemType>): AppThunk =>
+  (items: Array<InventoryItemType>, isMembership: boolean): AppThunk =>
     async (dispatch, getState) => {
       try {
         const userData = getState().user.userData
@@ -22,7 +22,7 @@ export const blendThunk =
             'from': userData.accountName,
             'to': 'diggersblend',
             'asset_ids': items.map(item => item.id),
-            'memo': 'blend'
+            'memo': isMembership ? 'membership' : 'blend'
           }
         }
 

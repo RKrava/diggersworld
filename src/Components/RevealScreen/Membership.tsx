@@ -8,7 +8,9 @@ import './RevealScreen.css'
 export enum MembershipEnum {
   STONE,
   GOLD,
-  RUBY
+  RUBY,
+  EMERALD,
+  DIAMOND
 }
 
 type MembershipType = {

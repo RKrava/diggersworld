@@ -143,6 +143,146 @@ export const InventoryApi = {
       }
     )
 
+    // const stakedList: Array<InventoryItemType> = []
+    // let index = Math.floor(Math.random() * chainsData.length)
+    // const response = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
+    //   json: true,
+    //   code: data.game_account,
+    //   table: data.inventoryToolsTable,
+    //   scope: data.game_account,
+    //   index_position: '2',
+    //   key_type: 'name',
+    //   encode_type: '',
+    //   lower_bound: accountName,
+    //   upper_bound: accountName,
+    //   limit: 100,
+    //   reverse: false,
+    //   show_payer: false
+    // })
+    // await Promise.all(
+    //   response.data.rows.map(
+    //     (row: { asset_id: string; durability: number; next_mine: number }) => {
+    //       return new Promise(async (resolve: any) => {
+    //         return api.getAsset(row.asset_id).then((asset) => {
+    //           stakedList.push({
+    //             id: asset.asset_id,
+    //             selected: false,
+    //             durability: row.durability,
+    //             nextMine: new Date(row.next_mine * 1000),
+    //             template_id: asset.template?.template_id as string,
+    //             mineable: true
+    //           })
+    //           resolve()
+    //         })
+    //       })
+    //     }
+    //   )
+    // )
+    //
+    // const memberResponse = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
+    //   json: true,
+    //   code: data.game_account,
+    //   table: data.inventoryMembershipTable,
+    //   scope: data.game_account,
+    //   index_position: '1',
+    //   key_type: 'name',
+    //   encode_type: '',
+    //   lower_bound: accountName,
+    //   upper_bound: accountName,
+    //   limit: 100,
+    //   reverse: false,
+    //   show_payer: false
+    // })
+    // await Promise.all(
+    //   memberResponse.data.rows.map(
+    //     (row: { asset_id: string; }) => {
+    //       return new Promise(async (resolve: any) => {
+    //         return api.getAsset(row.asset_id).then((asset) => {
+    //           stakedList.push({
+    //             id: asset.asset_id,
+    //             selected: false,
+    //             durability: 0,
+    //             nextMine: new Date(),
+    //             template_id: asset.template?.template_id as string,
+    //             mineable: false
+    //           })
+    //           resolve()
+    //         })
+    //       })
+    //     }
+    //   )
+    // )
+    //
+    // index = Math.floor(Math.random() * chainsData.length)
+    //
+    // const passesResponse = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
+    //   json: true,
+    //   code: data.game_account,
+    //   table: 'passes',
+    //   scope: data.game_account,
+    //   index_position: '1',
+    //   key_type: 'name',
+    //   encode_type: '',
+    //   lower_bound: accountName,
+    //   upper_bound: accountName,
+    //   limit: 100,
+    //   reverse: false,
+    //   show_payer: false
+    // })
+    // await Promise.all(
+    //   passesResponse.data.rows.map(
+    //     (row: { asset_id: string; }) => {
+    //       return new Promise(async (resolve: any) => {
+    //         return api.getAsset(row.asset_id).then((asset) => {
+    //           stakedList.push({
+    //             id: asset.asset_id,
+    //             selected: false,
+    //             durability: 0,
+    //             nextMine: new Date(),
+    //             template_id: asset.template?.template_id as string,
+    //             mineable: false
+    //           })
+    //           resolve()
+    //         })
+    //       })
+    //     }
+    //   )
+    // )
+    //
+    // const trolleysResponse = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
+    //   json: true,
+    //   code: data.game_account,
+    //   table: 'trolley',
+    //   scope: data.game_account,
+    //   index_position: '1',
+    //   key_type: 'name',
+    //   encode_type: '',
+    //   lower_bound: accountName,
+    //   upper_bound: accountName,
+    //   limit: 100,
+    //   reverse: false,
+    //   show_payer: false
+    // })
+    // await Promise.all(
+    //   trolleysResponse.data.rows.map(
+    //     (row: { asset_id: string; }) => {
+    //       return new Promise(async (resolve: any) => {
+    //         return api.getAsset(row.asset_id).then((asset) => {
+    //           stakedList.push({
+    //             id: asset.asset_id,
+    //             selected: false,
+    //             durability: 0,
+    //             nextMine: new Date(),
+    //             template_id: asset.template?.template_id as string,
+    //             mineable: false
+    //           })
+    //           resolve()
+    //         })
+    //       })
+    //     }
+    //   )
+    // )
+
     stakedList.sort((a, b) => {
       return a.template_id === b.template_id ? 0 :
         a.template_id > b.template_id ? 1 : -1
@@ -185,7 +325,7 @@ export const InventoryApi = {
     //   collection_name: data.collection_name,
     //   schema_name: 'bags'
     // })
-
+    //
     // let unstakedList = assets.map((asset) => {
     //   return {
     //     id: asset.asset_id,

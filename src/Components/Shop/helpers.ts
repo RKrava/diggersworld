@@ -10,7 +10,7 @@ export const ShopData = [
   {
     img: leatherChestImg,
     name: 'Leather Chest',
-    price: 3000,
+    price: 20000,
     cssId: 'leather',
     rarityTool: [
       { type: 'Random scroll', percent: 100 }

@@ -14,11 +14,11 @@ export const getStakedListThunk =
 
       const stakedList = await InventoryApi.getStakedList(accountName)
 
-      const stoneMember = !!stakedList.find(listItem => listItem.template_id === data.membershipStone) ? data.membershipStone : ''
-      const goldMember = !!stakedList.find(listItem => listItem.template_id === data.membershipGold) ? data.membershipGold : ''
-      const rubyMember = !!stakedList.find(listItem => listItem.template_id === data.membershipRuby) ? data.membershipRuby : ''
-      const emeraldMember = !!stakedList.find(listItem => listItem.template_id === data.membershipEmerald) ? data.membershipEmerald : ''
-      const diamondMember = !!stakedList.find(listItem => listItem.template_id === data.membershipDiamond) ? data.membershipDiamond : ''
+      const stoneMember = !!stakedList.find(listItem => listItem.template_id == data.membershipStone) ? data.membershipStone : ''
+      const goldMember = !!stakedList.find(listItem => listItem.template_id == data.membershipGold) ? data.membershipGold : ''
+      const rubyMember = !!stakedList.find(listItem => listItem.template_id == data.membershipRuby) ? data.membershipRuby : ''
+      const emeraldMember = !!stakedList.find(listItem => listItem.template_id == data.membershipEmerald) ? data.membershipEmerald : ''
+      const diamondMember = !!stakedList.find(listItem => listItem.template_id == data.membershipDiamond) ? data.membershipDiamond : ''
 
       if (stoneMember || goldMember || rubyMember || emeraldMember || diamondMember) {
         const membershipType = (stoneMember || goldMember || rubyMember || emeraldMember || diamondMember) || data.membershipStone

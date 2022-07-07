@@ -14,10 +14,10 @@ export const getStakedListThunk =
 
       const stakedList = await InventoryApi.getStakedList(accountName)
 
-      const stoneMember = !!stakedList.find(listItem => listItem.template_id === data.membershipStone) ? data.membershipStone : ''
-      const goldMember = !!stakedList.find(listItem => listItem.template_id === data.membershipGold) ? data.membershipGold : ''
-      const rubyMember = !!stakedList.find(listItem => listItem.template_id === data.membershipRuby) ? data.membershipRuby : ''
-
+      const stoneMember = !!stakedList.find(listItem => listItem.template_id == data.membershipStone) ? data.membershipStone : ''
+      const goldMember = !!stakedList.find(listItem => listItem.template_id == data.membershipGold) ? data.membershipGold : ''
+      const rubyMember = !!stakedList.find(listItem => listItem.template_id == data.membershipRuby) ? data.membershipRuby : ''
+      
       if (stoneMember || goldMember || rubyMember) {
         const membershipType = (stoneMember || goldMember || rubyMember) || data.membershipStone
         const count = MembershipData[membershipType]
@@ -25,7 +25,7 @@ export const getStakedListThunk =
       }
 
       dispatch(setStakedList(stakedList))
-      
+
     } catch (error) {
       const errorMessage = 'Unable to load staked list. Please reload the page'
       dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))

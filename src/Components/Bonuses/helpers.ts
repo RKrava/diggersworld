@@ -16,10 +16,20 @@ export const isUserCanUse = (discounts: any, item: InventoryItemType, accountNam
       })
     }
     case data.bonusesCraft15: {
-      return discounts.craft < 0.06
+      return CheckersApi.checkWinners().then((winnersArray) => {
+        const winner = winnersArray.find((itemWinner: any) => itemWinner.account == accountName) || {}
+        let craft = winner?.craft_reduction ? (winner?.craft_reduction / 100) : 0
+
+        return discounts.craft < 0.11 + craft
+      })
     }
     case data.bonusesCraft25: {
-      return discounts.craft < 0.06
+      return CheckersApi.checkWinners().then((winnersArray) => {
+        const winner = winnersArray.find((itemWinner: any) => itemWinner.account == accountName) || {}
+        let craft = winner?.craft_reduction ? (winner?.craft_reduction / 100) : 0
+
+        return discounts.craft < 0.11 + craft
+      })
     }
     case data.bonusesMining3: {
       return !(!!discounts.mineType)

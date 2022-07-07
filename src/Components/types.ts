@@ -17,7 +17,6 @@ export type InventoryItemType = {
   selected: boolean,
   id: string,
   template_id: string,
-  imgLink: string,
   durability: number,
   nextMine: Date,
   mineable: boolean,

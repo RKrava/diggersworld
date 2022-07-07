@@ -29,9 +29,123 @@ export const InventoryApi = {
     })
   },
   getStakedList: async (accountName: string) => {
-    const stakedList: Array<InventoryItemType> = []
+    // const stakedList: Array<InventoryItemType> = []
+    //
+    // const response = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    //   json: true,
+    //   code: data.game_account,
+    //   table: data.inventoryToolsTable,
+    //   scope: data.game_account,
+    //   index_position: '2',
+    //   key_type: 'name',
+    //   encode_type: '',
+    //   lower_bound: accountName,
+    //   upper_bound: accountName,
+    //   limit: 100,
+    //   reverse: false,
+    //   show_payer: false
+    // })
+    //
+    // response.data.rows.map(
+    //   (row: { asset_id: string; durability: number; next_mine: number; template_id: string }) => {
+    //     stakedList.push({
+    //       id: row.asset_id,
+    //       selected: false,
+    //       durability: row.durability,
+    //       nextMine: new Date(row.next_mine * 1000),
+    //       template_id: row?.template_id as string,
+    //       mineable: true
+    //     })
+    //   }
+    // )
+    //
+    // const memberResponse = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    //   json: true,
+    //   code: data.game_account,
+    //   table: data.inventoryMembershipTable,
+    //   scope: data.game_account,
+    //   index_position: '1',
+    //   key_type: 'name',
+    //   encode_type: '',
+    //   lower_bound: accountName,
+    //   upper_bound: accountName,
+    //   limit: 100,
+    //   reverse: false,
+    //   show_payer: false
+    // })
+    //
+    // memberResponse.data.rows.map(
+    //   (row: { asset_id: string; template_id: string }) => {
+    //     stakedList.push({
+    //       id: row.asset_id,
+    //       selected: false,
+    //       durability: 0,
+    //       nextMine: new Date(),
+    //       template_id: row?.template_id as string,
+    //       mineable: false
+    //     })
+    //   }
+    // )
+    //
+    // const passesResponse = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    //   json: true,
+    //   code: data.game_account,
+    //   table: 'passes',
+    //   scope: data.game_account,
+    //   index_position: '1',
+    //   key_type: 'name',
+    //   encode_type: '',
+    //   lower_bound: accountName,
+    //   upper_bound: accountName,
+    //   limit: 100,
+    //   reverse: false,
+    //   show_payer: false
+    // })
+    //
+    // passesResponse.data.rows.map(
+    //   (row: { asset_id: string; template_id: string }) => {
+    //     stakedList.push({
+    //       id: row.asset_id,
+    //       selected: false,
+    //       durability: 0,
+    //       nextMine: new Date(),
+    //       template_id: row.template_id as string,
+    //       mineable: false
+    //     })
+    //   }
+    // )
+    //
+    // const trolleysResponse = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    //   json: true,
+    //   code: data.game_account,
+    //   table: 'trolley',
+    //   scope: data.game_account,
+    //   index_position: '1',
+    //   key_type: 'name',
+    //   encode_type: '',
+    //   lower_bound: accountName,
+    //   upper_bound: accountName,
+    //   limit: 100,
+    //   reverse: false,
+    //   show_payer: false
+    // })
+    //
+    // trolleysResponse.data.rows.map(
+    //   (row: { asset_id: string; template_id: string }) => {
+    //     stakedList.push({
+    //       id: row.asset_id,
+    //       selected: false,
+    //       durability: 0,
+    //       nextMine: new Date(),
+    //       template_id: data.inventoryTrolley as string,
+    //       mineable: false
+    //     })
+    //   }
+    // )
 
-    const response = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    const stakedList: Array<InventoryItemType> = []
+    let index = Math.floor(Math.random() * chainsData.length)
+    const response = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
       json: true,
       code: data.game_account,
       table: data.inventoryToolsTable,
@@ -45,21 +159,27 @@ export const InventoryApi = {
       reverse: false,
       show_payer: false
     })
-
-    response.data.rows.map(
-      (row: { asset_id: string; durability: number; next_mine: number; template_id: string }) => {
-        stakedList.push({
-          id: row.asset_id,
-          selected: false,
-          durability: row.durability,
-          nextMine: new Date(row.next_mine * 1000),
-          template_id: row?.template_id as string,
-          mineable: true
-        })
-      }
+    await Promise.all(
+      response.data.rows.map(
+        (row: { asset_id: string; durability: number; next_mine: number }) => {
+          return new Promise(async (resolve: any) => {
+            return api.getAsset(row.asset_id).then((asset) => {
+              stakedList.push({
+                id: asset.asset_id,
+                selected: false,
+                durability: row.durability,
+                nextMine: new Date(row.next_mine * 1000),
+                template_id: asset.template?.template_id as string,
+                mineable: true
+              })
+              resolve()
+            })
+          })
+        }
+      )
     )
 
-    const memberResponse = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    const memberResponse = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
       json: true,
       code: data.game_account,
       table: data.inventoryMembershipTable,
@@ -73,21 +193,29 @@ export const InventoryApi = {
       reverse: false,
       show_payer: false
     })
-
-    memberResponse.data.rows.map(
-      (row: { asset_id: string; template_id: string }) => {
-        stakedList.push({
-          id: row.asset_id,
-          selected: false,
-          durability: 0,
-          nextMine: new Date(),
-          template_id: row?.template_id as string,
-          mineable: false
-        })
-      }
+    await Promise.all(
+      memberResponse.data.rows.map(
+        (row: { asset_id: string; }) => {
+          return new Promise(async (resolve: any) => {
+            return api.getAsset(row.asset_id).then((asset) => {
+              stakedList.push({
+                id: asset.asset_id,
+                selected: false,
+                durability: 0,
+                nextMine: new Date(),
+                template_id: asset.template?.template_id as string,
+                mineable: false
+              })
+              resolve()
+            })
+          })
+        }
+      )
     )
 
-    const passesResponse = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    index = Math.floor(Math.random() * chainsData.length)
+
+    const passesResponse = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
       json: true,
       code: data.game_account,
       table: 'passes',
@@ -101,21 +229,27 @@ export const InventoryApi = {
       reverse: false,
       show_payer: false
     })
-
-    passesResponse.data.rows.map(
-      (row: { asset_id: string; template_id: string }) => {
-        stakedList.push({
-          id: row.asset_id,
-          selected: false,
-          durability: 0,
-          nextMine: new Date(),
-          template_id: row.template_id as string,
-          mineable: false
-        })
-      }
+    await Promise.all(
+      passesResponse.data.rows.map(
+        (row: { asset_id: string; }) => {
+          return new Promise(async (resolve: any) => {
+            return api.getAsset(row.asset_id).then((asset) => {
+              stakedList.push({
+                id: asset.asset_id,
+                selected: false,
+                durability: 0,
+                nextMine: new Date(),
+                template_id: asset.template?.template_id as string,
+                mineable: false
+              })
+              resolve()
+            })
+          })
+        }
+      )
     )
 
-    const trolleysResponse = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    const trolleysResponse = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
       json: true,
       code: data.game_account,
       table: 'trolley',
@@ -129,18 +263,24 @@ export const InventoryApi = {
       reverse: false,
       show_payer: false
     })
-
-    trolleysResponse.data.rows.map(
-      (row: { asset_id: string; template_id: string }) => {
-        stakedList.push({
-          id: row.asset_id,
-          selected: false,
-          durability: 0,
-          nextMine: new Date(),
-          template_id: data.inventoryTrolley as string,
-          mineable: false
-        })
-      }
+    await Promise.all(
+      trolleysResponse.data.rows.map(
+        (row: { asset_id: string; }) => {
+          return new Promise(async (resolve: any) => {
+            return api.getAsset(row.asset_id).then((asset) => {
+              stakedList.push({
+                id: asset.asset_id,
+                selected: false,
+                durability: 0,
+                nextMine: new Date(),
+                template_id: asset.template?.template_id as string,
+                mineable: false
+              })
+              resolve()
+            })
+          })
+        }
+      )
     )
 
     stakedList.sort((a, b) => {

@@ -5,54 +5,54 @@ import { InventoryItemType } from '../types'
 import InventoryItemSocket from './InventoryItemSocket'
 
 type InventoryItemListPropsType = {
-	type: string
-	items: Array<InventoryItemType>
-	setSelected: (id: string, type: string) => void
-	selectedItem: InventoryItemType | null
+  type: string
+  items: Array<InventoryItemType>
+  setSelected: (id: string, type: string) => void
+  selectedItem: InventoryItemType | null
 }
 
 const InventoryItemList: FC<InventoryItemListPropsType> = ({ type, items, setSelected, selectedItem }) => {
-	let sockets = []
-	let socketsNumber = items.length % 3 === 0 ? 0 : 3 - (items.length % 3)
+  let sockets = []
+  let socketsNumber = items.length % 3 === 0 ? 0 : 3 - (items.length % 3)
 
-	if (items.length + socketsNumber < 9) {
-		socketsNumber = 9 - items.length
-	}
+  if (items.length + socketsNumber < 9) {
+    socketsNumber = 9 - items.length
+  }
 
-	for (let i = 0; i < socketsNumber; i++) {
-		sockets.push(i)
-	}
-
-	return (
-	 <div
-		className={
-			type === 'staked'
-			 ? 'inventory-container-list inventory-staked-list'
-			 : 'inventory-container-list inventory-unstaked-list'
-		}
-	 >
-		 {
-			 items.map((item: any) => {
-			 return (
-				<InventoryItem
-				 item={item}
-				 selectedItem={selectedItem}
-				 key={item.id}
-				 setSelected={setSelected}
-				 type={type}
-				/>
-			 )
-		 })
-		 }
-		 {
-			 sockets.map((item: any) => {
-				 return (
-					 <InventoryItemSocket key={item} left={type === 'staked'}/>
-				 )
-			 })
-		 }
-	 </div>
-	)
+  for (let i = 0; i < socketsNumber; i++) {
+    sockets.push(i)
+  }
+  
+  return (
+    <div
+      className={
+        type === 'staked'
+          ? 'inventory-container-list inventory-staked-list'
+          : 'inventory-container-list inventory-unstaked-list'
+      }
+    >
+      {
+        items.map((item: any) => {
+          return (
+            <InventoryItem
+              item={item}
+              selectedItem={selectedItem}
+              key={item.id}
+              setSelected={setSelected}
+              type={type}
+            />
+          )
+        })
+      }
+      {
+        sockets.map((item: any) => {
+          return (
+            <InventoryItemSocket key={item} left={type === 'staked'} />
+          )
+        })
+      }
+    </div>
+  )
 }
 
 export default InventoryItemList

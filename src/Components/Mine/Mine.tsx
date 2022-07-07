@@ -138,8 +138,10 @@ const Mine: FC<MinePropsType> = ({ active, setActive }) => {
   }, [selectedItem, minutes, seconds])
 
   const selectStakedItemAndRestartItsTimer = (selectedId?: string): void => {
+    const newList = stakedList.filter(item => item.mineable)
     const selected =
-      stakedList.find((item) => item.id === selectedId) || stakedList[0]
+      newList.find((item) => item.id === selectedId) || newList[0]
+    
     changeSelectedItem(selected)
     restart(selected?.nextMine)
   }

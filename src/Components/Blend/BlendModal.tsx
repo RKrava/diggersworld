@@ -29,13 +29,14 @@ import membershipTextImg from '../../img/text_membership.png'
 import data from '../../data.json'
 import membershipGold from '../../img/member_gold.png'
 import membershipRuby from '../../img/member_ruby.png'
+import membershipEmerald from '../../img/member_emerald.png'
 
 type BlendPropsType = {
   active: boolean
   setActive: (isActive: boolean) => void
 }
 
-export const acceptableMemberships = [data.membershipStone, data.membershipGold]
+export const acceptableMemberships = [data.membershipStone, data.membershipGold, data.membershipRuby]
 
 const DEFAULT_IMG = [firstElectrImg, secondElectrImg, thirdElectrImg, forthElectrImg]
 
@@ -60,7 +61,14 @@ const DEFAULT_SET = {
 
 export const DEFAULT_MEMBERSHIP_SET = {
   [data.membershipStone]: membershipGold,
-  [data.membershipGold]: membershipRuby
+  [data.membershipGold]: membershipRuby,
+  [data.membershipRuby]: membershipEmerald
+} as any
+
+export const DEFAULT_MEMBERSHIP_PERCENTS = {
+  [data.membershipStone]: [0, 15, 28, 35],
+  [data.membershipGold]: [0, 18, 30, 40],
+  [data.membershipRuby]: [0, 22, 35, 60]
 } as any
 
 const BlendModal: FC<BlendPropsType> = ({ active, setActive }) => {
@@ -143,7 +151,13 @@ const BlendModal: FC<BlendPropsType> = ({ active, setActive }) => {
               Success
             </span>
               <span id='blend-counter-text'>
-              {DEFAULT_PERCENTS[selectedUnStakedItems.length - 1]}%
+                {choosedBlend === 'tools' ? (
+                  `${DEFAULT_PERCENTS[selectedUnStakedItems.length - 1]}%`
+                ) : (
+                  `${DEFAULT_MEMBERSHIP_PERCENTS[selectedUnStakedItems[0].template_id][selectedUnStakedItems.length - 1]}%`
+                )}
+
+
               </span>
             </>
           )}

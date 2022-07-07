@@ -124,6 +124,12 @@
 	right: 35.5%;
 	top: 9.82%;
 	z-index: 1;
+	filter: brightness(0.8);
+	cursor: pointer;
+}
+
+#blend-available-icon.selected {
+	filter: brightness(1);
 }
 
 .blend-item-img {
@@ -176,4 +182,18 @@
 	top: 31%;
 	left: 37%;
 	width: 25%;
+}
+
+#blend-memberships-icon {
+	width: 16.5%;
+	position: absolute;
+	right: 17.5%;
+	top: 10.19%;
+	z-index: 1;
+	filter: brightness(0.8);
+	cursor: pointer;
+}
+
+#blend-memberships-icon.selected {
+	filter: brightness(1);
 }

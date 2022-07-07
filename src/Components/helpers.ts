@@ -42,6 +42,8 @@ import passImg from '../img/inventory/pass.png'
 import membershipStone from '../img/member_stone.png'
 import membershipGold from '../img/member_gold.png'
 import membershipRuby from '../img/member_ruby.png'
+import membershipEmerald from '../img/member_emerald.png'
+import membershipDiamond from '../img/member_diamond.png'
 import data from '../data.json'
 import { calculateRepairCost, isUserHaveTokens } from './Mine/Mine'
 import axios from 'axios'
@@ -229,6 +231,10 @@ export const getInventoryImg = (item: InventoryItemType) => {
       return membershipGold
     case data.membershipRuby:
       return membershipRuby
+    case data.membershipEmerald:
+      return membershipEmerald
+    case data.membershipDiamond:
+      return membershipDiamond
     case data.inventoryEmeraldC:
       return inventoryEmeraldC
     case data.inventoryEmeraldR:

@@ -1,0 +1,118 @@
+.lands-table-list {
+	height: 27vw;
+	width: 77.8%;
+	overflow-y: scroll;
+	position: absolute;
+	top: 20%;
+	left: 13%;
+}
+
+.lands-table-item {
+	width: 70%;
+	text-align: left;
+	position: relative;
+	margin-bottom: 1%;
+}
+
+.lands-table-item .lands-table-item-white-bg {
+	width: 84%;
+	height: 5vh;
+}
+
+#lands-header {
+	width: 31%;
+	position: absolute;
+	top: -11%;
+	left: 35%;
+}
+
+#lands-table-content-id-text {
+	position: absolute;
+	top: 12%;
+	font-size: 2vw;
+	left: 15%;
+	color: #E05212;
+}
+
+#lands-table-content-fee-text {
+	position: absolute;
+	top: 12%;
+	font-size: 2vw;
+	left: 22%;
+	color: #E05212;
+}
+
+#lands-table-content-owner-text {
+	position: absolute;
+	top: 12%;
+	font-size: 2vw;
+	left: 31%;
+	color: #E05212;
+}
+
+#lands-table-content-players-text {
+	position: absolute;
+	top: 12%;
+	font-size: 2vw;
+	left: 46%;
+	color: #E05212;
+}
+
+.lands-table-item-id {
+	position: absolute;
+	top: 17.5%;
+	left: 1%;
+}
+
+.lands-table-item-fee {
+	position: absolute;
+	top: 17.5%;
+	left: 18%;
+}
+
+.lands-table-item-owner {
+	position: absolute;
+	top: 17.5%;
+	left: 32%;
+}
+
+.lands-table-item-players {
+	position: absolute;
+	top: 17.5%;
+	left: 60%;
+	width: 20%;
+	text-align: center;
+}
+
+.lands-table-item-join-btn {
+	position: absolute;
+	top: 1.5%;
+	left: 84.5%;
+	width: 18.5%;
+	cursor: pointer;
+}
+
+.lands-table-item-settings-btn {
+	position: absolute;
+	top: 2.5%;
+	left: 103.5%;
+	width: 18.5%;
+	cursor: pointer;
+}
+
+.lands-table-item-set-land-btn {
+	position: absolute;
+	top: 2.5%;
+	left: 122.5%;
+	width: 19.5%;
+	cursor: pointer;
+}
+
+
+.controls-container-button-land {
+	transition: 0.4s all;
+}
+
+.controls-container-button-land:hover {
+	transform: scale(1.06);
+}

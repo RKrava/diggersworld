@@ -86,23 +86,26 @@
 
 .lands-table-item-join-btn {
 	position: absolute;
-	top: 1.5%;
+	top: -5.5%;
 	left: 84.5%;
 	width: 18.5%;
+	height: 6vh;
 	cursor: pointer;
 }
 
 .lands-table-item-settings-btn {
 	position: absolute;
-	top: 2.5%;
+	top: -5.5%;
 	left: 103.5%;
 	width: 18.5%;
+	height: 6vh;
 	cursor: pointer;
 }
 
 .lands-table-item-set-land-btn {
 	position: absolute;
-	top: 2.5%;
+	top: -5.5%;
+	height: 6vh;
 	left: 122.5%;
 	width: 19.5%;
 	cursor: pointer;

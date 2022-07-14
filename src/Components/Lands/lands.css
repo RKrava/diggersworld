@@ -60,25 +60,25 @@
 
 .lands-table-item-id {
 	position: absolute;
-	top: 17.5%;
+	top: 23.5%;
 	left: 1%;
 }
 
 .lands-table-item-fee {
 	position: absolute;
-	top: 17.5%;
+	top: 23.5%;
 	left: 18%;
 }
 
 .lands-table-item-owner {
 	position: absolute;
-	top: 17.5%;
+	top: 23.5%;
 	left: 32%;
 }
 
 .lands-table-item-players {
 	position: absolute;
-	top: 17.5%;
+	top: 23.5%;
 	left: 60%;
 	width: 20%;
 	text-align: center;
@@ -117,5 +117,5 @@
 }
 
 .controls-container-button-land:hover {
-	transform: scale(1.06);
+	filter: brightness(1.2);
 }

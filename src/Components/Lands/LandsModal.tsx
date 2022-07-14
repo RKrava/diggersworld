@@ -59,7 +59,7 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
                     <div className='lands-table-item'>
                       <img className='lands-table-item-white-bg' src={whiteBgImg} />
                       <span className='lands-table-item-id'>
-                        #1
+                        #{item}
                       </span>
                       <span className='lands-table-item-fee'>
                         5%

@@ -1,5 +1,5 @@
 import { AppThunk } from '../store'
-import { changeUserStatus, setGameBalance, setMessage, setUserBalance } from './userSlice'
+import { changeUserStatus, setGameBalance, setLandIndex, setMessage, setUserBalance } from './userSlice'
 import { BalanceApi } from '../../api/balance.api'
 import { MessageEnum } from '../types'
 
@@ -63,6 +63,9 @@ export const updateGameBalanceThunk = (referralInviter?: string): AppThunk => as
       sapphire: parseFloat(balanceArray[4].slice(0, 6)),
       ruby: parseFloat(balanceArray[5].slice(0, 6))
     }))
+
+    dispatch(setLandIndex(response.data.rows[0].index))
+
   } catch (error) {
     const errorMessage = 'Unable to update game balance. Please reload the page'
     dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))

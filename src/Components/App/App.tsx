@@ -17,6 +17,7 @@ import RotateScreen from '../RotateScreen/RotateScreen'
 import { useWindowSize } from '../hooks/useWindowSize'
 import axios, { AxiosRequestConfig } from 'axios'
 import BlendRevealScreen from '../Blend/BlendRevealScreen'
+import { getLandsThunk } from '../../redux/user/landsThunk'
 
 const App = () => {
   const dispatch = useDispatch()
@@ -32,6 +33,7 @@ const App = () => {
 
   useEffect(() => {
     dispatch(getTemplatesThunk())
+    dispatch(getLandsThunk())
   }, [])
 
   return (

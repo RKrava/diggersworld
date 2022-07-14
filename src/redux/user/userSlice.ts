@@ -59,7 +59,17 @@ export interface UserState {
   },
   expeditionClaim: {
     type: null | string
-  }
+  },
+  landIndex: number,
+  landList: Array<
+    {
+      index: number;
+      owner: string;
+      asset_id: string;
+      template_id: string;
+      commision: number;
+      players_counter: string;
+  }>
 }
 
 const initialState: UserState = {
@@ -129,7 +139,9 @@ const initialState: UserState = {
   revealType: null,
   expeditionClaim: {
     type: null
-  }
+  },
+  landIndex: 0,
+  landList: []
 }
 
 export const userSlice = createSlice({
@@ -284,6 +296,26 @@ export const userSlice = createSlice({
       }>
     ) => {
       state.expeditionClaim = action.payload
+    },
+    setLandIndex: (
+      state: UserState,
+      action: PayloadAction<number>
+    ) => {
+      state.landIndex = action.payload
+    },
+    setLandList: (
+      state: UserState,
+      action: PayloadAction<Array<
+        {
+          index: number;
+          owner: string;
+          asset_id: string;
+          template_id: string;
+          commision: number;
+          players_counter: string;
+        }>>
+    ) => {
+      state.landList = action.payload
     }
   }
 })
@@ -309,7 +341,9 @@ export const {
   updateUserDiscounts,
   setBlendResult,
   setExpeditionData,
-  changeExpeditionClaim
+  changeExpeditionClaim,
+  setLandIndex,
+  setLandList
 } = userSlice.actions
 
 export default userSlice.reducer

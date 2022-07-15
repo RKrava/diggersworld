@@ -1,11 +1,21 @@
 import { AppThunk } from '../store'
-import { setBlendResult, setLandList, setLoading, setMessage, setUnStakedList } from './userSlice'
+import {
+  changeUserMembership,
+  setBlendResult,
+  setLandList,
+  setLoading,
+  setMessage,
+  setStakedList,
+  setUnStakedList
+} from './userSlice'
 import { MessageEnum } from '../types'
 import { LandsApi } from '../../api/lands.api'
 import { getAuthData } from '../../Components/helpers'
 import { sendTransaction } from '../../api/transact.api'
 import { InventoryApi } from '../../api/inventory.api'
 import { updateGameBalanceThunk } from './balanceThunk'
+import { InventoryItemType, MembershipData } from '../../Components/types'
+import data from '../../data.json'
 
 export const getLandsThunk =
   (): AppThunk => async (dispatch) => {
@@ -46,6 +56,7 @@ export const joinLandByIdThunk =
           clearInterval(transactionHandler)
           dispatch(setLoading(false))
           dispatch(setLandList(newLands))
+          dispatch(updateGameBalanceThunk())
         }
       }, 1000)
 
@@ -67,6 +78,57 @@ export const joinLandByIdThunk =
         })
     } catch (error) {
       const errorMessage = 'Failed to join land. Please reload the page'
+      dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
+    }
+  }
+
+export const stakeLandThunk = (assetId: string, index: number): AppThunk =>
+  async (dispatch, getState) => {
+    try {
+      const userData = getState().user.userData
+
+      const action = {
+        account: data.atomicAssetsAccountName,
+        name: data.transferActionName,
+        authorization: [getAuthData(userData)],
+        data: {
+          from: userData.accountName,
+          to: data.game_account,
+          asset_ids: [assetId],
+          memo: index
+        }
+      }
+      dispatch(setLoading(true))
+
+      setTimeout(async () => {
+        dispatch(getLandsThunk())
+        dispatch(updateGameBalanceThunk())
+        dispatch(setLoading(false))
+      }, 5000)
+
+      sendTransaction(userData, action)
+        .catch((error: any) => {
+          if (error?.json?.error?.name === 'tx_cpu_usage_exceeded' ||
+            error?.json?.error?.name === 'tx_ram_usage_exceeded' ||
+            error?.json?.error?.name === 'tx_net_usage_exceeded') {
+            const message = error.json.error.what
+            dispatch(setMessage({ type: MessageEnum.error, text: message }))
+          } else {
+            if (error.message.includes('assertion failure with message')) {
+              const message = error.message.replace('assertion failure with message:', '')
+              dispatch(setMessage({ type: MessageEnum.error, text: message }))
+            } else {
+              if (error.code !== 'E_CANCEL') {
+                const message = 'Stake land error'
+                dispatch(setMessage({ type: MessageEnum.error, text: message }))
+              }
+            }
+          }
+          dispatch(setLoading(false))
+        })
+    } catch (error) {
+      dispatch(setLoading(false))
+      const errorMessage = 'Stake land error. Please reload the page'
       dispatch(setMessage({ type: MessageEnum.error, text: errorMessage }))
     }
   }

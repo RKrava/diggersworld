@@ -11,7 +11,7 @@ import whiteBgImg from '../../img/table/white-text-plate.png'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../redux/store'
 import { LandsType } from '../types'
-import { joinLandByIdThunk } from '../../redux/user/landsThunk'
+import { joinLandByIdThunk, stakeLandThunk } from '../../redux/user/landsThunk'
 
 type LandsPropsType = {
   active: boolean
@@ -21,6 +21,8 @@ type LandsPropsType = {
 const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
   const landsList = useSelector((state: RootState) => state.user.landList)
   const userLandIndex = useSelector((state: RootState) => state.user.landIndex)
+  const userData = useSelector((state: RootState) => state.user.userData)
+
   const [listToShow, updateListToShow] = useState<Array<LandsType>>([])
   const dispatch = useDispatch()
   const landsId: Array<LandsType> = []
@@ -49,7 +51,7 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
       return item
     })
     updateListToShow(newList)
-  }, [landsList.length])
+  }, [landsList.length && landsList && userLandIndex])
 
 
   return (
@@ -101,20 +103,38 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
                       <span className='lands-table-item-players'>
                         {item.players_counter} / 50
                       </span>
-                      {item.index != userLandIndex && (
-                        <img
-                          className='lands-table-item-join-btn controls-container-button-land'
-                          src={joinBtnImg}
-                          onClick={() => {
-                            dispatch(joinLandByIdThunk(item.index))
-                          }}
-                          alt='' />
-                      )}
+                      <img
+                        style={{
+                          ...(item.index == userLandIndex && {
+                            filter: 'brightness(0.7)',
+                            pointerEvents: 'none'
+                          })
+                        }}
+                        className='lands-table-item-join-btn controls-container-button-land'
+                        src={joinBtnImg}
+                        onClick={() => {
+                          dispatch(joinLandByIdThunk(item.index))
+                        }}
+                        alt='' />
 
-                      <img className='lands-table-item-settings-btn controls-container-button-land' src={settingsBtnImg}
-                           alt='' />
-                      <img className='lands-table-item-set-land-btn controls-container-button-land' src={setLandBtnImg}
-                           alt='' />
+                      <img
+                        style={{
+                          ...(item.owner != userData.accountName && {
+                            filter: 'brightness(0.7)',
+                            pointerEvents: 'none'
+                          })
+                        }}
+                        className='lands-table-item-settings-btn controls-container-button-land'
+                        src={settingsBtnImg}
+                        alt='' />
+                      <img
+                        className='lands-table-item-set-land-btn controls-container-button-land'
+                        src={setLandBtnImg}
+                        alt=''
+                        onClick={() => {
+                          dispatch(stakeLandThunk(item.asset_id, item.index))
+                        }}
+                      />
                     </div>
                   </React.Fragment>
                 )

@@ -1,4 +1,4 @@
-import React, { FC } from 'react'
+import React, { FC, useEffect, useState } from 'react'
 
 import './lands.css'
 import exchangeCloseImg from '../../img/exchange-close.png'
@@ -8,6 +8,10 @@ import joinBtnImg from '../../img/lands/join-btn.png'
 import setLandBtnImg from '../../img/lands/set-land-btn.png'
 import settingsBtnImg from '../../img/lands/settings-btn.png'
 import whiteBgImg from '../../img/table/white-text-plate.png'
+import { useDispatch, useSelector } from 'react-redux'
+import { RootState } from '../../redux/store'
+import { LandsType } from '../types'
+import { joinLandByIdThunk } from '../../redux/user/landsThunk'
 
 type LandsPropsType = {
   active: boolean
@@ -15,11 +19,38 @@ type LandsPropsType = {
 }
 
 const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
-  const landsId = []
+  const landsList = useSelector((state: RootState) => state.user.landList)
+  const userLandIndex = useSelector((state: RootState) => state.user.landIndex)
+  const [listToShow, updateListToShow] = useState<Array<LandsType>>([])
+  const dispatch = useDispatch()
+  const landsId: Array<LandsType> = []
 
   for (let i = 1; i < 51; i++) {
-    landsId.push(i)
+    const obj = {
+      index: i,
+      owner: '???',
+      asset_id: '',
+      template_id: 0,
+      commision: '?',
+      old_bonus: 0,
+      new_bonus: 0,
+      staked_resources: [],
+      players_counter: 0
+    }
+    landsId.push(obj)
   }
+
+  useEffect(() => {
+    const newList = landsId.map(item => {
+      const foundedItem = landsList.find(land => land.index === item.index) as any
+      if (!!foundedItem) {
+        return foundedItem
+      }
+      return item
+    })
+    updateListToShow(newList)
+  }, [landsList.length])
+
 
   return (
     <div
@@ -53,25 +84,33 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
             className='lands-table-list'
           >
             {
-              landsId.map((item: any) => {
+              listToShow.map((item) => {
                 return (
-                  <React.Fragment key={`lands-${item}`}>
+                  <React.Fragment key={`lands-${item.index}-${item.asset_id}`}>
                     <div className='lands-table-item'>
                       <img className='lands-table-item-white-bg' src={whiteBgImg} />
                       <span className='lands-table-item-id'>
-                        #{item}
+                        #{item.index}
                       </span>
                       <span className='lands-table-item-fee'>
-                        5%
+                        {item.commision}%
                       </span>
                       <span className='lands-table-item-owner'>
-                        diggerstest1
+                        {item.owner}
                       </span>
                       <span className='lands-table-item-players'>
-                        0 / 50
+                        {item.players_counter} / 50
                       </span>
-                      <img className='lands-table-item-join-btn controls-container-button-land' src={joinBtnImg}
-                           alt='' />
+                      {item.index != userLandIndex && (
+                        <img
+                          className='lands-table-item-join-btn controls-container-button-land'
+                          src={joinBtnImg}
+                          onClick={() => {
+                            dispatch(joinLandByIdThunk(item.index))
+                          }}
+                          alt='' />
+                      )}
+
                       <img className='lands-table-item-settings-btn controls-container-button-land' src={settingsBtnImg}
                            alt='' />
                       <img className='lands-table-item-set-land-btn controls-container-button-land' src={setLandBtnImg}

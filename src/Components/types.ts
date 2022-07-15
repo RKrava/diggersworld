@@ -74,3 +74,15 @@ export const MembershipData = {
   [data.membershipGold]: 4,
   [data.membershipRuby]: 12
 }
+
+export interface LandsType {
+  index: number,
+  owner: string,
+  asset_id: string,
+  template_id: number | string,
+  commision: string | number,
+  old_bonus: number,
+  new_bonus: number,
+  staked_resources: any,
+  players_counter: number
+}

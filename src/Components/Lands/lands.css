@@ -73,7 +73,9 @@
 .lands-table-item-owner {
 	position: absolute;
 	top: 23.5%;
-	left: 32%;
+	left: 29%;
+	width: 25%;
+	text-align: center;
 }
 
 .lands-table-item-players {

@@ -8,6 +8,7 @@ import pickToRare from '../../../img/reveal-screens/promote-pick-to-rare.png'
 import pickToEpic from '../../../img/reveal-screens/promote-pick-to-epic.png'
 import jackhammerToEpic from '../../../img/reveal-screens/promote-hammer-to-epic.png'
 import '../blend.css'
+import { DEFAULT_MEMBERSHIP_SET } from '../BlendModal'
 
 const BlendUpgrade = () => {
   const templates = useSelector((state: RootState) => state.user.templates)
@@ -30,10 +31,15 @@ const BlendUpgrade = () => {
   } as any
 
   const itemNextRarity = rarity[rarity.indexOf(template?.rarity || '') + 1]
-  
+
   return (
     <>
-      <img id='blend-screen-promote-img' srcSet={set[template?.template_name || ''][itemNextRarity]} alt='' />
+      {template ? (
+        <img id='blend-screen-promote-img' srcSet={set[template?.template_name || ''][itemNextRarity]} alt='' />
+      ) : (
+        <img id='blend-screen-promote-img' srcSet={DEFAULT_MEMBERSHIP_SET[blendResult?.item?.template_id || '']}
+             alt='' />
+      )}
     </>
   )
 }

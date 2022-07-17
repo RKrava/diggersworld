@@ -326,6 +326,12 @@ export const InventoryApi = {
       schema_name: 'bags'
     })
 
+    const territories = await api.getAssets({
+      owner: owner,
+      collection_name: data.collection_name,
+      schema_name: 'territory'
+    })
+
     let unstakedList = assets.map((asset) => {
       return {
         id: asset.asset_id,
@@ -383,6 +389,16 @@ export const InventoryApi = {
         selected: false,
         template_id: scroll.template?.template_id as string,
         type: 'bag'
+      })
+    })
+
+    territories.map((territory) => {
+      unstakedList.push({
+        id: territory.asset_id,
+        imgLink: data.baseImgLink + territory.data.img,
+        selected: false,
+        template_id: territory.template?.template_id as string,
+        type: 'territory'
       })
     })
 

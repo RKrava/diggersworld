@@ -1,4 +1,4 @@
-import { AppThunk } from '../store'
+import { AppThunk, RootState } from '../store'
 import {
   changeUserMembership,
   setBlendResult,
@@ -16,6 +16,7 @@ import { InventoryApi } from '../../api/inventory.api'
 import { updateGameBalanceThunk } from './balanceThunk'
 import { InventoryItemType, MembershipData } from '../../Components/types'
 import data from '../../data.json'
+import { useSelector } from 'react-redux'
 
 export const getLandsThunk =
   (): AppThunk => async (dispatch) => {
@@ -82,10 +83,15 @@ export const joinLandByIdThunk =
     }
   }
 
-export const stakeLandThunk = (assetId: string, index: number): AppThunk =>
+export const stakeLandThunk = (unStakedList: Array<InventoryItemType>, index: number): AppThunk =>
   async (dispatch, getState) => {
     try {
+      debugger;
       const userData = getState().user.userData
+
+      const landAsset = unStakedList.find(i => i.template_id == data['land-template-id-common']
+        || i.template_id == data['land-template-id-rare']
+        || i.template_id == data['land-template-id-mythic'])
 
       const action = {
         account: data.atomicAssetsAccountName,
@@ -94,7 +100,7 @@ export const stakeLandThunk = (assetId: string, index: number): AppThunk =>
         data: {
           from: userData.accountName,
           to: data.game_account,
-          asset_ids: [assetId],
+          asset_ids: [landAsset?.id],
           memo: index
         }
       }

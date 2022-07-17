@@ -12,6 +12,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../redux/store'
 import { LandsType } from '../types'
 import { joinLandByIdThunk, stakeLandThunk } from '../../redux/user/landsThunk'
+import data from '../../data.json'
 
 type LandsPropsType = {
   active: boolean
@@ -22,6 +23,7 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
   const landsList = useSelector((state: RootState) => state.user.landList)
   const userLandIndex = useSelector((state: RootState) => state.user.landIndex)
   const userData = useSelector((state: RootState) => state.user.userData)
+  const unStakedList = useSelector((state: RootState) => state.user.unStakedList)
 
   const [listToShow, updateListToShow] = useState<Array<LandsType>>([])
   const dispatch = useDispatch()
@@ -41,6 +43,10 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
     }
     landsId.push(obj)
   }
+
+  const userHaveLand = !unStakedList.find(i => i.template_id == data['land-template-id-common']
+    || i.template_id == data['land-template-id-rare']
+    || i.template_id == data['land-template-id-mythic'])
 
   useEffect(() => {
     const newList = landsId.map(item => {
@@ -105,7 +111,8 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
                       </span>
                       <img
                         style={{
-                          ...(item.index == userLandIndex && {
+                          ...((item.index == userLandIndex || item.owner ==
+                          '???' || item.owner == userData.accountName) && {
                             filter: 'brightness(0.7)',
                             pointerEvents: 'none'
                           })
@@ -119,7 +126,7 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
 
                       <img
                         style={{
-                          ...(item.owner != userData.accountName && {
+                          ...((item.owner != userData.accountName) && {
                             filter: 'brightness(0.7)',
                             pointerEvents: 'none'
                           })
@@ -128,11 +135,17 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
                         src={settingsBtnImg}
                         alt='' />
                       <img
+                        style={{
+                          ...((item.owner != '???' || userHaveLand) && {
+                            filter: 'brightness(0.7)',
+                            pointerEvents: 'none'
+                          })
+                        }}
                         className='lands-table-item-set-land-btn controls-container-button-land'
                         src={setLandBtnImg}
                         alt=''
                         onClick={() => {
-                          dispatch(stakeLandThunk(item.asset_id, item.index))
+                          dispatch(stakeLandThunk(unStakedList, item.index))
                         }}
                       />
                     </div>

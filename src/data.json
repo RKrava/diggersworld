@@ -80,5 +80,8 @@
   "buy-template-id-starter": "433802",
   "buy-template-id-promo": "418443",
   "buy-template-id-leather": "450804",
-  "buy-template-id-small-bag": "450226"
+  "buy-template-id-small-bag": "450226",
+  "land-template-id-common": "459664",
+  "land-template-id-rare": "459665",
+  "land-template-id-mythic": "459666"
 }

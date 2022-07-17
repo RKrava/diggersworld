@@ -13,8 +13,9 @@ import { RootState } from '../../redux/store'
 import { LandsType } from '../types'
 import { joinLandByIdThunk, stakeLandThunk } from '../../redux/user/landsThunk'
 import data from '../../data.json'
+import Settings from './Settings'
 
-type LandsPropsType = {
+export type LandsPropsType = {
   active: boolean
   setActive: (isActive: boolean) => void
 }
@@ -24,6 +25,7 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
   const userLandIndex = useSelector((state: RootState) => state.user.landIndex)
   const userData = useSelector((state: RootState) => state.user.userData)
   const unStakedList = useSelector((state: RootState) => state.user.unStakedList)
+  const [openSettings, changeOpenSettings] = useState<boolean | LandsType>(false)
 
   const [listToShow, updateListToShow] = useState<Array<LandsType>>([])
   const dispatch = useDispatch()
@@ -59,6 +61,15 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
     updateListToShow(newList)
   }, [landsList.length && landsList && userLandIndex])
 
+  if ((openSettings as LandsType)?.owner) {
+    return (
+      <Settings
+        setActive={changeOpenSettings}
+        active
+        item={openSettings as LandsType}
+      />
+    )
+  }
 
   return (
     <div
@@ -112,7 +123,7 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
                       <img
                         style={{
                           ...((item.index == userLandIndex || item.owner ==
-                          '???' || item.owner == userData.accountName) && {
+                            '???' || item.owner == userData.accountName) && {
                             filter: 'brightness(0.7)',
                             pointerEvents: 'none'
                           })
@@ -133,7 +144,11 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
                         }}
                         className='lands-table-item-settings-btn controls-container-button-land'
                         src={settingsBtnImg}
-                        alt='' />
+                        alt=''
+                        onClick={() => {
+                          changeOpenSettings(item)
+                        }}
+                      />
                       <img
                         style={{
                           ...((item.owner != '???' || userHaveLand) && {

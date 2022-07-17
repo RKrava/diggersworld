@@ -1,6 +1,5 @@
 import { InventoryItemType, TemplateType } from '../../Components/types'
 import { AppThunk } from '../store'
-import data from '../../data.json'
 import { getAuthData } from '../../Components/helpers'
 import { setBlendResult, setLoading, setMessage, setUnStakedList } from './userSlice'
 import { InventoryApi } from '../../api/inventory.api'

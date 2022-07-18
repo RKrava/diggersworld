@@ -488,7 +488,7 @@ export const InventoryApi = {
 
     const bags = rpcData.filter((item: any) => item['schema_name'] === 'bags')
 
-    const territories = rpcData.filter((item: any) => item['schema_name'] === 'territories')
+    const territories = rpcData.filter((item: any) => item['schema_name'] === 'territory')
 
     let unstakedList = assets.map((asset: any) => {
       return {

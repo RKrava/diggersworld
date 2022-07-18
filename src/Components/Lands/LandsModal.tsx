@@ -8,6 +8,9 @@ import joinBtnImg from '../../img/lands/join-btn.png'
 import setLandBtnImg from '../../img/lands/set-land-btn.png'
 import settingsBtnImg from '../../img/lands/settings-btn.png'
 import whiteBgImg from '../../img/table/white-text-plate.png'
+import blueBgImg from '../../img/table/text-plate-blue.png'
+import greenBgImg from '../../img/table/text-plate-green.png'
+import goldBgImg from '../../img/table/text-plate-gold.png'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../redux/store'
 import { LandsType } from '../types'
@@ -108,6 +111,9 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
           <span id='lands-table-content-fee-text'>
             Fee
           </span>
+          <span id='lands-table-content-bonus-text'>
+            Bonus
+          </span>
           <span id='lands-table-content-owner-text'>
             Owner
           </span>
@@ -120,21 +126,37 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
           >
             {
               listToShow.map((item) => {
+                let countMultiplier = 1
+                if (item.template_id == data['land-template-id-rare']) countMultiplier = 1.15
+                if (item.template_id == data['land-template-id-mythic']) countMultiplier = 1.25
                 return (
                   <React.Fragment key={`lands-${item.index}-${item.asset_id}`}>
                     <div className='lands-table-item'>
-                      <img className='lands-table-item-white-bg' src={whiteBgImg} />
+                      {item.owner === '???' ? (
+                        <img
+                          className='lands-table-item-white-bg'
+                          srcSet={whiteBgImg} />
+                      ) : (
+                        <img
+                          className='lands-table-item-white-bg'
+                          srcSet={item.template_id == data['land-template-id-rare'] ? greenBgImg
+                            : item.template_id == data['land-template-id-mythic'] ? goldBgImg : blueBgImg} />
+                      )}
+                      
                       <span className='lands-table-item-id'>
                         #{item.index}
                       </span>
                       <span className='lands-table-item-fee'>
                         {item.commision}%
                       </span>
+                      <span className='lands-table-item-bonus'>
+                        {item.old_bonus + item.new_bonus}%
+                      </span>
                       <span className='lands-table-item-owner'>
                         {item.owner}
                       </span>
                       <span className='lands-table-item-players'>
-                        {item.players_counter} / 50
+                        {item.players_counter} / {Math.floor(30 * countMultiplier)}
                       </span>
                       <img
                         style={{

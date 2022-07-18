@@ -119,6 +119,9 @@ const Settings: FC<SettingsPropsType> = ({ active, setActive, item }) => {
               src={getTokenImage('diamond')}
               alt=''
             />
+            <span id='setting-boost-old-bonus'>
+              Current boost: {item.old_bonus}%
+            </span>
             <img
               id={'setting-boost-btn-1'}
               src={boostBtnImg}
@@ -171,7 +174,9 @@ const Settings: FC<SettingsPropsType> = ({ active, setActive, item }) => {
               src={getTokenImage('sapphire')}
               alt=''
             />
-
+            <span id='setting-boost-new-bonus'>
+              Current boost: {item.new_bonus}%
+            </span>
             <img
               id={'setting-boost-btn-2'}
               src={boostBtnImg}
@@ -222,6 +227,7 @@ const Settings: FC<SettingsPropsType> = ({ active, setActive, item }) => {
           <img
             onClick={() => {
               dispatch(unStakeLandThunk(item.index))
+              setActive(false)
             }}
             id='lands-unstake-btn'
             src={unstakeBtnImg}

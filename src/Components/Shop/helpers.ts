@@ -78,9 +78,9 @@ export const ShopData = [
     price: 35,
     cssId: 'drill',
     fullPrice: {
-      iron: 30000,
-      sulf: 30000,
-      diamond: 45000
+      iron: 33000,
+      sulf: 33000,
+      diamond: 49500
     },
     rarityTool: [
       { type: 'Emerald drill', percent: 33.3 },

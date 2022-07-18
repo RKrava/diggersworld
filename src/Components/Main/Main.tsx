@@ -118,9 +118,6 @@ const Main: FC<MainPropsType> = () => {
         <img id='main-ruby-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
         <img id='main-sapphire-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
 
-        <img id='main-plus-token' onClick={() => {
-          setLandsActive(true)
-        }} src={addButtonPng} alt='' />
         <img id='main-token-sulfur-img' className='main-token-img' src={SulfPng} alt='sulfur' />
         <img id='main-token-iron-img' className='main-token-img' src={IronPng} alt='sulfur' />
         <img id='main-token-diamonds-img' className='main-token-img' src={DiamondsPng} alt='sulfur' />
@@ -173,6 +170,9 @@ const Main: FC<MainPropsType> = () => {
         <BonusesModal active={bonusesActive} setActive={setBonusesActive} />
         <LandsModal active={landsActive} setActive={setLandsActive} />
         <img id='controls-container' src={menuBgPng} alt='' />
+        <img id='main-plus-token' onClick={() => {
+          setLandsActive(true)
+        }} src={addButtonPng} alt='' />
         <img
           className='controls-container-button'
           onClick={() => setShopActive(true)}

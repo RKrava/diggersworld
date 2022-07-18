@@ -371,7 +371,7 @@
 #setting-boost-btn-1 {
 	position: absolute;
 	width: 15%;
-	top: 66%;
+	top: 71%;
 	left: 16%;
 	cursor: pointer;
 }
@@ -379,7 +379,7 @@
 #setting-boost-btn-2 {
 	position: absolute;
 	width: 15%;
-	top: 66%;
+	top: 71%;
 	left: 42%;
 	cursor: pointer;
 }
@@ -390,4 +390,24 @@
 	top: 90%;
 	left: 41%;
 	cursor: pointer;
+}
+
+#setting-boost-old-bonus {
+	position: absolute;
+	font-size: 1.6vw;
+	top: 65%;
+	left: 14%;
+	color: #F5CE19;
+	border: none;
+	text-shadow: #402110 1px 1px 0, #402110 -1px -1px 0, #402110 -1px 1px 0, #402110 1px -1px 0;
+}
+
+#setting-boost-new-bonus {
+	position: absolute;
+	font-size: 1.6vw;
+	top: 65%;
+	left: 40%;
+	color: #F5CE19;
+	border: none;
+	text-shadow: #402110 1px 1px 0, #402110 -1px -1px 0, #402110 -1px 1px 0, #402110 1px -1px 0;
 }

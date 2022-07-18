@@ -50,6 +50,8 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
     || i.template_id == data['land-template-id-rare']
     || i.template_id == data['land-template-id-mythic'])
 
+  const userLand = landsList?.find(land => land.owner == userData.accountName)
+
   useEffect(() => {
     const newList = landsId.map(item => {
       const foundedItem = landsList.find(land => land.index === item.index) as any
@@ -59,7 +61,21 @@ const LandsModal: FC<LandsPropsType> = ({ active, setActive }) => {
       return item
     })
     updateListToShow(newList)
-  }, [landsList.length && landsList && userLandIndex])
+  }, [
+    landsList.length,
+    landsList,
+    userLandIndex,
+    userLand?.commision,
+    userLand?.players_counter,
+    userLand?.template_id,
+    unStakedList.length
+  ])
+
+  useEffect(() => {
+    if (userLand && openSettings) {
+      changeOpenSettings(userLand as any)
+    }
+  }, [userLand?.template_id, (userLand as any)?.new_bonus, (userLand as any)?.old_bonus])
 
   if ((openSettings as LandsType)?.owner) {
     return (

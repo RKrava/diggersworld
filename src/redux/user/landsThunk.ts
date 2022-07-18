@@ -17,6 +17,7 @@ import { updateGameBalanceThunk } from './balanceThunk'
 import { InventoryItemType, MembershipData } from '../../Components/types'
 import data from '../../data.json'
 import { useSelector } from 'react-redux'
+import { getUnStakedListThunk } from './inventoryThunk'
 
 export const getLandsThunk =
   (): AppThunk => async (dispatch) => {
@@ -109,6 +110,7 @@ export const stakeLandThunk = (unStakedList: Array<InventoryItemType>, index: nu
       setTimeout(async () => {
         dispatch(getLandsThunk())
         dispatch(updateGameBalanceThunk())
+        dispatch(getUnStakedListThunk())
         dispatch(setLoading(false))
       }, 5000)
 

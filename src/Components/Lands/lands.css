@@ -30,7 +30,7 @@
 	position: absolute;
 	top: 12%;
 	font-size: 2vw;
-	left: 15%;
+	left: 14.5%;
 	color: #E05212;
 }
 
@@ -38,7 +38,15 @@
 	position: absolute;
 	top: 12%;
 	font-size: 2vw;
-	left: 22%;
+	left: 20%;
+	color: #E05212;
+}
+
+#lands-table-content-bonus-text {
+	position: absolute;
+	top: 12%;
+	font-size: 2vw;
+	left: 26%;
 	color: #E05212;
 }
 
@@ -46,7 +54,7 @@
 	position: absolute;
 	top: 12%;
 	font-size: 2vw;
-	left: 31%;
+	left: 36%;
 	color: #E05212;
 }
 
@@ -54,7 +62,7 @@
 	position: absolute;
 	top: 12%;
 	font-size: 2vw;
-	left: 46%;
+	left: 48%;
 	color: #E05212;
 }
 
@@ -67,13 +75,21 @@
 .lands-table-item-fee {
 	position: absolute;
 	top: 23.5%;
-	left: 18%;
+	left: 15%;
+}
+
+.lands-table-item-bonus {
+	position: absolute;
+	top: 23.5%;
+	left: 25%;
+	width: 13%;
+	text-align: center;
 }
 
 .lands-table-item-owner {
 	position: absolute;
 	top: 23.5%;
-	left: 29%;
+	left: 37%;
 	width: 25%;
 	text-align: center;
 }
@@ -81,7 +97,7 @@
 .lands-table-item-players {
 	position: absolute;
 	top: 23.5%;
-	left: 60%;
+	left: 63%;
 	width: 20%;
 	text-align: center;
 }

@@ -211,7 +211,7 @@ const BlendModal: FC<BlendPropsType> = ({ active, setActive }) => {
             <BlendItemsList
               setSelected={setSelected}
               items={unStakedList.filter(item => item.type === 'member').filter(item => {
-                return acceptableMemberships.includes(item.template_id)
+                return acceptableMemberships.includes(String(item.template_id))
               })}
               selectedItems={selectedUnStakedItems}
             />

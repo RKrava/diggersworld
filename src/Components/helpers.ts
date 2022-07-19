@@ -62,6 +62,9 @@ import EmeraldsPng from '../img/esme.png'
 import RubiesPng from '../img/rub.png'
 import SapphiresPng from '../img/sap.png'
 import DiamondsPng from '../img/diamonds.png'
+import LandCommonPng from '../img/lands/land-common.png'
+import LandRarePng from '../img/lands/land-rare.png'
+import LandMythicPng from '../img/lands/land-mythic.png'
 
 export const riskyDangerousEnumDescription: { [key: string]: string } = {
   'BURN': 'Something goes wrong, tool is burned.',
@@ -253,6 +256,12 @@ export const getInventoryImg = (item: InventoryItemType) => {
       return inventorySapphireR
     case data.inventorySapphireE:
       return inventorySapphireE
+    case data['land-template-id-common']:
+      return LandCommonPng
+    case data['land-template-id-rare']:
+      return LandRarePng
+    case data['land-template-id-mythic']:
+      return LandMythicPng
     case data.pass:
       return passImg
   }

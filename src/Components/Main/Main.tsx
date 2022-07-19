@@ -48,6 +48,7 @@ import BonusesModal from '../Bonuses/BonusesModal'
 import { getMainPageDiscountsImg } from './heplers'
 import ExpeditionModal from '../Expedition/ExpeditionModal'
 import data from '../../data.json'
+import LandsModal from '../Lands/LandsModal'
 
 type MainPropsType = {}
 
@@ -60,6 +61,7 @@ const Main: FC<MainPropsType> = () => {
   const [blendActive, setBlendActive] = useState(false)
   const [bonusesActive, setBonusesActive] = useState(false)
   const [expeditionActive, setExpeditionActive] = useState(false)
+  const [landsActive, setLandsActive] = useState(false)
   const dispatch = useDispatch()
   const [searchParams, setSearchParams] = useSearchParams()
   const [showCopiedLink, changeCopiedLinkShowed] = useState(false)
@@ -116,9 +118,6 @@ const Main: FC<MainPropsType> = () => {
         <img id='main-ruby-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
         <img id='main-sapphire-bg' className='main-block-bg' src={avatarContainerPng} alt='' />
 
-        <img id='main-plus-token' onClick={() => {
-          exchangeShow()
-        }} src={addButtonPng} alt='' />
         <img id='main-token-sulfur-img' className='main-token-img' src={SulfPng} alt='sulfur' />
         <img id='main-token-iron-img' className='main-token-img' src={IronPng} alt='sulfur' />
         <img id='main-token-diamonds-img' className='main-token-img' src={DiamondsPng} alt='sulfur' />
@@ -169,7 +168,11 @@ const Main: FC<MainPropsType> = () => {
         <BlendModal active={blendActive} setActive={setBlendActive} />
         <ExpeditionModal active={expeditionActive} setActive={setExpeditionActive} />
         <BonusesModal active={bonusesActive} setActive={setBonusesActive} />
+        <LandsModal active={landsActive} setActive={setLandsActive} />
         <img id='controls-container' src={menuBgPng} alt='' />
+        <img id='main-plus-token' onClick={() => {
+          setLandsActive(true)
+        }} src={addButtonPng} alt='' />
         <img
           className='controls-container-button'
           onClick={() => setShopActive(true)}

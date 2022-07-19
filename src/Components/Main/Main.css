@@ -410,11 +410,12 @@ h4 {
 }
 
 #main-plus-token {
-	width: 4%;
+	width: 3.5%;
 	position: absolute;
-	top: 15%;
-	right: 4%;
+	top: -587%;
+	left: 8%;
 	cursor: pointer;
+	z-index: 10;
 }
 
 .main-token-img {

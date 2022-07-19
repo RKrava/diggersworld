@@ -282,11 +282,11 @@ export const InventoryApi = {
     //     }
     //   )
     // )
-
-    stakedList.sort((a, b) => {
-      return a.template_id === b.template_id ? 0 :
-        a.template_id > b.template_id ? 1 : -1
-    })
+    //
+    // stakedList.sort((a, b) => {
+    //   return a.template_id === b.template_id ? 0 :
+    //     a.template_id > b.template_id ? 1 : -1
+    // })
     return stakedList
   },
   getUnStakedList: async (owner: string) => {
@@ -324,6 +324,12 @@ export const InventoryApi = {
     //   owner: owner,
     //   collection_name: data.collection_name,
     //   schema_name: 'bags'
+    // })
+    //
+    // const territories = await api.getAssets({
+    //   owner: owner,
+    //   collection_name: data.collection_name,
+    //   schema_name: 'territory'
     // })
     //
     // let unstakedList = assets.map((asset) => {
@@ -383,6 +389,16 @@ export const InventoryApi = {
     //     selected: false,
     //     template_id: scroll.template?.template_id as string,
     //     type: 'bag'
+    //   })
+    // })
+    //
+    // territories.map((territory) => {
+    //   unstakedList.push({
+    //     id: territory.asset_id,
+    //     imgLink: data.baseImgLink + territory.data.img,
+    //     selected: false,
+    //     template_id: territory.template?.template_id as string,
+    //     type: 'territory'
     //   })
     // })
     //
@@ -472,6 +488,8 @@ export const InventoryApi = {
 
     const bags = rpcData.filter((item: any) => item['schema_name'] === 'bags')
 
+    const territories = rpcData.filter((item: any) => item['schema_name'] === 'territory')
+
     let unstakedList = assets.map((asset: any) => {
       return {
         id: asset.asset_id,
@@ -529,6 +547,16 @@ export const InventoryApi = {
         selected: false,
         template_id: scroll.template_id as string,
         type: 'bag'
+      })
+    })
+
+    territories.map((scroll: any) => {
+      unstakedList.push({
+        id: scroll.asset_id,
+        imgLink: '',
+        selected: false,
+        template_id: scroll.template_id as string,
+        type: 'territory'
       })
     })
 

@@ -76,3 +76,15 @@ export const MembershipData = {
   [data.membershipEmerald]: 24,
   [data.membershipDiamond]: 99
 }
+
+export interface LandsType {
+  index: number,
+  owner: string,
+  asset_id: string,
+  template_id: number | string,
+  commision: string | number,
+  old_bonus: number,
+  new_bonus: number,
+  staked_resources: any,
+  players_counter: number
+}

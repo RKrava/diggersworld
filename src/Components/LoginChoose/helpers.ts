@@ -15,7 +15,7 @@ export const loginChainsData = shuffle([
     nodeUrl: 'https://wax.cryptolions.io'
   },
   {
-    nodeUrl: 'https://chain.wax.io'
+    nodeUrl: 'https://wax.eu.eosamsterdam.net'
   }
 ])
 

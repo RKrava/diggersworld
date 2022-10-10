@@ -30,8 +30,9 @@ export const InventoryApi = {
   },
   getStakedList: async (accountName: string) => {
     const stakedList: Array<InventoryItemType> = []
+    const index = Math.floor(Math.random() * chainsData.length)
 
-    const response = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    const response = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
       json: true,
       code: data.game_account,
       table: data.inventoryToolsTable,
@@ -59,7 +60,7 @@ export const InventoryApi = {
       }
     )
 
-    const memberResponse = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    const memberResponse = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
       json: true,
       code: data.game_account,
       table: data.inventoryMembershipTable,
@@ -87,7 +88,7 @@ export const InventoryApi = {
       }
     )
 
-    const passesResponse = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    const passesResponse = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
       json: true,
       code: data.game_account,
       table: 'passes',
@@ -115,7 +116,7 @@ export const InventoryApi = {
       }
     )
 
-    const trolleysResponse = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    const trolleysResponse = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
       json: true,
       code: data.game_account,
       table: 'trolley',
@@ -290,6 +291,7 @@ export const InventoryApi = {
     return stakedList
   },
   getUnStakedList: async (owner: string) => {
+    const index = Math.floor(Math.random() * chainsData.length)
     // const assets = await api.getAssets({
     //   owner: owner,
     //   collection_name: data.collection_name,
@@ -407,7 +409,7 @@ export const InventoryApi = {
     //     a.template_id > b.template_id ? 1 : -1
     // })
 
-    const rpcResponse = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+    const rpcResponse = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
       'code': 'atomicassets',
       'table': 'assets',
       'scope': owner,
@@ -423,7 +425,7 @@ export const InventoryApi = {
     })
     let rpcResponse2 = { data: { rows: [], next_key: '' } }
     if (rpcResponse.data['next_key']) {
-      rpcResponse2 = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+      rpcResponse2 = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
         'code': 'atomicassets',
         'table': 'assets',
         'scope': owner,
@@ -440,7 +442,7 @@ export const InventoryApi = {
     }
     let rpcResponse3 = { data: { rows: [], next_key: '' } }
     if (rpcResponse2.data['next_key']) {
-      rpcResponse3 = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+      rpcResponse3 = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
         'code': 'atomicassets',
         'table': 'assets',
         'scope': owner,
@@ -457,7 +459,7 @@ export const InventoryApi = {
     }
     let rpcResponse4 = { data: { rows: [] } }
     if (rpcResponse3.data['next_key']) {
-      rpcResponse4 = await axios.post('https://diggersworld-wax-rpc.global.binfra.one/v1/chain/get_table_rows', {
+      rpcResponse4 = await axios.post(chainsData[index].nodeUrl + data.apiGetTableRowsUrl, {
         'code': 'atomicassets',
         'table': 'assets',
         'scope': owner,

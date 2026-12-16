@@ -1,4 +1,4 @@
-import { httpClient } from '../Components/App/App'
+import { httpClient } from './httpClient'
 
 export const StatisticApi = {
   addUserToTable: async (accountName: string) => {
@@ -8,7 +8,7 @@ export const StatisticApi = {
   },
   updateUserStatistic: async (accountName: string, type: string) => {
     return httpClient.put(`/update/${accountName}`, {
-      type: type
+      type
     })
   }
 }

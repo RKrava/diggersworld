@@ -1,10 +1,9 @@
 import React, { FC, useEffect, useState } from 'react'
-import { FormControl, InputGroup } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
 
 import { RootState } from '../../redux/store'
 import { BalanceEnum, BalanceType, ExchangeTypeEnum } from '../../redux/types'
-import { moneyDepositWithdrawThunk, setFeePercentThunk } from '../../redux/user/exchangeThunk'
+import { moneyDepositWithdrawThunk } from '../../redux/user/exchangeThunk'
 import './Exchange.css'
 import SulfPng from '../../img/sulf.png'
 import IronPng from '../../img/iron.png'

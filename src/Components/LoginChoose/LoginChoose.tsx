@@ -1,11 +1,8 @@
 import './LoginChoose.css'
-import React, { FC, useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { WalletEnum } from '../types'
-import { Form } from 'react-bootstrap'
-import { chainsData } from './helpers'
 import { useDispatch } from 'react-redux'
 import { loginThunk } from '../../redux/user/loginThunk'
-import { useWindowSize } from '../hooks/useWindowSize'
 import exchangeBackgroundImg from '../../img/exchange-background.png'
 import exchangeCloseImg from '../../img/exchange-close.png'
 import chooseHeaderImg from '../../img/choose_header.png'
@@ -13,8 +10,6 @@ import chooseTextImg from '../../img/choose_text.png'
 import chooseSecondBgImg from '../../img/choose_backgorund.png'
 import waxButtonImg from '../../img/wax_btn.png'
 import anchorButtonImg from '../../img/anchor_btn.png'
-import { setMessage } from '../../redux/user/userSlice'
-import { MessageEnum } from '../../redux/types'
 
 type LoginChoosePropsType = {
   active: boolean,

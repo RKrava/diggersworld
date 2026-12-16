@@ -1,23 +1,14 @@
-export const getTokenQuantities = (tokens: { sulf: number, iron: number, diamond: number, emerald: number, ruby: number, sapphire: number }) => {
-  const quantities = []
+import { BalanceEnum, BalanceType } from '../../redux/types'
 
-  if (tokens.sulf > 0) {
-    quantities.push(tokens.sulf.toFixed(4).toString() + ' DWS')
-  }
-  if (tokens.iron > 0) {
-    quantities.push(tokens.iron.toFixed(4).toString() + ' DWI')
-  }
-  if (tokens.diamond > 0) {
-    quantities.push(tokens.diamond.toFixed(4).toString() + ' DWD')
-  }
-  if (tokens.emerald > 0) {
-    quantities.push(tokens.emerald.toFixed(4).toString() + ' DWE')
-  }
-  if (tokens.ruby > 0) {
-    quantities.push(tokens.ruby.toFixed(4).toString() + ' DWR')
-  }
-  if (tokens.sapphire > 0) {
-    quantities.push(tokens.sapphire.toFixed(4).toString() + ' DWSP')
-  }
-  return quantities
-}
+const TOKEN_SYMBOLS: Array<[BalanceEnum, string]> = [
+  [BalanceEnum.sulf, 'DWS'],
+  [BalanceEnum.iron, 'DWI'],
+  [BalanceEnum.diamond, 'DWD'],
+  [BalanceEnum.emerald, 'DWE'],
+  [BalanceEnum.ruby, 'DWR'],
+  [BalanceEnum.sapphire, 'DWSP']
+]
+
+export const getTokenQuantities = (tokens: BalanceType): Array<string> => TOKEN_SYMBOLS
+  .filter(([token]) => tokens[token] > 0)
+  .map(([token, symbol]) => `${tokens[token].toFixed(4)} ${symbol}`)
